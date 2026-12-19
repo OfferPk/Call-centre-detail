@@ -1,17 +1,33 @@
-# Call Centre Detail — Offline App
+# Business Scraper — Offline App
 
-Ek hi file ki offline app: Pakistan ke call centres / BPOs ki list — naam, phone,
-location, campaign aur SECP registration status — bina internet ke Android phone
-par check karein.
+Ek hi file ki offline app: Pakistan ke call centres / BPOs, schools, colleges
+aur universities ki list — naam, phone, address aur status — bina internet ke
+Android phone par check karein.
+
+Repo ka naam purana (Call-centre-detail) hi hai taake GitHub Pages link
+https://offerpk.github.io/Call-centre-detail/ na tootay; app ke andar naam
+Business Scraper hai.
 
 ## Files
 
 - `index.html` — poori app, data ke saath (single file, ~1.4 MB). Phone par
   download kar ke browser mein kholein — internet ki zaroorat nahi.
 
-## Data (24 Nov 2026)
+## Data
 
-- **4,359** centres, **57** sheher
+### Taleemi idaray (19 Dec 2026, batch 1)
+
+- **78** idaray — Schools **26**, Colleges **26**, Universities **26**
+- Islamabad **45**, Rawalpindi **33** (filhal sirf ye do sheher)
+- Har record ke saath source link aur fetch date; duplicate check
+  (naam+shehar+phone) har batch par chalta hai
+- Sources: HEC, FDE, FBISE, Punjab government, idaron ki apni websites,
+  public directories. Sirf idaray ka public number — zaati mobile kabhi nahi.
+
+### Call centres (26 Nov 2026)
+
+- **4,380** centres, **50** sheher (data se gini hui tadaad; purani README
+  mein 4,359 likha tha jo purana tha)
 - SECP status: **351 registered**, **573 not registered**, 62 ambiguous,
   3,373 abhi check nahi hue
 - Tier: **319 RED**, **19 YELLOW**, baqi normal (—)
