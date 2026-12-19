@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#102a43">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Call Centre Detail — Offline</title>
+<title>Business Scraper — Offline</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f2f3f5;color:#1c1e21;padding:0 0 40px}
@@ -129,18 +129,90 @@
   .prevwrap th{background:#f2f3f4}
   .howto{background:#fffbe6;border:1px solid #f0d96a;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.6}
   footer{font-size:12px;color:#777;text-align:center;margin-top:18px;line-height:1.6}
+
+  .catgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .catcard{background:#fff;border-radius:14px;padding:14px;border:1px solid #e5e7eb;box-shadow:0 2px 6px rgba(15,23,42,.04);position:relative;overflow:hidden}
+  .catcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,#111827)}
+  .catcard h3{font-size:14px;margin-bottom:2px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .catcard .bignum{font-size:1.9rem;font-weight:800;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent,#111827)}
+  .catrows{font-size:12.5px;color:#475569;line-height:1.75;margin-top:6px;overflow-wrap:anywhere}
+  .catrows b{color:#1c1e21;font-variant-numeric:tabular-nums}
+  .bar-fill.purple{background:#8e44ad}
+  .bar-fill.orange{background:#e67e22}
+  .bar-fill.teal{background:#0e9594}
+  .educard{background:#fff;border-radius:12px;border:1px solid #e3e5e8;margin-bottom:10px;padding:11px 12px;position:relative;overflow:hidden;overflow-wrap:anywhere}
+  .educard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--accent,#555)}
+  .educard .enm{font-size:15.5px;font-weight:700;line-height:1.35}
+  .educard .emeta{font-size:13px;color:#444;line-height:1.65;margin-top:4px}
+  .educard a{color:#1565c0;text-decoration:none;font-weight:600}
+  .catbadge{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;color:#fff;background:var(--accent,#555);vertical-align:middle}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>📋 Call Centre Detail</h1>
-    <p>Offline app — kisi bhi centre ki history check karein: naam, phone, location aur SECP status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261127-0300</span><br>
+    <h1>🔎 Business Scraper</h1>
+    <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261219-1330</span><br>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
-  <h2>📊 Dashboard</h2>
+
+  <h2>🏢 Categories — Dashboard</h2>
+  <div class="catgrid" id="catgrid"></div>
+  <div class="bar-note" style="margin-top:8px">Sari tadaad data se khud gin kar aati hai. Taleemi data filhal sirf Islamabad aur Rawalpindi ka hai, har ghantay naya data shamil hota hai.</div>
+
+  <h2>📊 Sheher ki Bars — Categories</h2>
+  <div class="bars">
+    <select id="edu-bar-city">
+      <option value="Islamabad">Islamabad</option>
+      <option value="Rawalpindi">Rawalpindi</option>
+    </select>
+    <div id="edu-bars"></div>
+    <div class="bar-note">Bar us category ki kul tadaad ka percent hai — masalan Islamabad ke schools, kul schools ka kitna percent hain.</div>
+  </div>
+
+  <h2>🎯 Benchmark — Taleemi idaray</h2>
+  <div class="bars">
+    <div class="benchrow"><span>Universities — HEC ki official kul tadaad <small>(Islamabad + Rawalpindi)</small></span><span class="cnt">abhi tasdeeq nahi</span></div>
+    <div class="benchrow"><span>Hamari list — Schools</span><span class="cnt" id="bench-school"></span></div>
+    <div class="benchrow"><span>Hamari list — Colleges</span><span class="cnt" id="bench-college"></span></div>
+    <div class="benchrow"><span>Hamari list — Universities</span><span class="cnt" id="bench-uni"></span></div>
+    <div class="bar-note">Official tadaad source aur saal ke saath tasdeeq honay par hi likhi jayegi — andaza nahi lagaya jata.</div>
+  </div>
+
+  <h2>🎨 Rang ka matlab — Categories</h2>
+  <div class="legend">
+    <div class="legend-list">
+      <div class="legend-item"><span class="status-dot" style="--accent:#2563eb"></span><div><b>Neela — Call Centres:</b> card ka apna rang SECP status batata hai (neeche wali list dekhein)</div></div>
+      <div class="legend-item"><span class="status-dot" style="--accent:#27ae60"></span><div><b>Hara — Schools</b></div></div>
+      <div class="legend-item"><span class="status-dot" style="--accent:#e67e22"></span><div><b>Narangi — Colleges</b></div></div>
+      <div class="legend-item"><span class="status-dot" style="--accent:#8e44ad"></span><div><b>Jamni — Universities</b></div></div>
+    </div>
+  </div>
+
+  <h2>🎓 Schools, Colleges, Universities</h2>
+  <div class="filters">
+    <input type="search" id="edu-q" placeholder="Idaray ka naam likhein… (jaise: Beaconhouse, NUST, Gordon)">
+    <div class="frow">
+      <select id="edu-cat">
+        <option value="">Category: sab</option>
+        <option value="School">🏫 Schools</option>
+        <option value="College">🎒 Colleges</option>
+        <option value="University">🎓 Universities</option>
+      </select>
+      <select id="edu-city">
+        <option value="">Sheher: sab</option>
+        <option value="Islamabad">Islamabad</option>
+        <option value="Rawalpindi">Rawalpindi</option>
+      </select>
+    </div>
+    <button class="clearbtn" id="edu-clear">✕ Filters saaf karein</button>
+  </div>
+  <div class="countline" id="edu-countline"></div>
+  <div id="edu-cards"></div>
+
+  <h2>📊 Call Centres Dashboard</h2>
   <div class="stats" id="stats"></div>
 
   <h2>🎯 Benchmark — asal mein kitne centres hain?</h2>
@@ -307,7 +379,7 @@ ROWS.forEach(function(x){
 
 function renderStats(){
   var s = STATS;
-  $("datadate").textContent = "Data: " + s.date;
+  $("datadate").textContent = "Data: 19 Dec 2026";
   var items = [
     ["Total Centres", s.total, "", false, true],
     ["Registered", s.reg, "green", true, false],
@@ -326,7 +398,7 @@ function renderStats(){
   $("bench-nr").textContent = s.notreg.toLocaleString("en-US");
   $("bench-unc").textContent = s.unchecked.toLocaleString("en-US");
   $("bench-total").textContent = s.total.toLocaleString("en-US");
-  $("foot").textContent = "Data: " + s.total.toLocaleString("en-US") + " centres • " + s.cities + " sheher • " + s.date + " • Offline file — internet ki zaroorat nahi.";
+  $("foot").textContent = "Data: " + s.total.toLocaleString("en-US") + " centres • " + s.cities + " sheher • " + s.date + " • Offline file — internet ki zaroorat nahi. Business Scraper: " + EDU.length + " taleemi idaray (Islamabad + Rawalpindi).";
 }
 
 function renderCityList(){
@@ -729,6 +801,93 @@ function lbDownload(){
 }
 $("lb-build").addEventListener("click", lbBuild);
 $("lb-dl").addEventListener("click", lbDownload);
+
+
+/* ===== Business Scraper: taleemi categories (batch 1, 19 Dec 2026) ===== */
+var EDU = [{"address":"House # 22, Block B, Main Service Road, Sahab Zada Abdul Qayoum Road I-8/2, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Beaconhouse School System BKI I-8 Branch","phone":"051-4939125","source":"https://branches.pk/branch-detail/Beaconhouse-School-System-BKI-I-8-Branch-Islamabad","website":"https://www.beaconhouse.net/"},{"address":"House # 512, Street No. 33, Sector E-11/3, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Beaconhouse School System BKI E-11 Branch","phone":"051-2221863","source":"https://branches.pk/branch-detail/Beaconhouse-School-System-BKI-E-11-Branch-Islamabad","website":"https://www.beaconhouse.net/"},{"address":"H # 60-A, Nazim-Ud-Din Road F-7/4, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Beaconhouse School System BKI F-7/4 Branch","phone":"051-2655693","source":"https://branches.pk/branch-detail/Beaconhouse-School-System-BKI-F-7-4-Islamabad-Branch","website":"https://www.beaconhouse.net/"},{"address":"Beaconhouse Margalla Campus, Pitras Bukhari Road, H-8/4 Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Beaconhouse School System BMI Campus Branch (Margalla Campus)","phone":"051-4939206","source":"https://branches.pk/branch-detail/Beaconhouse-School-System-BMI-Campus-Branch-Islamabad","website":"https://www.beaconhouse.net/"},{"address":"Pitrus Bukhari Road, Sector H-8/1, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"The City School Capital Campus","phone":"051-4939280","source":"https://www.beyondtaleem.com/schools/Islamabad/The-City-School-Capital-Campus-12639","website":"https://thecityschool.edu.pk/"},{"address":"Plot No 891, St 59, Sector E-11/3-Islamabad, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"The City School E-11 Campus","phone":"051-2228970-73","source":"https://www.beyondtaleem.com/schools/Islamabad/The-City-School-E-11-Campus-12885","website":"https://thecityschool.edu.pk/"},{"address":"The City School DHA Campus, Opposite DHA II, Gate #01, Main GT Road, Islamabad, Pakistan","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"The City School DHA Campus Islamabad","phone":"051-5208090","source":"https://internationalschools.net/schools/the-city-school-dha-campus","website":"http://thecityschool.edu.pk/"},{"address":"G-6/2, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model School for Girls (VI-X) G-6/2","phone":"051-8736202","source":"https://fde.gov.pk/our-institutions/","website":""},{"address":"F-7/2, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model School (I-V) F-7/2","phone":"051-2157152","source":"https://fde.gov.pk/our-institutions/","website":""},{"address":"E-7, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model School (I-V) E-7","phone":"051-9102556","source":"https://fde.gov.pk/our-institutions/","website":""},{"address":"G-8/2, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model School for Girls (VI-X) G-8/2","phone":"051-9334810","source":"https://fde.gov.pk/our-institutions/","website":""},{"address":"H#34, Kaghan Road, F-8/4, Islamabad","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Headstart School F-8/4 Branch Islamabad","phone":"051-8439945","source":"https://branches.pk/branch-detail/Headstart-School-F-8-4-Branch-Islamabad","website":"https://headstart.edu.pk/"},{"address":"Headstart School, Off Park Rd, Near CDA/Park E P.O. BOX 1531, Kuri Islamabad 44000","category":"School","city":"Islamabad","fetched":"2026-12-19","name":"Headstart School Kuri Branch Islamabad","phone":"051-8435485","source":"https://branches.pk/branch-detail/Headstart-School-Kuri-Branch-Islamabad","website":"https://headstart.edu.pk/"},{"address":"Humayun Road, Lalazar, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Army Public School Humayun Road Campus","phone":"051-5565451","source":"https://moawin.pk/study/branch/army-public-school-humayun-road-campus","website":"http://www.apshumayun.edu.pk/"},{"address":"Ordnance Road, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Army Public School & College (Boys) Ordnance Road","phone":"051-5518761","source":"https://apsordrd.edu.pk/contact-us","website":"https://apsordrd.edu.pk/contact-us"},{"address":"74 Harley Street, Rawalpindi, Pakistan","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Roots School System (74 Harley Street)","phone":"051-111-123-074","source":"https://www.beyondtaleem.com/schools/Rawalpindi/Roots-School-System-46","website":"rootsschool.edu.pk"},{"address":"Ch. Bostan Khan Road, Opposite Shell Petrol Pump, Chaklala Scheme III, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Roots Millennium School Green Park Campus","phone":"051-111-111-193","source":"https://tme.edu.pk/roots-millennium-school-green-park-campus-rawalpindi/","website":"https://tme.edu.pk/roots-millennium-school-green-park-campus-rawalpindi/"},{"address":"297 Peshawar Rd, Saddar, Rawalpindi, Punjab 46000, Pakistan","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"SLS Montessori and School Peshawar Road Campus","phone":"051-5124915","source":"https://jaamiah.com/school/sls-montessori-and-school-peshawar-road-campus-rawalpindi/","website":"https://sls.edu.pk/"},{"address":"Dhok Paracha, Satellite Town, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"SLS Montessori and School Satellite Town","phone":"051-4251851","source":"https://moawin.pk/study/branch/sls-montessori-and-school-satellite-town","website":"https://sls.edu.pk/"},{"address":"House No.61, Harley Street Area, Rawalpindi, Punjab","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Beaconhouse School System Harley Street Campus","phone":"051-5523229","source":"https://www.beyondtaleem.com/schools/Rawalpindi/Beaconhouse-School-System-RWP-48","website":"https://www.beaconhouse.net/"},{"address":"Opposite Gulshanabad Society Main Gate, Adiala Road, Rawalpindi, Punjab","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Beaconhouse Gulshan Campus Rawalpindi","phone":"051-5721037","source":"https://www.beyondtaleem.com/schools/Rawalpindi/Beaconhouse-Gulshan-Campus-Rawalpindi-13038","website":"https://www.beaconhouse.net/"},{"address":"9, 15 & 17 Civil Lines, Rawalpindi, Punjab","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"Beaconhouse Civil Lines Branch Rawalpindi","phone":"051-5793561","source":"https://www.beyondtaleem.com/schools/Rawalpindi/Beaconhouse-Civil-Lines-Branch-Rawalpindi-13049","website":"https://www.beaconhouse.net/"},{"address":"337, Lane no. 6, Peshawar Road, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"The City School Cantt Sr Rawalpindi","phone":"051-5166914","source":"https://www.entrytest.com/school-display/the-city-school-cantt-sr-rawalpindi.aspx","website":"http://www.cityschool.edu.pk"},{"address":"26-A Satellite Town A-Block, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"The City School Girls Stown (Satellite Town)","phone":"051-4841429","source":"https://www.entrytest.com/school-display/the-city-school-girls-stown.aspx","website":"http://www.cityschool.edu.pk"},{"address":"59-A Murree Road Satellite Town, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"The City School Satellite Town Campus","phone":"051-4580337","source":"https://www.entrytest.com/school-display/the-city-school-satellite-town-campus.aspx","website":"http://www.cityschool.edu.pk"},{"address":"House No. 179, A/B Sir Syed Road, Civil Lines, Rawalpindi","category":"School","city":"Rawalpindi","fetched":"2026-12-19","name":"The City School Civil Lines Branch","phone":"051-5565179","source":"https://www.entrytest.com/school-display/the-city-school-civil-lines-branch.aspx","website":"http://www.cityschool.edu.pk"},{"address":"G-6/3, Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad College for Boys, G-6/3","phone":"051-9208006","source":"https://www.icb.edu.pk/","website":"https://www.icb.edu.pk/"},{"address":"Islamabad College for Girls, F-6/2, Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad College for Girls, F-6/2","phone":"051-9203240","source":"https://www.beyondtaleem.com/colleges/Islamabad/Islamabad-College-for-Girls-Islamabad-4379","website":"http://icgf62.com/"},{"address":"Islamabad Model College for Girls, St # 25, F-6/2, Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Girls, Street 25, F-6/2","phone":"051-9202222","source":"https://pa.epads.gov.pk/procurement/SBD/p72919/pq-bidding-document.pdf?download=true","website":""},{"address":"Islamabad Model College for Girls, Street 52, F-7/4, 44000 Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Girls, Street 52, F-7/4","phone":"051-9100025","source":"https://www.place123.net/place/imcg-f-7-4-official-islamabad-652348541462412","website":"http://imcg.edu.pk"},{"address":"E Sumbal Rd, F-10/2, Islamabad, Islamabad Capital Territory 44000, Pakistan","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Girls F-10/2","phone":"051-9267064","source":"https://eplacefinder.com/listings/islamabad-model-college-for-girls/","website":"www.imcgf102.edu.pk"},{"address":"Street #65, F-10/3, Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Boys, F-10/3","phone":"051-9266049","source":"https://www.imcbf10-3.edu.pk/about","website":"https://imcbf10-3.edu.pk/"},{"address":"F-10/4, Islamabad","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Boys F-10/4","phone":"051-9266460","source":"https://imcbf104.edu.pk/","website":"https://imcbf104.edu.pk/"},{"address":"Service Rd E, H-9/4, H-9, Islamabad, Islamabad Capital Territory, Pakistan","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Boys H-9","phone":"051-9265592","source":"https://www.result.pk/colleges/islamabad-model-college-for-boys-h-9-4-islamabad.html","website":"http://www.imcbh9.edu.pk/"},{"address":"Ashfaq Ahmed Rd, H-8/2, H-8, Islamabad, Islamabad Capital Territory, Pakistan","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model Postgraduate College for Men, H-8","phone":"051-9250327","source":"https://pk.worldorgs.com/catalog/islamabad/college/islamabad-model-post-graduate-college-h-8","website":""},{"address":"G-10/4, Islamabad Capital Territory","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College for Girls (PG), G-10/4","phone":"","source":"https://pa.epads.gov.pk/framework-agreement/SBD/FFW10629/framework-document.pdf?download=true","website":""},{"address":"IMCCG Street # 65, F-10/3, Islamabad, ICT 44000, Pakistan","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Islamabad Model College of Commerce for Girls F-10/3","phone":"051-9266450","source":"https://www.result.pk/colleges/islamabad-model-college-of-commerce-for-girls-f-10-3-islamabad.html","website":"https://commerce-college.pk/"},{"address":"NCBMS Tower, near Federal Board Office, Sector H-8/4 Islamabad 44000, Pakistan","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Shifa College of Medicine","phone":"051-8493007","source":"https://stmu.edu.pk/student-corner/","website":"http://stmu.edu.pk/scm"},{"address":"12-D West, Bewal Plaza, Fazal e Haq Road, Blue Area Islamabad, Islamabad Capital Territory","category":"College","city":"Islamabad","fetched":"2026-12-19","name":"Punjab College of Science, Blue Area","phone":"051-2275116","source":"https://www.beyondtaleem.com/schools/Islamabad/Punjab-College-of-Science-608559","website":""},{"address":"Govt. Gordon Graduate College, Liaqat Road, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Govt. Gordon Graduate College Rawalpindi","phone":"051-5770508","source":"https://gordoncollege.punjab.gov.pk/admission-notice-2025","website":""},{"address":"Asghar Mall Road, Rawalpindi, Punjab, Pakistan","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Government Graduate College Asghar Mall, Rawalpindi","phone":"051-5175020","source":"https://gpgcam.edu.pk/admissions/","website":"http://gpgcam.edu.pk/"},{"address":"Kashmir Rd, Saddar, Rawalpindi, Punjab 46000","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"FG Postgraduate College for Women Kashmir Road Rawalpindi","phone":"051-9270485","source":"https://fgpcw-kr.edu.pk/about-us/","website":""},{"address":"6th Road, Satellite Town, Rawalpindi, Pakistan","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Government Post Graduate College for Women, Satellite Town, 6th Road","phone":"051-4426873","source":"https://branches.pk/branch-detail/Colleges-And-Universities-in-Rawalpindi-Government-Post-Graduate-College-for-Women-Rawalpindi","website":"https://www.gpgcw.edu.pk"},{"address":"D Block, Satellite Town, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Government Post Graduate College for Boys, Satellite Town","phone":"051-9290931","source":"https://moawin.pk/study/branch/government-post-graduate-college-for-boys-satellite-town","website":""},{"address":"D-464, 6th road, Satellite Town Rawalpindi, Rawalpindi, Punjab","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Punjab Group of Colleges Rawalpindi, Satellite Town","phone":"051-4412939","source":"https://www.beyondtaleem.com/colleges/Rawalpindi/Punjab-Group-of-Colleges-Rawalpindi-5954","website":"https://www.pgc.edu/"},{"address":"The Mall Road, Main Peshawar Rd, Saddar, Rawalpindi, Punjab 46000, Pakistan","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"F.G. Sir Syed College, Rawalpindi","phone":"051-9293824","source":"https://fgssc.edu.pk/","website":"https://fgssc.edu.pk/"},{"address":"School & College Road, Chaklala Cantt, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"FG Quaid-e-Azam Degree College, Chaklala","phone":"051-9280605","source":"https://moawin.pk/study/branch/fg-quaid-e-azam-degree-college","website":"https://fgqadc.edu.pk/"},{"address":"New Lalazar, Rawalpindi Cantt, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Fauji Foundation College for Boys, New Lalazar","phone":"051-5152220","source":"https://www.fbise.edu.pk/election/Institution%20Final%20List%2026-04-2019.pdf","website":""},{"address":"New Lalazar, Rawalpindi Cantt, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Fauji Foundation College for Girls, New Lalazar","phone":"051-5152207","source":"https://www.fbise.edu.pk/election/Institution%20Final%20List%2026-04-2019.pdf","website":"ffcg.edu.pk"},{"address":"Abid Majeed Rd, Rawalpindi, Punjab 46000","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Army Medical College, Rawalpindi","phone":"051-9270677","source":"https://amcollege.edu.pk/","website":"https://amcollege.edu.pk/"},{"address":"Peshawar Road, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Govt. Graduate College for Women, Peshawar Road, Rawalpindi","phone":"051-9278212","source":"https://www.ggcwpeshawarroad.edu.pk/about","website":"https://www.ggcwpeshawarroad.edu.pk/"},{"address":"Saddar, Rawalpindi","category":"College","city":"Rawalpindi","fetched":"2026-12-19","name":"Government Post Graduate College for Women, Saddar","phone":"051-9290842","source":"https://moawin.pk/study/branch/government-post-graduate-college-for-women-saddar","website":""},{"address":"Quaid-i-Azam University Islamabad, 45320, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Quaid-i-Azam University","phone":"+92-51 9064 0000","source":"https://qau.edu.pk/","website":"https://qau.edu.pk/"},{"address":"Sector H-10, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"International Islamic University","phone":"+92-51-9019750","source":"https://www.iiu.edu.pk/admission/","website":"https://www.iiu.edu.pk"},{"address":"Park Road, Tarlai Kalan, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"COMSATS University Islamabad","phone":"+92-51-9049-5000","source":"https://islamabad.comsats.edu.pk/","website":"https://islamabad.comsats.edu.pk/"},{"address":"National University of Sciences & Technology (NUST) Campus, Sector H-12, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"National University of Sciences & Technology","phone":"+92-51-111-11-6878","source":"https://nust.edu.pk/about-us/resources-offices/registrar-directorate/","website":"www.nust.edu.pk"},{"address":"Sector E-9, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Air University","phone":"+92519153289","source":"https://portals.au.edu.pk/eservices/home/AcademicDocumentsVerification","website":"www.au.edu.pk"},{"address":"Shangrila Road, Sector E-8, Islamabad","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Bahria University","phone":"+92-51-9260002","source":"https://bahria.edu.pk/Home/FacultyDetails?facultyId=235","website":"www.bahria.edu.pk"},{"address":"H-9/4 Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"National University of Modern Languages","phone":"+92-51-9265100","source":"https://numl.edu.pk/ICT%20Office/all_staff","website":""},{"address":"Sector H-8, Islamabad","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Allama Iqbal Open University","phone":"051-111-112-468","source":"https://www.aiou.edu.pk/admission-department","website":"www.aiou.edu.pk"},{"address":"FAST-House, Rohtas Road, G-9/4, Islamabad - 44000","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"FAST National University of Computer and Emerging Sciences","phone":"111-128-128","source":"https://nu.edu.pk/University/Foundation","website":""},{"address":"82, Street 19, Block A, Gulberg Greens, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Riphah International University","phone":"+92-51-5912890","source":"https://riphah.edu.pk/contact/","website":"www.riphah.edu.pk"},{"address":"Defence Avenue, Phase-1, DHA, Islamabad","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Foundation University Islamabad","phone":"051-5788171","source":"https://alumni.fui.edu.pk/","website":"www.fui.edu.pk"},{"address":"Gate No.1, Shifa International Hospitals, Pitras Bukhari Road, Sector H-8/4, Islamabad-44000, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Shifa Tameer-e-Millat University","phone":"+92-51-884-0600","source":"https://stmu.edu.pk/impressum/","website":"https://stmu.edu.pk/"},{"address":"","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Federal Urdu University of Arts, Sciences & Technology","phone":"","source":"https://fuuast.edu.pk/history/","website":"https://www.fuuastisb.edu.pk/"},{"address":"1, Islamabad Highway, Near CDA Toll Plaza, Islamabad","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Institute of Space Technology","phone":"051-9675670","source":"https://epms.ppra.gov.pk/public/tenders/tender-details/TS0000082434E","website":"www.ist.edu.pk"},{"address":"P.O. Nilore, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Pakistan Institute of Engineering & Applied Sciences","phone":"(051) 111174327","source":"https://admissions.pieas.edu.pk/contact.html","website":"www.pieas.edu.pk"},{"address":"5th Floor, School of Dentistry, Sector G-8/3, Islamabad","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Shaheed Zulfiqar Ali Bhutto Medical University","phone":"051-9107687","source":"https://www.szabmu.edu.pk/news/3018","website":"www.szabmu.edu.pk"},{"address":"E-9, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"National Defence University","phone":"","source":"https://ndu.edu.pk/index.php/issra/issra/exam/nsc/exam/prsa/prsa/temp/index.html","website":""},{"address":"Sector H-8/1, Faiz Ahmed Faiz Road, Islamabad, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"National Skills University","phone":"051-9250907","source":"https://nsu.edu.pk/right-to-information","website":""},{"address":"Quaid-i-Azam University Campus, P.O. Box 1091, Islamabad, 44000, Pakistan","category":"University","city":"Islamabad","fetched":"2026-12-19","name":"Pakistan Institute of Development Economics","phone":"+92-51-9248089","source":"https://file.pide.org.pk/uploads/tender-2026-19-gs-provision-of-services-for-payment-of-online-services.pdf","website":"www.pide.org.pk"},{"address":"Murree Road, Shamsabad, Rawalpindi","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Pir Mehr Ali Shah Arid Agriculture University","phone":"051-9292098","source":"https://uaarportal.uaar.edu.pk/storage/tenders/HMMAd8hsVTUESp9AjJXAeb6LKPkjiUf6Gufh2amc.pdf","website":"www.uaar.edu.pk"},{"address":"The Mall, Rawalpindi","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Fatima Jinnah Women University","phone":"051-9292900","source":"https://fjwu.edu.pk/files/2121/Tender_Documents_IT_Equipment_26-27.pdf","website":"http://fjwu.edu.pk"},{"address":"Tipu Road, Chamanzar Colony, Rawalpindi, Punjab 46000","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Rawalpindi Medical University","phone":"(051) 9330050-4","source":"https://rmur.edu.pk/phd-admission/","website":"www.rmur.edu.pk"},{"address":"6th Road, Satellite Town, Rawalpindi","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Rawalpindi Women University","phone":"051-9290901","source":"https://www.rwu.edu.pk/advertisement-for-teaching-position-regular-basis-on-contributory-pension-scheme-statutory-position-03-year-contract-basis-non-extendable/advertisment-for-the-post-of-treasurer-prof-associate-prof-assistant-prof-rev-1/","website":"https://www.rwu.edu.pk/"},{"address":"1 Abid Majeed Road, Rawalpindi, Pakistan","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"National University of Medical Sciences","phone":"+92-51-9270677","source":"https://numspak.edu.pk/about/how-to-find-us","website":"www.numspak.edu.pk"},{"address":"274 Peshawar Road, Rawalpindi","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Riphah International University (Al-Mizan Campus)","phone":"+92-51-111-510-510","source":"https://riphah.edu.pk/contact/","website":"www.riphah.edu.pk"},{"address":"New Lalazar, Rawalpindi","category":"University","city":"Rawalpindi","fetched":"2026-12-19","name":"Foundation University Islamabad (Rawalpindi Campus)","phone":"051-5151437","source":"https://fui.edu.pk/sites/default/files/Detail%20Event%20Break%20Down%20FUBO%202019.pdf","website":"www.fui.edu.pk"}];
+var EDU_COLORS = {"School":"#27ae60","College":"#e67e22","University":"#8e44ad"};
+function eduOf(cat){ return EDU.filter(function(x){ return x.category === cat; }); }
+function cnt(list, fn){ return list.filter(fn).length; }
+function catCard(title, icon, color, total, rows){
+  return '<div class="catcard" style="--accent:'+color+'"><h3>'+icon+' '+title+'</h3>'
+    + '<div class="bignum">'+total.toLocaleString("en-US")+'</div>'
+    + '<div class="catrows">'+rows+'</div></div>';
+}
+function eduRows(list){
+  var isb = cnt(list, function(x){ return x.city === "Islamabad"; });
+  var rwp = cnt(list, function(x){ return x.city === "Rawalpindi"; });
+  var ph = cnt(list, function(x){ return !!x.phone; });
+  var ad = cnt(list, function(x){ return !!x.address; });
+  var wb = cnt(list, function(x){ return !!x.website; });
+  var chk = cnt(list, function(x){ return !!x.source; });
+  return 'Islamabad: <b>'+isb+'</b> • Rawalpindi: <b>'+rwp+'</b><br>'
+    + 'Phone walay: <b>'+ph+'</b> • Address walay: <b>'+ad+'</b><br>'
+    + 'Website walay: <b>'+wb+'</b><br>'
+    + 'Source se check hue: <b>'+chk+'</b> • Abhi check nahi: <b>'+(list.length-chk)+'</b>';
+}
+function renderCatGrid(){
+  var ccPhone = cnt(ROWS, function(x){ return !!x.p; });
+  var ccAddr = cnt(ROWS, function(x){ return !!x.a; });
+  var ccWeb = cnt(ROWS, function(x){ return !!x.w; });
+  var ccIsb = cnt(ROWS, function(x){ return x.c === "Islamabad"; });
+  var ccRwp = cnt(ROWS, function(x){ return x.c === "Rawalpindi"; });
+  var ccChecked = STATS.total - STATS.unchecked;
+  var ccRows = 'Islamabad: <b>'+ccIsb.toLocaleString("en-US")+'</b> • Rawalpindi: <b>'+ccRwp.toLocaleString("en-US")+'</b> • Sheher: <b>'+STATS.cities+'</b><br>'
+    + 'Phone walay: <b>'+ccPhone.toLocaleString("en-US")+'</b> • Address walay: <b>'+ccAddr.toLocaleString("en-US")+'</b><br>'
+    + 'Website walay: <b>'+ccWeb.toLocaleString("en-US")+'</b><br>'
+    + 'Check hue: <b>'+ccChecked.toLocaleString("en-US")+'</b> • Abhi check nahi: <b>'+STATS.unchecked.toLocaleString("en-US")+'</b>';
+  $("catgrid").innerHTML =
+      catCard("Call Centres","📋","#2563eb",ROWS.length,ccRows)
+    + catCard("Schools","🏫",EDU_COLORS.School,eduOf("School").length,eduRows(eduOf("School")))
+    + catCard("Colleges","🎒",EDU_COLORS.College,eduOf("College").length,eduRows(eduOf("College")))
+    + catCard("Universities","🎓",EDU_COLORS.University,eduOf("University").length,eduRows(eduOf("University")));
+  $("bench-school").textContent = eduOf("School").length.toLocaleString("en-US");
+  $("bench-college").textContent = eduOf("College").length.toLocaleString("en-US");
+  $("bench-uni").textContent = eduOf("University").length.toLocaleString("en-US");
+}
+function renderEduBars(){
+  var city = $("edu-bar-city").value;
+  var cats = [["Call Centres","#2563eb","blue",ROWS,function(x){return x.c===city;}],
+              ["Schools",EDU_COLORS.School,"green",eduOf("School"),function(x){return x.city===city;}],
+              ["Colleges",EDU_COLORS.College,"orange",eduOf("College"),function(x){return x.city===city;}],
+              ["Universities",EDU_COLORS.University,"purple",eduOf("University"),function(x){return x.city===city;}]];
+  $("edu-bars").innerHTML = cats.map(function(c){
+    var n = cnt(c[3], c[4]);
+    var pct = c[3].length ? Math.round(n * 100 / c[3].length) : 0;
+    return '<div class="bar-row"><div class="bar-top"><span class="bl"><i class="status-dot" style="--accent:'+c[1]+'"></i>'+c[0]+' — '+esc(city)+'</span>'
+      + '<span class="bv">'+n.toLocaleString("en-US")+' ('+pct+'%)</span></div>'
+      + '<div class="bar-track"><div class="bar-fill '+c[2]+'" style="width:'+pct+'%"></div></div></div>';
+  }).join("");
+}
+function renderEdu(){
+  var q = $("edu-q").value.trim().toLowerCase();
+  var cat = $("edu-cat").value, city = $("edu-city").value;
+  var list = EDU.filter(function(x){
+    if(cat && x.category !== cat) return false;
+    if(city && x.city !== city) return false;
+    if(q && (x.name+" "+x.address+" "+x.city+" "+x.category).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  $("edu-countline").textContent = list.length.toLocaleString("en-US") + " idaray mile (kul " + EDU.length.toLocaleString("en-US") + " mein se)";
+  $("edu-cards").innerHTML = list.map(function(x){
+    var color = EDU_COLORS[x.category] || "#555";
+    return '<div class="educard" style="--accent:'+color+'">'
+      + '<div class="enm">'+esc(x.name)+' <span class="catbadge" style="--accent:'+color+'">'+esc(x.category)+'</span></div>'
+      + '<div class="emeta">🏙️ '+esc(x.city)+(x.address ? ' • 📍 '+esc(x.address) : '')+'</div>'
+      + '<div class="emeta">'+(x.phone ? '<a href="tel:'+esc(digits(x.phone))+'">📞 '+esc(x.phone)+'</a>' : 'Phone nahi hai')
+      + (x.website ? ' • <a href="'+esc(x.website)+'" target="_blank" rel="noopener">🌐 Website</a>' : '')+'</div>'
+      + '<div class="emeta"><a href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a> • Data: '+esc(x.fetched)+'</div>'
+      + '</div>';
+  }).join("") || '<div class="bar-note">Koi idara nahi mila — filter badal kar dobara try karein.</div>';
+}
+$("edu-q").addEventListener("input", renderEdu);
+$("edu-cat").addEventListener("change", renderEdu);
+$("edu-city").addEventListener("change", renderEdu);
+$("edu-bar-city").addEventListener("change", renderEduBars);
+$("edu-clear").addEventListener("click", function(){
+  $("edu-q").value = ""; $("edu-cat").value = ""; $("edu-city").value = ""; renderEdu();
+});
+renderCatGrid(); renderEduBars(); renderEdu();
 
 renderStats(); renderCityList(); renderCitySelect(); lbCityOptions(); renderAreaSelect(); barCityOptions(); renderBars(); $("newcount").textContent = "(" + (STATS.newc || 0).toLocaleString("en-US") + ")"; applyFilters();
 if("serviceWorker" in navigator){ navigator.serviceWorker.register("./sw.js").catch(function(){}); }
