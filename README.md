@@ -15,10 +15,10 @@ Business Scraper hai.
 
 ## Data
 
-### Taleemi idaray (19 Dec 2026)
+### Taleemi idaray (20 Dec 2026)
 
-- **5500** idaray — Schools **4505**, Colleges **924**, Universities **71**
-- Islamabad **2431**, Rawalpindi **3069** (filhal sirf ye do sheher)
+- **5805** idaray — Schools **4724**, Colleges **1010**, Universities **71**
+- Islamabad **2588**, Rawalpindi **3217** (filhal sirf ye do sheher)
 - Har record ke saath source link aur fetch date; duplicate check
   (naam+shehar+phone) har batch par chalta hai
 - Sources: HEC, FDE, FBISE, Punjab government, idaron ki apni websites,
