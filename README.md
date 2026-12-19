@@ -46,6 +46,9 @@ card laal hi rahega.
 
 ## Features
 
+- تحقیقی مضمون: فاروق اسلم اور ٹچ اسٹون کی کہانی — feed card par tap karein,
+  pura mazmoon app ke andar offline parhein (11 hisay + zaraye, 18 source
+  link, ghair sabit baaton par saaf nishan)
 - Dashboard: total, registered, not registered, RED, Yellow, not checked, sheher
 - Sheher ke hisaab se list (Islamabad, Rawalpindi, Lahore, Multan, Karachi…)
 - Filters: City, Area, Tier, SECP status
