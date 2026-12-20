@@ -17,8 +17,8 @@ Business Scraper hai.
 
 ### Taleemi idaray (20 Dec 2026)
 
-- **6226** idaray — Schools **5007**, Colleges **1148**, Universities **71**
-- Islamabad **2733**, Rawalpindi **3493** (filhal sirf ye do sheher)
+- **6860** idaray — Schools **5382**, Colleges **1399**, Universities **79**
+- Islamabad **2945**, Rawalpindi (ضلع) **3915** (filhal sirf ye do sheher)
 - Har record ke saath source link aur fetch date; duplicate check
   (naam+shehar+phone) har batch par chalta hai
 - Sources: HEC, FDE, FBISE, Punjab government, idaron ki apni websites,
@@ -46,7 +46,7 @@ card laal hi rahega.
 
 ## Features
 
-- تحقیقی مضمون: فاروق اسلم اور ٹچ اسٹون کی کہانی — feed card par tap karein,
+- تحقیقی مضمون: فرخ اسلم اور ٹچ اسٹون کی کہانی — feed card par tap karein,
   pura mazmoon app ke andar offline parhein (11 hisay + zaraye, 18 source
   link, ghair sabit baaton par saaf nishan)
 - Dashboard: total, registered, not registered, RED, Yellow, not checked, sheher
