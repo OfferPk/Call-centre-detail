@@ -1,7 +1,7 @@
 {
- "version": "v20261222-1900",
+ "version": "v20261222-2000",
  "lastUpdated": "2026-12-22",
- "total": 22457,
+ "total": 22938,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -64,13 +64,13 @@
    "file": "data/call-centres.json"
   },
   "Schools": {
-   "total": 5763,
+   "total": 5770,
    "phone": 1617,
-   "address": 5753,
-   "website": 911,
+   "address": 5760,
+   "website": 912,
    "cities": {
-    "Islamabad": 2249,
-    "Rawalpindi": 3514
+    "Islamabad": 2250,
+    "Rawalpindi": 3520
    },
    "file": "data/schools.json"
   },
@@ -197,10 +197,10 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 854,
-   "phone": 578,
-   "address": 843,
-   "website": 848,
+   "total": 1064,
+   "phone": 586,
+   "address": 1053,
+   "website": 1058,
    "cities": {
     "Islamabad": 41,
     "Rawalpindi": 48,
@@ -282,7 +282,24 @@
     "Kohlu": 1,
     "Sui": 1,
     "Surab": 1,
-    "Ziarat": 4
+    "Ziarat": 4,
+    "Dadu": 28,
+    "Jamshoro": 12,
+    "Thatta": 4,
+    "Badin": 8,
+    "Ghotki": 13,
+    "Kashmore": 13,
+    "Matiari": 7,
+    "Umerkot": 10,
+    "Tando Allahyar": 7,
+    "Naushahro Feroze": 15,
+    "Sanghar": 9,
+    "Mithi": 7,
+    "Shikarpur": 28,
+    "Jacobabad": 16,
+    "Sujawal": 8,
+    "Kamber Shahdadkot": 24,
+    "Tando Muhammad Khan": 1
    },
    "file": "data/police-stations.json"
   },
@@ -472,10 +489,10 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 333,
-   "phone": 312,
-   "address": 333,
-   "website": 34,
+   "total": 517,
+   "phone": 323,
+   "address": 512,
+   "website": 42,
    "cities": {
     "Islamabad": 24,
     "Rawalpindi": 30,
@@ -496,7 +513,23 @@
     "Larkana": 11,
     "Gujrat": 13,
     "Jhelum": 12,
-    "Sahiwal": 12
+    "Sahiwal": 12,
+    "Attock": 12,
+    "Bahawalnagar": 10,
+    "Chakwal": 12,
+    "Dera Ghazi Khan": 10,
+    "Dera Ismail Khan": 12,
+    "Jhang": 11,
+    "Kasur": 12,
+    "Khanewal": 12,
+    "Kohat": 12,
+    "Mardan": 12,
+    "Mingora": 12,
+    "Mirpurkhas": 12,
+    "Nawabshah": 12,
+    "Okara": 12,
+    "Sheikhupura": 10,
+    "Vehari": 11
    },
    "file": "data/bike-spare-parts.json"
   },
@@ -512,10 +545,10 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 283,
-   "phone": 273,
-   "address": 283,
-   "website": 71,
+   "total": 363,
+   "phone": 353,
+   "address": 363,
+   "website": 80,
    "cities": {
     "Islamabad": 34,
     "Rawalpindi": 28,
@@ -547,7 +580,23 @@
     "Chakwal": 5,
     "Attock": 1,
     "Hazro": 2,
-    "Jhang": 5
+    "Jhang": 5,
+    "Mardan": 5,
+    "Mingora": 5,
+    "Kohat": 5,
+    "Dera Ismail Khan": 5,
+    "Nawabshah": 6,
+    "Mirpurkhas": 4,
+    "Gwadar": 4,
+    "Vehari": 5,
+    "Khanewal": 6,
+    "Chiniot": 6,
+    "Hafizabad": 6,
+    "Mandi Bahauddin": 4,
+    "Narowal": 5,
+    "Muzaffargarh": 5,
+    "Haripur": 5,
+    "Mansehra": 4
    },
    "file": "data/rent-a-car.json"
   },
