@@ -28,7 +28,7 @@ if dups:errors.append(f"duplicate name+city {dups[:10]}")
 for x in allrows:
     if (x['name'].lower().strip(),x['city'].lower()) in cckeys:errors.append(f"CC collision {x['name']}")
 if total!=summary['total']:errors.append(f"total {total} != summary {summary['total']}")
-html=(root/'index.html').read_text(encoding='utf-8')
+html=(root/'index.html').read_text(encoding='utf-8')+(root/'data/articles.json').read_text(encoding='utf-8') if (root/'data/articles.json').exists() else (root/'index.html').read_text(encoding='utf-8')
 if 'فرخ' not in html:errors.append('article فرخ missing')
 if 'فاروق' in html:errors.append('article فاروق present')
 if errors:
