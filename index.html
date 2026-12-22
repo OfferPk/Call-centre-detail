@@ -1303,6 +1303,41 @@ if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.ser
  $("ub-copy").addEventListener("click",function(){copyText(rows.filter(function(x){return x.phone;}).map(function(x){return x.name+" — "+x.phone;}).join("\n"));});
  $("ub-wa").addEventListener("click",function(){copyText("Business Scraper list: "+$("ub-cat").value+"\nKul: "+rows.length+"\nPhone walay: "+rows.filter(function(x){return x.phone;}).length+"\n"+rows.slice(0,30).map(function(x){return"• "+x.name+" ("+x.city+") "+x.phone;}).join("\n"));});
 })();
+
+/* Gemini Phase 7 offline CRM */
+(function(){
+ function load(){try{return JSON.parse(localStorage.getItem("bs-crm")||"{}");}catch(e){return{};}}
+ function save(d){try{localStorage.setItem("bs-crm",JSON.stringify(d));}catch(e){}count();}
+ function count(){var d=load();$("crm-count").textContent=Object.keys(d).length+" CRM record mehfooz (favorite/status/note, offline).";}
+ function keyOf(card){var n=card.querySelector(".enm,.name-text");return n?n.textContent.trim():"";}
+ function enhance(){
+  document.querySelectorAll(".educard,.card").forEach(function(card){
+   if(card.querySelector(".crmbox"))return;var key=keyOf(card);if(!key)return;
+   var d=load(),rec=d[key]||{};
+   var box=document.createElement("div");box.className="crmbox";box.style.cssText="margin-top:8px;padding:8px;border-top:1px solid #cbd5e1";
+   box.innerHTML='<button type="button" class="crm-fav" style="min-height:44px;padding:8px 12px;border-radius:10px;font-weight:800">'+(rec.favorite?"⭐ Favorite":"☆ Favorite karein")+'</button> '+
+   '<select class="crm-status" style="min-height:44px"><option value="">Status</option><option value="contacted">Contacted</option><option value="interested">Interested</option><option value="followup">Follow-up</option><option value="not-interested">Not interested</option></select>'+
+   '<input class="crm-note" type="text" placeholder="Note likhein…" style="width:100%;min-height:44px;margin-top:6px;padding:8px;border-radius:8px" value="'+esc(rec.note||"")+'">'+
+   '<div class="crm-last" style="font-size:12px;margin-top:4px">'+(rec.lastContactedAt?"Aakhri rabta: "+esc(rec.lastContactedAt):"")+'</div>';
+   card.appendChild(box);
+   box.querySelector(".crm-status").value=rec.status||"";
+   function upd(patch){var dd=load();dd[key]=Object.assign({},dd[key]||{},patch);save(dd);return dd[key];}
+   box.querySelector(".crm-fav").addEventListener("click",function(ev){ev.stopPropagation();var r=upd({favorite:!(load()[key]||{}).favorite});this.textContent=r.favorite?"⭐ Favorite":"☆ Favorite karein";});
+   box.querySelector(".crm-status").addEventListener("change",function(){var r=upd({status:this.value,lastContactedAt:new Date().toISOString()});box.querySelector(".crm-last").textContent="Aakhri rabta: "+r.lastContactedAt;});
+   box.querySelector(".crm-note").addEventListener("change",function(){upd({note:this.value});});
+   box.addEventListener("click",function(ev){ev.stopPropagation();});
+  });
+ }
+ var timer;new MutationObserver(function(){clearTimeout(timer);timer=setTimeout(enhance,150);}).observe(document.body,{childList:true,subtree:true});
+ enhance();count();
+ document.querySelectorAll("[data-crmfilter]").forEach(function(b){b.addEventListener("click",function(){
+   var f=b.getAttribute("data-crmfilter"),d=load();
+   document.querySelectorAll(".educard,.card").forEach(function(card){var r=d[keyOf(card)]||{};
+     card.style.display=(f==="all"||(f==="fav"&&r.favorite)||r.status===f)?"":"none";});
+ });});
+ $("crm-export").addEventListener("click",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:"application/json"}));a.download="business-scraper-crm-backup.json";a.click();});
+ $("crm-import").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var d=JSON.parse(t);save(Object.assign(load(),d));enhance();});});
+})();
 </script>
 </body>
 </html>
