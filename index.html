@@ -1276,6 +1276,33 @@ window.addEventListener("online",netState); window.addEventListener("offline",ne
 try{ if(localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
 $("backtop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); }); window.addEventListener("scroll",function(){ $("backtop").style.display=window.scrollY>700?"block":"none"; },{passive:true});
 if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.serviceWorker.register("./sw.js").then(function(reg){ bsReg=reg; reg.update(); window.addEventListener("online",function(){reg.update();}); reg.addEventListener("updatefound",function(){var w=reg.installing; if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)$("newdata").style.display="block";});}); }).catch(function(){}); $("update-now").addEventListener("click",function(){ if(bsReg&&bsReg.waiting)bsReg.waiting.postMessage({type:"SKIP_WAITING"}); else location.reload(); }); navigator.serviceWorker.addEventListener("controllerchange",function(){if(bsReloaded)return;bsReloaded=true;location.reload();}); }
+/* Gemini Phase 6 universal list builder */
+(function(){
+ var rows=[];
+ function normCC(x){return{name:x.n,category:"Call Centres",city:x.c,address:x.a||"",phone:x.p||"",website:x.w||"",source:"",secp:x.s||"",tier:x.t||"",campaign:x.camp||""};}
+ function normEdu(x){return{name:x.name,category:x.cat8,city:x.city,address:x.address||"",phone:x.phone||"",website:x.website||"",source:x.source||"",secp:"",tier:"",campaign:""};}
+ function pageFor(cat){return {"Call Centres":"cc","Schools":"School","Colleges & Institutes":"College","Universities":"University"}[cat]||cat;}
+ $("ub-build").addEventListener("click",function(){
+   var cat=$("ub-cat").value;$("ub-count").textContent="Load ho raha hai…";
+   ensureShard(pageFor(cat)).then(function(){
+     var all=cat==="Call Centres"?ROWS.map(normCC):EDU.filter(function(x){return x.cat8===cat;}).map(normEdu);
+     var city=$("ub-city").value,q=$("ub-q").value.trim().toLowerCase();
+     rows=all.filter(function(x){return(!city||x.city===city)&&(!q||(x.name+" "+x.address).toLowerCase().indexOf(q)>-1)&&(!$("ub-phone").checked||x.phone)&&(!$("ub-web").checked||x.website)&&(!$("ub-addr").checked||x.address);});
+     $("ub-count").textContent=rows.length.toLocaleString("en-US")+" record mile ("+cat+")";
+     ["ub-csv","ub-xls","ub-copy","ub-wa"].forEach(function(id){$(id).disabled=!rows.length;});
+     $("ub-preview").innerHTML="<table><tr><th>Name</th><th>City</th><th>Phone</th></tr>"+rows.slice(0,20).map(function(x){return"<tr><td>"+esc(x.name)+"</td><td>"+esc(x.city)+"</td><td>"+esc(x.phone)+"</td></tr>";}).join("")+"</table>";
+   });
+ });
+ function download(name,content,type){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+ function csvCell(v){return '"'+String(v||"").replace(/"/g,'""')+'"';}
+ $("ub-csv").addEventListener("click",function(){var head=["Name","Category","City","Address","Phone","Website","Source","SECP","Tier","Campaign"];
+   download("business-scraper-list.csv","\ufeff"+head.join(",")+"\n"+rows.map(function(x){return[x.name,x.category,x.city,x.address,x.phone,x.website,x.source,x.secp,x.tier,x.campaign].map(csvCell).join(",");}).join("\n"),"text/csv;charset=utf-8");});
+ $("ub-xls").addEventListener("click",function(){var html="<table><tr><th>Name</th><th>Category</th><th>City</th><th>Address</th><th>Phone</th><th>Website</th></tr>"+rows.map(function(x){return"<tr><td>"+esc(x.name)+"</td><td>"+esc(x.category)+"</td><td>"+esc(x.city)+"</td><td>"+esc(x.address)+"</td><td>"+esc(x.phone)+"</td><td>"+esc(x.website)+"</td></tr>";}).join("")+"</table>";
+   download("business-scraper-list.xls","\ufeff"+html,"application/vnd.ms-excel;charset=utf-8");});
+ function copyText(t){if(navigator.clipboard)navigator.clipboard.writeText(t);$("ub-count").textContent="Copy ho gaya: "+rows.length.toLocaleString("en-US")+" record";}
+ $("ub-copy").addEventListener("click",function(){copyText(rows.filter(function(x){return x.phone;}).map(function(x){return x.name+" — "+x.phone;}).join("\n"));});
+ $("ub-wa").addEventListener("click",function(){copyText("Business Scraper list: "+$("ub-cat").value+"\nKul: "+rows.length+"\nPhone walay: "+rows.filter(function(x){return x.phone;}).length+"\n"+rows.slice(0,30).map(function(x){return"• "+x.name+" ("+x.city+") "+x.phone;}).join("\n"));});
+})();
 </script>
 </body>
 </html>
