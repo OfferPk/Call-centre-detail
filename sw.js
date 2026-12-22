@@ -1,4 +1,4 @@
-var APP_VERSION = "v20261222-1445";
+var APP_VERSION = "v20261222-1500";
 var CACHE = "business-scraper-" + APP_VERSION;
 var FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data/summary.json"];
 self.addEventListener("install", function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){});})); })); });
