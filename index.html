@@ -273,7 +273,7 @@ html[data-theme="dark"] a{color:#93c5fd}html[data-theme="dark"] .article-callout
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261222-1900</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261222-2000</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
@@ -1208,7 +1208,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;},search:function(q){$("uni-q").value=q;$("uni-q").dispatchEvent(new Event("input"));}};
 })();
 
-var APP_VERSION="v20261222-1900"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on); $("netbadge").textContent = on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"; }
+var APP_VERSION="v20261222-2000"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on); $("netbadge").textContent = on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"; }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 try{ if(localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
 $("backtop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); }); window.addEventListener("scroll",function(){ $("backtop").style.display=window.scrollY>700?"block":"none"; },{passive:true});
