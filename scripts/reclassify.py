@@ -50,7 +50,7 @@ cats['Call Centres'] = {'total':len(cc),'phone':sum(bool(x.get('p')) for x in cc
   'cities':dict(collections.Counter(x.get('c','') for x in cc)),'file':'data/call-centres.json'}
 for cat, path in SHARDS.items():
     if cat=='Call Centres': continue
-    rows = schools if cat=='Schools' else unis if cat=='Universities' else buckets.get(cat,[])
+    rows = (schools+buckets.get('Schools',[])) if cat=='Schools' else (unis+buckets.get('Universities',[])) if cat=='Universities' else buckets.get(cat,[])
     for x in rows: x['cat8'] = cat
     (root/path).write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     cats[cat] = stats(rows, path)
