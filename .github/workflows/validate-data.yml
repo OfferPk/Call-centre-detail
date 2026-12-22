@@ -1,0 +1,25 @@
+name: Validate Business Scraper data
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: JS syntax
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          s=pathlib.Path('index.html').read_text(encoding='utf-8')
+          pathlib.Path('/tmp/app.js').write_text(s[s.index('<script>')+8:s.rindex('</script>')],encoding='utf-8')
+          PY
+          node --check /tmp/app.js
+          node --check sw.js
+      - name: Data quality gate
+        run: python3 scripts/validate_data.py
