@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0040",
+ "version": "v20261223-0050",
  "lastUpdated": "2026-12-23",
- "total": 29292,
+ "total": 29363,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -232,11 +232,11 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 3430,
-   "phone": 2105,
-   "address": 3410,
+   "total": 3501,
+   "phone": 2158,
+   "address": 3481,
    "website": 326,
-   "cityCount": 717,
+   "cityCount": 758,
    "cities": {
     "Islamabad": 25,
     "Rawalpindi": 37
