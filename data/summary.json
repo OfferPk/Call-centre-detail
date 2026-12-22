@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0120",
+ "version": "v20261223-0130",
  "lastUpdated": "2026-12-23",
- "total": 29467,
+ "total": 29622,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -185,7 +185,7 @@
   },
   "Hotels": {
    "total": 117,
-   "phone": 71,
+   "phone": 73,
    "address": 117,
    "website": 43,
    "cityCount": 2,
@@ -209,7 +209,7 @@
   },
   "Retail & Shops": {
    "total": 672,
-   "phone": 316,
+   "phone": 318,
    "address": 672,
    "website": 555,
    "cityCount": 10,
@@ -232,11 +232,11 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 3555,
-   "phone": 2202,
-   "address": 3535,
+   "total": 3693,
+   "phone": 2277,
+   "address": 3673,
    "website": 326,
-   "cityCount": 778,
+   "cityCount": 814,
    "cities": {
     "Islamabad": 25,
     "Rawalpindi": 37
@@ -256,11 +256,11 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 1539,
-   "phone": 1004,
-   "address": 1510,
-   "website": 188,
-   "cityCount": 392,
+   "total": 1556,
+   "phone": 1017,
+   "address": 1527,
+   "website": 190,
+   "cityCount": 407,
    "cities": {
     "Islamabad": 37,
     "Rawalpindi": 30
@@ -281,7 +281,7 @@
   },
   "IT & Software": {
    "total": 25,
-   "phone": 16,
+   "phone": 17,
    "address": 25,
    "website": 20,
    "cityCount": 2,
