@@ -1,7 +1,7 @@
 {
- "version": "v20261222-1500",
+ "version": "v20261222-1600",
  "lastUpdated": "2026-12-22",
- "total": 20894,
+ "total": 21225,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -197,25 +197,64 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 89,
-   "phone": 71,
-   "address": 88,
-   "website": 83,
+   "total": 269,
+   "phone": 245,
+   "address": 268,
+   "website": 263,
    "cities": {
     "Islamabad": 41,
-    "Rawalpindi": 48
+    "Rawalpindi": 48,
+    "Lahore": 84,
+    "Faisalabad": 39,
+    "Gujranwala": 24,
+    "Wazirabad": 6,
+    "Multan": 27
    },
    "file": "data/police-stations.json"
   },
   "Police Offices (IG/DIG/DPO)": {
-   "total": 24,
-   "phone": 22,
-   "address": 21,
-   "website": 24,
+   "total": 59,
+   "phone": 57,
+   "address": 56,
+   "website": 59,
    "cities": {
     "Islamabad": 12,
     "Rawalpindi": 7,
-    "Lahore": 5
+    "Lahore": 6,
+    "Attock": 1,
+    "Bahawalnagar": 1,
+    "Bahawalpur": 1,
+    "Bhakkar": 1,
+    "Chakwal": 1,
+    "Chiniot": 1,
+    "Dera Ghazi Khan": 1,
+    "Gujrat": 1,
+    "Hafizabad": 1,
+    "Jhang": 1,
+    "Jhelum": 1,
+    "Kasur": 1,
+    "Khanewal": 1,
+    "Khushab": 1,
+    "Layyah": 1,
+    "Lodhran": 1,
+    "Mandi Bahauddin": 1,
+    "Mianwali": 1,
+    "Muzaffargarh": 1,
+    "Nankana Sahib": 1,
+    "Narowal": 1,
+    "Okara": 1,
+    "Pakpattan": 1,
+    "Rahim Yar Khan": 1,
+    "Rajanpur": 1,
+    "Sahiwal": 1,
+    "Sargodha": 1,
+    "Sheikhupura": 1,
+    "Sialkot": 1,
+    "Toba Tek Singh": 1,
+    "Vehari": 1,
+    "Faisalabad": 1,
+    "Gujranwala": 1,
+    "Multan": 1
    },
    "file": "data/police-offices.json"
   },
@@ -264,13 +303,15 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 42,
-   "phone": 38,
-   "address": 42,
-   "website": 10,
+   "total": 99,
+   "phone": 93,
+   "address": 99,
+   "website": 17,
    "cities": {
     "Islamabad": 19,
-    "Rawalpindi": 23
+    "Rawalpindi": 23,
+    "Lahore": 29,
+    "Karachi": 28
    },
    "file": "data/bike-spare-parts.json"
   },
@@ -286,13 +327,18 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 44,
-   "phone": 18,
-   "address": 44,
-   "website": 20,
+   "total": 103,
+   "phone": 77,
+   "address": 103,
+   "website": 42,
    "cities": {
     "Islamabad": 24,
-    "Rawalpindi": 20
+    "Rawalpindi": 20,
+    "Lahore": 13,
+    "Karachi": 12,
+    "Faisalabad": 12,
+    "Multan": 12,
+    "Peshawar": 10
    },
    "file": "data/rent-a-car.json"
   },
