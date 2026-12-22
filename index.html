@@ -259,6 +259,15 @@ html[data-theme="dark"] .drawer button.navitem.active{background:#2ecc71;color:#
 html[data-theme="dark"] .uniresult{background:#101820;color:#f8fafc;border-color:#475569}html[data-theme="dark"] .unisearch label{color:#f8fafc}
 html[data-theme="dark"] a{color:#93c5fd}html[data-theme="dark"] .article-callout{background:#292006;color:#fef3c7}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) body{background:#0f141a;color:#f8fafc}}
+/* Bugfix 2026-12-22: downloaded offline file + contrast (peela/safed box) */
+.howto{color:#3f3000}.article-callout{color:#3f3000}.bar-note{color:#334155}
+html[data-theme="dark"] .bar-note{background:#1e293b;color:#e2e8f0}
+html[data-theme="dark"] .legend-note{background:#2a1215;color:#fecaca}
+html[data-theme="dark"] .grounds{background:#1e293b;color:#e2e8f0}
+html[data-theme="dark"] .benchrow small{color:#cbd5e1}
+html[data-theme="dark"] .prevwrap th{background:#1e293b;color:#f8fafc}
+html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border-color:#475569}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .howto{background:#292006;color:#fef3c7;border-color:#a16207}html:not([data-theme="light"]) .bar-note{background:#1e293b;color:#e2e8f0}html:not([data-theme="light"]) .legend-note{background:#2a1215;color:#fecaca}html:not([data-theme="light"]) .grounds{background:#1e293b;color:#e2e8f0}}
 </style>
 </head>
 <body>
@@ -742,20 +751,50 @@ $("dlbtn").addEventListener("click", function(){
     });
     return;
   }
-  var html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  var blob = new Blob([html], {type: "text/html"});
-  var url = URL.createObjectURL(blob);
-  var a = document.createElement("a");
-  a.href = url;
-  a.download = "call-centres-app.html";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  btn.textContent = "✓ Download ho rahi hai…";
-  setTimeout(function(){
-    URL.revokeObjectURL(url);
-    btn.textContent = "⬇️ App Download karein — Offline use ke liye";
-  }, 3000);
+  if(btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = "⏳ Offline file tayyar ho rahi hai — tamam data andar dala ja raha hai…";
+  function saveOffline(html){
+    var blob = new Blob([html], {type: "text/html;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "business-scraper-offline.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    btn.textContent = "✓ Offline file download ho gayi — bina internet chalegi";
+    setTimeout(function(){
+      URL.revokeObjectURL(url);
+      btn.disabled = false;
+      btn.textContent = window.__BS_EMBEDDED__ ? "⬇️ Offline file dobara save karein" : "⬇️ App Download karein — Offline use ke liye";
+    }, 3000);
+  }
+  if(window.__BS_EMBEDDED__){
+    saveOffline("<!DOCTYPE html>\n" + document.documentElement.outerHTML);
+    return;
+  }
+  var files = ["data/summary.json","data/cc-stats.json","data/articles.json","data/cities/lahore-universities.json","data/cities/karachi-universities.json"];
+  function collect(sum){
+    Object.keys(sum.categories).forEach(function(c){ var f=sum.categories[c].file; if(files.indexOf(f)===-1) files.push(f); });
+    var emb = {};
+    return Promise.all(files.map(function(f){
+      return fetch(f).then(function(r){ if(!r.ok) throw new Error(f); return r.json(); }).then(function(j){ emb[f]=j; });
+    })).then(function(){ return emb; });
+  }
+  (SUMMARY ? Promise.resolve(SUMMARY) : fetchJson("data/summary.json")).then(collect).then(function(emb){
+    var json = JSON.stringify(emb).replace(/<\/script/gi, "<\\/script");
+    var clone = document.documentElement.cloneNode(true);
+    var nd = clone.querySelector("#newdata"); if(nd) nd.style.display = "none";
+    var html = "<!DOCTYPE html>\n" + clone.outerHTML;
+    var marker = "<script>\nvar DATA =";
+    if(html.indexOf(marker) === -1) throw new Error("offline marker nahi mila");
+    html = html.replace(marker, "<script>window.__BS_EMBEDDED__=" + json + ";<\/script>\n" + marker);
+    saveOffline(html);
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "⚠️ Offline file nahi bani — internet check karke dobara dabayen";
+  });
 });
 
 /* ---------- Sheher ki Bars: blue total (heartbeat) + green/yellow/red ---------- */
@@ -955,6 +994,7 @@ $("lb-dl").addEventListener("click", lbDownload);
 
 /* ===== Business Scraper: taleemi categories (batch 1, 19 Dec 2026) ===== */
 var EDU = [];
+var CAT_META={"Call Centres":["📋","#2563eb","cc"],"Schools":["🏫","#27ae60","School"],"Colleges & Institutes":["🎒","#e67e22","College"],"Universities":["🎓","#8e44ad","University"],"Hospitals & Clinics":["🏥","#dc2626"],"Labs & Diagnostics":["🔬","#be123c"],"Pharmacies & Chemists":["💊","#db2777"],"Banks":["🏦","#0e7490"],"Finance & Exchange":["💱","#0891b2"],"Insurance":["🛡️","#0369a1"],"Govt Offices":["🏛️","#475569"],"Courts":["⚖️","#334155"],"Utilities":["💡","#ca8a04"],"Police Stations":["🚔","#1d4ed8"],"Police Offices (IG/DIG/DPO)":["👮","#1e40af"],"Hotels":["🏨","#b45309"],"Food & Restaurants":["🍽️","#ea580c"],"Retail & Shops":["🛍️","#9333ea"],"Fuel & Auto":["⛽","#78716c"],"Bike Spare Parts Shops":["🏍️","#b91c1c"],"Travel & Transport":["🚌","#0284c7"],"Rent a Car":["🚗","#0369a1"],"Telecom & Internet":["📶","#2563eb"],"IT & Software":["💻","#4f46e5"],"NGOs & Welfare":["🤲","#059669"],"Real Estate & Construction":["🏗️","#a16207"],"Media & Entertainment":["📺","#c026d3"],"Sports & Fitness":["🏏","#16a34a"],"General Businesses & Services":["🧰","#0f766e"]};
 var EDU_COLORS={};Object.keys(CAT_META).forEach(function(c){EDU_COLORS[c]=CAT_META[c][1];});EDU_COLORS.School="#27ae60";EDU_COLORS.College="#e67e22";EDU_COLORS.University="#8e44ad";
 function eduOf(cat){ var map={"School":"Schools","College":"Colleges & Institutes","University":"Universities"}; var want=map[cat]||cat; return EDU.filter(function(x){ return (x.cat8||x.category) === want; }); }
 function cnt(list, fn){ return list.filter(fn).length; }
@@ -1096,7 +1136,6 @@ function renderSimpleTotals(){
     + " (Call Centres " + ccPhone.toLocaleString("en-US") + ", Taleemi " + eduPhone.toLocaleString("en-US") + ")";
 }
 var contactObserver = new MutationObserver(function(){ enhanceContactButtons(document); });
-var CAT_META={"Call Centres":["📋","#2563eb","cc"],"Schools":["🏫","#27ae60","School"],"Colleges & Institutes":["🎒","#e67e22","College"],"Universities":["🎓","#8e44ad","University"],"Hospitals & Clinics":["🏥","#dc2626"],"Labs & Diagnostics":["🔬","#be123c"],"Pharmacies & Chemists":["💊","#db2777"],"Banks":["🏦","#0e7490"],"Finance & Exchange":["💱","#0891b2"],"Insurance":["🛡️","#0369a1"],"Govt Offices":["🏛️","#475569"],"Courts":["⚖️","#334155"],"Utilities":["💡","#ca8a04"],"Police Stations":["🚔","#1d4ed8"],"Police Offices (IG/DIG/DPO)":["👮","#1e40af"],"Hotels":["🏨","#b45309"],"Food & Restaurants":["🍽️","#ea580c"],"Retail & Shops":["🛍️","#9333ea"],"Fuel & Auto":["⛽","#78716c"],"Bike Spare Parts Shops":["🏍️","#b91c1c"],"Travel & Transport":["🚌","#0284c7"],"Rent a Car":["🚗","#0369a1"],"Telecom & Internet":["📶","#2563eb"],"IT & Software":["💻","#4f46e5"],"NGOs & Welfare":["🤲","#059669"],"Real Estate & Construction":["🏗️","#a16207"],"Media & Entertainment":["📺","#c026d3"],"Sports & Fitness":["🏏","#16a34a"],"General Businesses & Services":["🧰","#0f766e"]};
 function catMeta(c){return CAT_META[c]||["🧰","#0f766e"];}
 function pageKey(c){return (CAT_META[c]&&CAT_META[c][2])||c;}
 function catForPage(pg){for(var c in CAT_META){if(pageKey(c)===pg)return c;}return pg;}
@@ -1105,7 +1144,8 @@ var PAGE_TITLES={"home":"🏠 Home — Dashboard"};
 
 /* Gemini Phase 4 lazy shards */
 var SHARD_FILES={"cc": "data/call-centres.json", "School": "data/schools.json", "College": "data/colleges.json", "University": "data/universities.json", "Hospitals & Clinics": "data/hospitals.json", "Labs & Diagnostics": "data/labs.json", "Pharmacies & Chemists": "data/pharmacies.json", "Banks": "data/banks.json", "Finance & Exchange": "data/finance.json", "Insurance": "data/insurance.json", "Govt Offices": "data/govt.json", "Courts": "data/courts.json", "Utilities": "data/utilities.json", "Hotels": "data/hotels.json", "Food & Restaurants": "data/food.json", "Retail & Shops": "data/retail.json", "Fuel & Auto": "data/fuel-auto.json", "Travel & Transport": "data/travel.json", "Telecom & Internet": "data/telecom.json", "IT & Software": "data/it-software.json", "NGOs & Welfare": "data/ngo-welfare.json", "Real Estate & Construction": "data/real-estate.json", "Media & Entertainment": "data/media.json", "Sports & Fitness": "data/sports.json", "General Businesses & Services": "data/general-businesses.json"};
-function fetchJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
+function fetchJson(u){var emb=window.__BS_EMBEDDED__;if(emb&&Object.prototype.hasOwnProperty.call(emb,u))return Promise.resolve(emb[u]);return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
+window.__BS_OFFLINE_FILE__=!!window.__BS_EMBEDDED__;
 function ensureShard(page){
   if(LOADED[page])return Promise.resolve();
   if(page==="home")return Promise.resolve();
@@ -1178,7 +1218,7 @@ $("article-open").addEventListener("click", openArticle);
 $("article-back").addEventListener("click", closeArticle);
 $("article-back2").addEventListener("click", closeArticle);
 contactObserver.observe(document.body, {childList:true, subtree:true});
-fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashboard();showPage((location.hash||"#home").slice(1));}).catch(function(){showPage("home");});
+fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashboard();showPage(decodeURIComponent((location.hash||"#home").slice(1)));}).catch(function(){showPage("home");});
 
 
 /* Gemini Phase 1 */
@@ -1208,11 +1248,12 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;},search:function(q){$("uni-q").value=q;$("uni-q").dispatchEvent(new Event("input"));}};
 })();
 
-var APP_VERSION="v20261222-2140"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on); $("netbadge").textContent = on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"; }
+var APP_VERSION="v20261222-2140"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
-try{ if(localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
+if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
+try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
 $("backtop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); }); window.addEventListener("scroll",function(){ $("backtop").style.display=window.scrollY>700?"block":"none"; },{passive:true});
-if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.serviceWorker.register("./sw.js").then(function(reg){ bsReg=reg; reg.update(); window.addEventListener("online",function(){reg.update();}); reg.addEventListener("updatefound",function(){var w=reg.installing; if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)$("newdata").style.display="block";});}); }).catch(function(){}); $("update-now").addEventListener("click",function(){ if(bsReg&&bsReg.waiting)bsReg.waiting.postMessage({type:"SKIP_WAITING"}); else location.reload(); }); navigator.serviceWorker.addEventListener("controllerchange",function(){if(bsReloaded)return;bsReloaded=true;location.reload();}); }
+if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.serviceWorker.register("./sw.js").then(function(reg){ bsReg=reg; reg.update(); window.addEventListener("online",function(){reg.update();}); reg.addEventListener("updatefound",function(){var w=reg.installing; if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)$("newdata").style.display="block";});}); }).catch(function(){}); $("update-now").addEventListener("click",function(){ if(bsReg&&bsReg.waiting)bsReg.waiting.postMessage({type:"SKIP_WAITING"}); else location.reload(); }); navigator.serviceWorker.addEventListener("controllerchange",function(){if(bsReloaded)return;bsReloaded=true;location.reload();}); }
 /* Gemini Phase 6 universal list builder */
 (function(){
  var rows=[];
@@ -1286,7 +1327,7 @@ if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.ser
 /* Gemini Phase 9 Research Hub */
 (function(){
  var loaded=false,fs=15;
- function loadArticle(){if(loaded)return;loaded=true;fetch("data/articles.json").then(function(r){return r.json();}).then(function(a){$("article-content").innerHTML=a[0].html;}).catch(function(){$("article-content").textContent="Mazmoon offline cache mein nahi mila.";});}
+ function loadArticle(){if(loaded)return;loaded=true;fetchJson("data/articles.json").then(function(a){$("article-content").innerHTML=a[0].html;}).catch(function(){$("article-content").textContent="Mazmoon offline cache mein nahi mila.";});}
  $("article-open").addEventListener("click",loadArticle);
  if(location.hash==="#article"){showPage("cc");openArticle();loadArticle();}
  $("font-inc").addEventListener("click",function(){fs=Math.min(22,fs+1);document.querySelector(".article-body").style.fontSize=fs+"px";});
@@ -1302,7 +1343,7 @@ if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.ser
   var city=this.value;
   if(city==="twin"){$("city-count").textContent="Twin Cities ka kul data upar dashboard mein hai.";$("city-list").innerHTML="";return;}
   $("city-count").textContent=city+" data load ho raha hai…";
-  fetch("data/cities/"+city.toLowerCase()+"-universities.json").then(function(r){return r.json();}).then(function(rows){
+  fetchJson("data/cities/"+city.toLowerCase()+"-universities.json").then(function(rows){
    $("city-count").textContent=city+": "+rows.length+" Universities (Phase 10 pehla batch)";
    $("city-list").innerHTML=rows.map(function(x){return '<div class="educard"><div class="enm">'+esc(x.name)+'</div><div class="emeta">'+esc(x.city)+(x.phone?' • '+esc(x.phone):'')+(x.website?' • <a href="'+esc(x.website)+'" target="_blank" rel="noopener">Website</a>':'')+'</div></div>';}).join("");
    enhanceContactButtons($("city-list"));
