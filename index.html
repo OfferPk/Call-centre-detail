@@ -282,7 +282,7 @@ html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261222-2330</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261223-0040</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
@@ -1248,14 +1248,14 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;},search:function(q){$("uni-q").value=q;$("uni-q").dispatchEvent(new Event("input"));}};
 })();
 
-var APP_VERSION="v20261222-2330"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20261223-0040"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
 $("backtop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); }); window.addEventListener("scroll",function(){ $("backtop").style.display=window.scrollY>700?"block":"none"; },{passive:true});
 if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.serviceWorker.register("./sw.js").then(function(reg){ bsReg=reg; reg.update(); window.addEventListener("online",function(){reg.update();}); reg.addEventListener("updatefound",function(){var w=reg.installing; if(w)w.addEventListener("statechange",function(){if(w.state==="installed"&&navigator.serviceWorker.controller)$("newdata").style.display="block";});}); }).catch(function(){}); $("update-now").addEventListener("click",function(){ if(bsReg&&bsReg.waiting)bsReg.waiting.postMessage({type:"SKIP_WAITING"}); else location.reload(); }); navigator.serviceWorker.addEventListener("controllerchange",function(){if(bsReloaded)return;bsReloaded=true;location.reload();}); }
 /* Gemini Phase 6 universal list builder */
-(function(){
+(function(){ if(!$("ub-build"))return; /* UI maujood nahi to aagay ke hisay (CRM/completeness/article) na ruken */
  var rows=[];
  function normCC(x){return{name:x.n,category:"Call Centres",city:x.c,address:x.a||"",phone:x.p||"",website:x.w||"",source:"",secp:x.s||"",tier:x.t||"",campaign:x.camp||""};}
  function normEdu(x){return{name:x.name,category:x.cat8,city:x.city,address:x.address||"",phone:x.phone||"",website:x.website||"",source:x.source||"",secp:"",tier:"",campaign:""};}
@@ -1283,7 +1283,7 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
 })();
 
 /* Gemini Phase 7 offline CRM */
-(function(){
+(function(){ if(!$("crm-count"))return;
  function load(){try{return JSON.parse(localStorage.getItem("bs-crm")||"{}");}catch(e){return{};}}
  function save(d){try{localStorage.setItem("bs-crm",JSON.stringify(d));}catch(e){}count();}
  function count(){var d=load();$("crm-count").textContent=Object.keys(d).length+" CRM record mehfooz (favorite/status/note, offline).";}
@@ -1318,7 +1318,7 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
 })();
 
 /* Gemini Phase 8 completeness */
-(function(){var t=setInterval(function(){if(!SUMMARY)return;clearInterval(t);
+(function(){ if(!$("completeness"))return; var t=setInterval(function(){if(!SUMMARY)return;clearInterval(t);
  $("completeness").innerHTML=Object.keys(SUMMARY.categories).map(function(k){var c=SUMMARY.categories[k];
   function pc(n){return Math.round(n*100/c.total)+"%";}
   return '<div class="bar-row"><div class="bar-top"><span class="bl">'+esc(k)+'</span><span class="bv">'+c.total.toLocaleString("en-US")+'</span></div><div class="bar-track"><div class="bar-fill green" style="width:'+pc(c.phone)+'"></div></div><div class="bar-note">Phone '+pc(c.phone)+' • Address '+pc(c.address)+' • Website '+pc(c.website)+' • Phone khaali '+(c.total-c.phone).toLocaleString("en-US")+'</div></div>';}).join("");
@@ -1338,7 +1338,7 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
 })();
 
 /* Gemini Phase 10 city switcher */
-(function(){
+(function(){ if(!$("city-switch"))return;
  $("city-switch").addEventListener("change",function(){
   var city=this.value;
   if(city==="twin"){$("city-count").textContent="Twin Cities ka kul data upar dashboard mein hai.";$("city-list").innerHTML="";return;}
