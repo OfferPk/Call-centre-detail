@@ -1281,6 +1281,20 @@ if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.ser
  $("share-article").addEventListener("click",function(){var url=location.origin+location.pathname+"#article";if(navigator.share)navigator.share({title:document.title,url:url});else if(navigator.clipboard)navigator.clipboard.writeText(url);});
  window.addEventListener("scroll",function(){var v=$("article-view");if(!v.classList.contains("open"))return;var h=document.documentElement;var pc=Math.min(100,Math.round(h.scrollTop*100/Math.max(1,h.scrollHeight-h.clientHeight)));$("read-progress").style.width=pc+"%";},{passive:true});
 })();
+
+/* Gemini Phase 10 city switcher */
+(function(){
+ $("city-switch").addEventListener("change",function(){
+  var city=this.value;
+  if(city==="twin"){$("city-count").textContent="Twin Cities ka kul data upar dashboard mein hai.";$("city-list").innerHTML="";return;}
+  $("city-count").textContent=city+" data load ho raha hai…";
+  fetch("data/cities/"+city.toLowerCase()+"-universities.json").then(function(r){return r.json();}).then(function(rows){
+   $("city-count").textContent=city+": "+rows.length+" Universities (Phase 10 pehla batch)";
+   $("city-list").innerHTML=rows.map(function(x){return '<div class="educard"><div class="enm">'+esc(x.name)+'</div><div class="emeta">'+esc(x.city)+(x.phone?' • '+esc(x.phone):'')+(x.website?' • <a href="'+esc(x.website)+'" target="_blank" rel="noopener">Website</a>':'')+'</div></div>';}).join("");
+   enhanceContactButtons($("city-list"));
+  });
+ });
+})();
 </script>
 </body>
 </html>

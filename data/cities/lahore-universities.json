@@ -1,0 +1,167 @@
+[
+ {
+  "name": "University of the Punjab",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99231102",
+  "website": "https://pu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "University of Engineering and Technology Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99029216",
+  "website": "https://uet.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Government College University Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-111000010",
+  "website": "https://gcu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Lahore College for Women University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99203801",
+  "website": "https://lcwu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Kinnaird College for Women",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99203784",
+  "website": "https://kinnaird.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "King Edward Medical University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99211145",
+  "website": "https://kemu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Fatima Jinnah Medical University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99203718",
+  "website": "https://fjmu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "University of Health Sciences Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99231304",
+  "website": "https://uhs.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "University of Education Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99262228",
+  "website": "https://ue.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Information Technology University Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99046061",
+  "website": "https://itu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Lahore University of Management Sciences",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-35608000",
+  "website": "https://lums.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Forman Christian College University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-99231581",
+  "website": "https://fccollege.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "University of Lahore",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-111865865",
+  "website": "https://uol.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "University of Central Punjab",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-35880007",
+  "website": "https://ucp.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Virtual University of Pakistan",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Lahore",
+  "address": "Lahore",
+  "phone": "042-111880880",
+  "website": "https://vu.edu.pk",
+  "source": "https://www.eduvision.edu.pk/rec-institution/hec-recognized-universities.php",
+  "fetched": "2026-12-22"
+ }
+]
