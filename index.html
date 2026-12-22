@@ -1338,6 +1338,13 @@ if("serviceWorker" in navigator){ var bsReg=null,bsReloaded=false; navigator.ser
  $("crm-export").addEventListener("click",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(load(),null,2)],{type:"application/json"}));a.download="business-scraper-crm-backup.json";a.click();});
  $("crm-import").addEventListener("change",function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var d=JSON.parse(t);save(Object.assign(load(),d));enhance();});});
 })();
+
+/* Gemini Phase 8 completeness */
+(function(){var t=setInterval(function(){if(!SUMMARY)return;clearInterval(t);
+ $("completeness").innerHTML=Object.keys(SUMMARY.categories).map(function(k){var c=SUMMARY.categories[k];
+  function pc(n){return Math.round(n*100/c.total)+"%";}
+  return '<div class="bar-row"><div class="bar-top"><span class="bl">'+esc(k)+'</span><span class="bv">'+c.total.toLocaleString("en-US")+'</span></div><div class="bar-track"><div class="bar-fill green" style="width:'+pc(c.phone)+'"></div></div><div class="bar-note">Phone '+pc(c.phone)+' • Address '+pc(c.address)+' • Website '+pc(c.website)+' • Phone khaali '+(c.total-c.phone).toLocaleString("en-US")+'</div></div>';}).join("");
+},300);})();
 </script>
 </body>
 </html>
