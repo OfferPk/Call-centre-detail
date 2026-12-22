@@ -226,11 +226,44 @@
     .catcard{color:#e6ebf0}.catcard .bignum,.catcard h3{color:#fff}
     .catrows{color:#c3ccd6}.catrows b{color:#fff}
   }
+
+/* Gemini Phase 1: contrast, unified search, title wrap */
+:root{color-scheme:light} html[data-theme="dark"]{color-scheme:dark}
+.themebtn{margin-left:auto;min-width:48px;min-height:48px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+.unisearch{position:sticky;top:68px;z-index:19;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.10)}
+.unisearch label{font-size:13px;font-weight:800;color:#102a43;display:block;margin-bottom:6px}
+.unisearch .urow{display:flex;gap:8px}.unisearch input{flex:1;min-width:0;min-height:48px;font-size:16px;padding:11px 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
+.unisearch select{min-height:48px;max-width:118px;font-size:14px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
+#uni-results{display:none;margin-top:8px}#uni-results.open{display:block}
+.uniresult{display:block;width:100%;text-align:left;padding:10px;border:1px solid #dbe3ec;border-radius:10px;background:#f8fafc;color:#102a43;margin-top:6px;font-size:14px;cursor:pointer}
+#edu-q,#q{display:none!important}
+.name-marquee{overflow:visible;-webkit-mask-image:none;mask-image:none}.name-track{display:block;animation:none}.name-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;padding-right:0;overflow-wrap:anywhere}
+#backtop{width:44px;height:44px}
+.stat span,.cityrow small,.benchrow small,.meta .lbl,.builder .hint,footer{color:#475569}
+html[data-theme="dark"] body{background:#0f141a;color:#f8fafc}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .legend,html[data-theme="dark"] details,html[data-theme="dark"] .filters,html[data-theme="dark"] .bars,html[data-theme="dark"] .catcard,html[data-theme="dark"] .educard,html[data-theme="dark"] .card,html[data-theme="dark"] .builder,html[data-theme="dark"] .postcard,html[data-theme="dark"] .articleview,html[data-theme="dark"] .unisearch{background:#171f28;border-color:#475569;color:#f8fafc}
+html[data-theme="dark"] .stat b,html[data-theme="dark"] .catcard .bignum,html[data-theme="dark"] .catcard h3{color:#f8fafc}
+html[data-theme="dark"] .stat span,html[data-theme="dark"] .legend-item,html[data-theme="dark"] .bar-note,html[data-theme="dark"] .countline,html[data-theme="dark"] .educard .emeta,html[data-theme="dark"] .meta,html[data-theme="dark"] .grounds,html[data-theme="dark"] .builder label,html[data-theme="dark"] .newrow,html[data-theme="dark"] .postcard p{color:#e2e8f0}
+html[data-theme="dark"] .cityrow small,html[data-theme="dark"] .benchrow small,html[data-theme="dark"] .meta .lbl,html[data-theme="dark"] .builder .hint,html[data-theme="dark"] footer,html[data-theme="dark"] .postcard .pmeta{color:#cbd5e1}
+html[data-theme="dark"] .stat.tint,html[data-theme="dark"] .card.red{background:#2a1215;color:#fecaca}
+html[data-theme="dark"] .badge.red,html[data-theme="dark"] .vline.red{background:#2a1215;color:#fca5a5;border:1px solid #ef4444}
+html[data-theme="dark"] .badge.yellow,html[data-theme="dark"] .vline.yellow{background:#292006;color:#fde68a}
+html[data-theme="dark"] .badge.green,html[data-theme="dark"] .vline.green{background:#052e16;color:#86efac}
+html[data-theme="dark"] .badge.grey,html[data-theme="dark"] .vline.grey{background:#1f2937;color:#e5e7eb}
+html[data-theme="dark"] .badge.pink,html[data-theme="dark"] .vline.pink{background:#3b0a24;color:#f9a8d4}
+html[data-theme="dark"] .badge.dark{background:#172554;color:#bfdbfe}html[data-theme="dark"] .badge.new{background:#2e1065;color:#ddd6fe}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f172a!important;color:#f8fafc!important;border-color:#64748b!important}
+html[data-theme="dark"] .clearbtn{background:#334155;color:#f8fafc}html[data-theme="dark"] .howto{background:#292006;color:#fef3c7;border-color:#a16207}
+html[data-theme="dark"] .drawer{background:#171f28;color:#f8fafc}html[data-theme="dark"] .drawer button.navitem{background:#101820;color:#f8fafc;border-color:#475569}
+html[data-theme="dark"] .drawer button.navitem.active{background:#2ecc71;color:#062b16}
+html[data-theme="dark"] .uniresult{background:#101820;color:#f8fafc;border-color:#475569}html[data-theme="dark"] .unisearch label{color:#f8fafc}
+html[data-theme="dark"] a{color:#93c5fd}html[data-theme="dark"] .article-callout{background:#292006;color:#fef3c7}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body{background:#0f141a;color:#f8fafc}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="topbar"><button class="menubtn" id="menubtn" type="button" aria-label="Side menu kholein" aria-expanded="false">☰</button><div><div class="ptitle" id="page-title">🏠 Home — Dashboard</div><div class="psub">Side menu se apna page chunein</div></div></div>
+  <div class="topbar"><button class="menubtn" id="menubtn" type="button" aria-label="Side menu kholein" aria-expanded="false">☰</button><div><div class="ptitle" id="page-title">🏠 Home — Dashboard</div><div class="psub">Side menu se apna page chunein</div></div><button class="themebtn" id="themebtn" type="button" aria-label="Dark ya light mode badlein">🌙</button></div>
   <div class="scrim" id="scrim"></div>
   <nav class="drawer" id="drawer" aria-label="Side menu">
     <h2>🔎 Business Scraper</h2>
@@ -249,6 +282,7 @@
 
 
 
+<div class="unisearch" id="unisearch"><label for="uni-q">🔎 Ek hi search — active page mein dhoondein</label><div class="urow"><input type="search" id="uni-q" placeholder="Naam, phone ya area likhein… (jaise: Mars)"><select id="uni-scope" aria-label="Search scope"><option value="active">Active page</option><option value="all">Sab categories</option></select></div><div id="uni-results" aria-live="polite"></div></div>
   <div class="page" id="home-page">
   <h2>🏠 Home — Dashboard (sirf kul tadaad)</h2>
   <div class="catgrid" id="catgrid"></div>
@@ -1061,7 +1095,7 @@ function renderEduBars(){
 }
 var EDU_PHONE_COUNT = {};
 EDU.forEach(function(x){ if(x.phone){ var d=telDigits(x.phone); EDU_PHONE_COUNT[d]=(EDU_PHONE_COUNT[d]||0)+1; } });
-var eduShown = 100;
+var eduShown = 50;
 function renderEdu(){
   var q = $("edu-q").value.trim().toLowerCase();
   var cat = $("edu-cat").value, city = $("edu-city").value;
@@ -1135,7 +1169,7 @@ function showPage(name){
   $("edu-section").classList.toggle("active",isEdu);
   document.querySelectorAll("#drawer .navitem").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-page")===name); });
   $("page-title").textContent=PAGE_TITLES[name];
-  if(isEdu){ $("edu-cat").value=name; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=100; renderEdu(); }
+  if(isEdu){ $("edu-cat").value=name; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=50; renderEdu(); }
   closeDrawer();
   try{ history.replaceState(null,"","#"+name); }catch(e){}
   window.scrollTo({top:0});
@@ -1145,14 +1179,14 @@ $("menubtn").addEventListener("click",function(){ $("drawer").classList.contains
 $("scrim").addEventListener("click",closeDrawer);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer(); });
 document.querySelectorAll("#drawer .navitem").forEach(function(b){ b.addEventListener("click",function(){ showPage(b.getAttribute("data-page")); }); });
-$("edu-q").addEventListener("input", function(){ eduShown = 100; renderEdu(); });
+$("edu-q").addEventListener("input", function(){ eduShown = 50; renderEdu(); });
 $("edu-cat").addEventListener("change", function(){ setSection(this.value); });
-$("edu-city").addEventListener("change", function(){ eduShown = 100; renderEdu(); });
-$("edu-phoneonly").addEventListener("change", function(){ eduShown = 100; renderEdu(); });
-$("edu-more").addEventListener("click", function(){ eduShown += 100; renderEdu(); });
+$("edu-city").addEventListener("change", function(){ eduShown = 50; renderEdu(); });
+$("edu-phoneonly").addEventListener("change", function(){ eduShown = 50; renderEdu(); });
+$("edu-more").addEventListener("click", function(){ eduShown += 50; renderEdu(); });
 $("edu-bar-city").addEventListener("change", renderEduBars);
 $("edu-clear").addEventListener("click", function(){
-  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; eduShown = 100; renderEdu();
+  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; eduShown = 50; renderEdu();
 });
 
 function openArticle(){ $("article-view").classList.add("open"); $("article-card").style.display = "none"; $("article-view").scrollIntoView(); }
@@ -1163,6 +1197,33 @@ $("article-back2").addEventListener("click", closeArticle);
 renderCatGrid(); renderSimpleTotals(); $("nav-school").textContent=eduOf("School").length.toLocaleString("en-US"); $("nav-college").textContent=eduOf("College").length.toLocaleString("en-US"); $("nav-uni").textContent=eduOf("University").length.toLocaleString("en-US"); $("nav-cc").textContent=ROWS.length.toLocaleString("en-US"); document.querySelectorAll("#catgrid .catcard").forEach(function(c,i){ c.setAttribute("role","button"); c.setAttribute("tabindex","0"); var pg=["cc","School","College","University"][i]; c.addEventListener("click",function(){showPage(pg);}); }); renderEduBars(); $("edu-cat").value = "School"; renderEdu(); enhanceContactButtons(document);
 contactObserver.observe(document.body, {childList:true, subtree:true});
 showPage((location.hash||"#home").slice(1));
+
+
+/* Gemini Phase 1 */
+(function(){
+ var saved=""; try{saved=localStorage.getItem("bs-theme")||"";}catch(e){}
+ var theme=saved||(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+ function applyTheme(t){theme=t;document.documentElement.setAttribute("data-theme",t);$("themebtn").textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("bs-theme",t);}catch(e){}}
+ applyTheme(theme); $("themebtn").addEventListener("click",function(){applyTheme(theme==="dark"?"light":"dark");});
+ var current="home", oldShow=showPage;
+ showPage=function(name){current=name;oldShow(name);$("uni-q").placeholder=name==="cc"?"Call Centres mein dhoondein… (jaise: Mars)":name==="home"?"Sab categories mein dhoondein…":"Is page mein dhoondein…";};
+ document.querySelectorAll("#drawer .navitem").forEach(function(b){b.addEventListener("click",function(){current=b.getAttribute("data-page");});});
+ function syncActive(q){
+   if(current==="cc"){$("q").value=q;applyFilters();}
+   else if(current==="School"||current==="College"||current==="University"){$("edu-q").value=q;eduShown=50;renderEdu();}
+ }
+ function allResults(q){
+   var box=$("uni-results"); if(!q){box.className="";box.innerHTML="";return;}
+   var out=[];
+   ROWS.forEach(function(x){if((x.n+" "+x.c+" "+x.p).toLowerCase().indexOf(q)>-1&&out.length<50)out.push({n:x.n,c:"Call Centres",city:x.c,page:"cc"});});
+   EDU.forEach(function(x){if((x.name+" "+x.city+" "+x.phone+" "+x.address).toLowerCase().indexOf(q)>-1&&out.length<50)out.push({n:x.name,c:x.category,city:x.city,page:x.category});});
+   box.className="open"; box.innerHTML=out.length?out.map(function(x,i){return '<button type="button" class="uniresult" data-i="'+i+'"><b>'+esc(x.n)+'</b><br>'+esc(x.c)+' • '+esc(x.city)+'</button>';}).join(""):'<div class="bar-note">Koi record nahi mila.</div>';
+   box.querySelectorAll(".uniresult").forEach(function(b){b.addEventListener("click",function(){var x=out[+b.getAttribute("data-i")];showPage(x.page);$("uni-scope").value="active";syncActive(x.n.toLowerCase());});});
+ }
+ $("uni-q").addEventListener("input",function(){var q=this.value.trim().toLowerCase();if($("uni-scope").value==="all"||current==="home")allResults(q);else{$("uni-results").className="";syncActive(q);}});
+ $("uni-scope").addEventListener("change",function(){$("uni-q").dispatchEvent(new Event("input"));});
+ window.__bsPhase1={setPage:function(n){current=n;},search:function(q){$("uni-q").value=q;$("uni-q").dispatchEvent(new Event("input"));}};
+})();
 
 renderStats(); renderCityList(); renderCitySelect(); lbCityOptions(); renderAreaSelect(); barCityOptions(); renderBars(); $("newcount").textContent = "(" + (STATS.newc || 0).toLocaleString("en-US") + ")"; applyFilters();
 function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on); $("netbadge").textContent = on ? "Online" : "Offline — نیٹ درکار links par nishan hai"; }
