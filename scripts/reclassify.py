@@ -41,13 +41,17 @@ for x in pool:
     cat = classify(x); x['cat8'] = cat; buckets[cat].append(x)
 cats = {}
 def stats(rows, path):
+    cc=collections.Counter(x['city'] for x in rows)
+    # Halka summary: dashboard sirf Islamabad/Rawalpindi counts istemal karta hai;
+    # shehar-wise tafseel category shard se computed hoti hai (police city dashboard sameet).
     return {'total':len(rows),'phone':sum(bool(x.get('phone')) for x in rows),
             'address':sum(bool(x.get('address')) for x in rows),
             'website':sum(bool(x.get('website')) for x in rows),
-            'cities':dict(collections.Counter(x['city'] for x in rows)),'file':path}
+            'cityCount':len(cc),
+            'cities':{k:cc.get(k,0) for k in ('Islamabad','Rawalpindi')},'file':path}
 cats['Call Centres'] = {'total':len(cc),'phone':sum(bool(x.get('p')) for x in cc),
   'address':sum(bool(x.get('a')) for x in cc),'website':sum(bool(x.get('w')) for x in cc),
-  'cities':dict(collections.Counter(x.get('c','') for x in cc)),'file':'data/call-centres.json'}
+  'cityCount':len({x.get('c','') for x in cc}),'cities':{k:sum(1 for x in cc if x.get('c')==k) for k in ('Islamabad','Rawalpindi')},'file':'data/call-centres.json'}
 for cat, path in SHARDS.items():
     if cat=='Call Centres': continue
     rows = (schools+buckets.get('Schools',[])) if cat=='Schools' else (unis+buckets.get('Universities',[])) if cat=='Universities' else buckets.get(cat,[])
