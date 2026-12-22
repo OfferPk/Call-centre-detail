@@ -22,7 +22,7 @@ for cat,path in shards.items():
     for x in rows:
         if not x.get('source') or not x.get('fetched'):errors.append(f"missing source/fetched {x.get('name')}")
         ph=re.sub(r'[\s-]','',x.get('phone',''))
-        if re.match(r'^(?:\+?92|0)3\d{9}$',ph) and '111' not in ph[2:6] and cat not in ('Bike Spare Parts Shops','Rent a Car'):
+        if re.match(r'^(?:\+?92|0)3\d{9}$',ph) and '111' not in ph[2:6] and cat not in ('Bike Spare Parts Shops','Rent a Car','Police Stations','Police Offices'):  # official public numbers
             errors.append(f"personal mobile {x.get('name')} {x.get('phone')}")
 keys=[(x['name'].lower().strip(),x['city'].lower()) for x in allrows]
 dups=[k for k,c in collections.Counter(keys).items() if c>1]

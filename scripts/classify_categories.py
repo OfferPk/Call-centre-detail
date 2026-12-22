@@ -62,6 +62,8 @@ RETAIL = re.compile(r'supermarket|hypermarket|shopping|grocery|retail|\bstore\b|
 
 def classify(x):
     n = x['name'].lower(); src = x.get('source', '').lower()
+    if x.get('category') in CATS: return x['category']
+    if x.get('category')=='Police Offices': return 'Police Offices (IG/DIG/DPO)'
     if x.get('category') == 'School': return 'Schools'
     if x.get('category') == 'University': return 'Universities'
     if COURT.search(n): return 'Courts'
