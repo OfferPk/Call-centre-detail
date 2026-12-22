@@ -15,24 +15,53 @@ Business Scraper hai.
 
 ## Data
 
-### Taleemi idaray (22 Dec 2026)
+### Named categories (22 Dec 2026, Batch 73)
 
-- **15864** idaray — Schools **5763**, Colleges **10009**, Universities **92**
-- Islamabad **7554**, Rawalpindi (ضلع) **8310** (filhal sirf ye do sheher)
-- Har record ke saath source link aur fetch date; duplicate check
-  (naam+shehar+phone) har batch par chalta hai
-- Sources: HEC, FDE, FBISE, Punjab government, idaron ki apni websites,
-  public directories. Sirf idaray ka public number — zaati mobile kabhi nahi.
+Chief ka qaida: jo data jiss cheez ka fetch ho, usi ke naam ki category aur
+usi ka alag side-menu page banta hai. Dashboard card aur menu count data se
+khud gin kar aata hai. "General Businesses & Services" sirf woh bacha hua
+data hai jo kisi category se match na ho — ghair-taleemi record kabhi
+Colleges mein nahi jata. Aayenda fetch se pehle category/page tay hoga.
 
-### Call centres (26 Nov 2026)
+Kul **20,894** record, **29** categories:
 
-- **4,380** centres, **50** sheher (data se gini hui tadaad; purani README
-  mein 4,359 likha tha jo purana tha)
-- SECP status: **351 registered**, **573 not registered**, 62 ambiguous,
-  3,373 abhi check nahi hue
-- Tier: **319 RED**, **19 YELLOW**, baqi normal (—)
-- Islamabad: 552 centres — 551 SECP-checked (199 registered, 318 not registered,
-  34 ambiguous)
+- Call Centres: **4,380**
+- Schools: **5,763**
+- Colleges & Institutes: **3,542**
+- Universities: **92**
+- Hospitals & Clinics: **552**
+- Labs & Diagnostics: **314**
+- Pharmacies & Chemists: **197**
+- Banks: **1,210**
+- Finance & Exchange: **282**
+- Insurance: **78**
+- Govt Offices: **1,016**
+- Courts: **55**
+- Utilities: **274**
+- Police Stations: **89**
+- Police Offices (IG/DIG/DPO): **24**
+- Hotels: **117**
+- Food & Restaurants: **302**
+- Retail & Shops: **664**
+- Fuel & Auto: **490**
+- Bike Spare Parts Shops: **42**
+- Travel & Transport: **240**
+- Rent a Car: **44**
+- Telecom & Internet: **99**
+- IT & Software: **25**
+- NGOs & Welfare: **128**
+- Real Estate & Construction: **4**
+- Media & Entertainment: **14**
+- Sports & Fitness: **60**
+- General Businesses & Services: **797**
+
+- Police Stations / Police Offices aur Rent a Car: pehle Islamabad/Rawalpindi,
+  phir sooba ba sooba / sheher ba sheher (per-city collector files, integrator
+  hi code/merge karega). Emergency mein 15 dial karein.
+- Baqi Lahore/Karachi expansion Chief ke hukm par HOLD hai.
+- Har record ke saath source link aur fetch date; duplicate check har batch par
+- Sirf public number — zaati mobile kabhi nahi (Bike/Rent a Car mein sirf woh
+  business number jo shop/company ne khud public kiya ho)
 
 ## Card ke rang
 

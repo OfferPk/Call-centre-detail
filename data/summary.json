@@ -1,1 +1,387 @@
-{"version": "v20261222-1445", "lastUpdated": "2026-12-22", "total": 20783, "categories": {"Call Centres": {"total": 4380, "phone": 3162, "address": 3137, "website": 455, "cities": {"Rawalpindi": 861, "Lahore": 1442, "Karachi": 562, "Islamabad": 595, "Multan": 581, "Wah Cantt": 21, "Faisalabad": 37, "Okara": 6, "Bahawalpur": 25, "—": 86, "Peshawar": 16, "Hyderabad": 7, "Jhelum": 6, "Kohat": 2, "Haripur": 1, "Mansehra": 4, "Taxila": 5, "Jhang": 9, "Vehari": 4, "Sukkur": 1, "Gujranwala": 15, "Sialkot": 4, "Quetta": 7, "Abbottabad": 12, "Sheikhupura": 4, "Sargodha": 13, "Mardan": 1, "Dera Ghazi Khan": 1, "Lalamusa": 1, "Shah Faisal Town": 3, "Baffa": 1, "Gilgit": 4, "Sohawa": 1, "Daska": 1, "Sahiwal": 3, "Dera Ismail Khan": 1, "Kharian": 1, "Swabi": 1, "Gujrat": 2, "Kasur": 1, "Rahim Yar Khan": 2, "Nowshera": 2, "Charsadda": 2, "Muzaffarabad": 2, "Mirpurkhas": 1, "Nowshera Virkan": 1, "Rawalakot": 2, "Burewala": 2, "Kamoke": 2, "Attock": 1, "Pakistan (Remote / Multi-City)": 15}, "file": "data/call-centres.json"}, "Schools": {"total": 5763, "phone": 1617, "address": 5753, "website": 911, "cities": {"Islamabad": 2249, "Rawalpindi": 3514}, "file": "data/schools.json"}, "Colleges & Institutes": {"total": 6864, "phone": 4744, "address": 6749, "website": 4870, "cities": {"Islamabad": 3612, "Rawalpindi": 3252}, "file": "data/colleges.json"}, "Universities": {"total": 92, "phone": 85, "address": 88, "website": 86, "cities": {"Islamabad": 57, "Rawalpindi": 35}, "file": "data/universities.json"}, "Hospitals/Labs/Pharmacies": {"total": 884, "phone": 380, "address": 878, "website": 326, "cities": {"Islamabad": 474, "Rawalpindi": 410}, "file": "data/health.json"}, "Banks/Finance/Insurance": {"total": 1230, "phone": 1057, "address": 1223, "website": 1053, "cities": {"Islamabad": 733, "Rawalpindi": 497}, "file": "data/banks-finance.json"}, "Govt/Courts/Utilities": {"total": 965, "phone": 428, "address": 947, "website": 638, "cities": {"Rawalpindi": 516, "Islamabad": 449}, "file": "data/govt-utilities.json"}, "Hotels/Food/Retail/Fuel-Auto": {"total": 605, "phone": 188, "address": 603, "website": 368, "cities": {"Islamabad": 253, "Rawalpindi": 352}, "file": "data/retail-hospitality.json"}}, "cityExpansion": {"Lahore": {"Universities": 15, "file": "data/cities/lahore-universities.json"}, "Karachi": {"Universities": 15, "file": "data/cities/karachi-universities.json"}}}
+{
+ "version": "v20261222-1500",
+ "lastUpdated": "2026-12-22",
+ "total": 20894,
+ "categories": {
+  "Call Centres": {
+   "total": 4380,
+   "phone": 3162,
+   "address": 3137,
+   "website": 455,
+   "cities": {
+    "Rawalpindi": 861,
+    "Lahore": 1442,
+    "Karachi": 562,
+    "Islamabad": 595,
+    "Multan": 581,
+    "Wah Cantt": 21,
+    "Faisalabad": 37,
+    "Okara": 6,
+    "Bahawalpur": 25,
+    "—": 86,
+    "Peshawar": 16,
+    "Hyderabad": 7,
+    "Jhelum": 6,
+    "Kohat": 2,
+    "Haripur": 1,
+    "Mansehra": 4,
+    "Taxila": 5,
+    "Jhang": 9,
+    "Vehari": 4,
+    "Sukkur": 1,
+    "Gujranwala": 15,
+    "Sialkot": 4,
+    "Quetta": 7,
+    "Abbottabad": 12,
+    "Sheikhupura": 4,
+    "Sargodha": 13,
+    "Mardan": 1,
+    "Dera Ghazi Khan": 1,
+    "Lalamusa": 1,
+    "Shah Faisal Town": 3,
+    "Baffa": 1,
+    "Gilgit": 4,
+    "Sohawa": 1,
+    "Daska": 1,
+    "Sahiwal": 3,
+    "Dera Ismail Khan": 1,
+    "Kharian": 1,
+    "Swabi": 1,
+    "Gujrat": 2,
+    "Kasur": 1,
+    "Rahim Yar Khan": 2,
+    "Nowshera": 2,
+    "Charsadda": 2,
+    "Muzaffarabad": 2,
+    "Mirpurkhas": 1,
+    "Nowshera Virkan": 1,
+    "Rawalakot": 2,
+    "Burewala": 2,
+    "Kamoke": 2,
+    "Attock": 1,
+    "Pakistan (Remote / Multi-City)": 15
+   },
+   "file": "data/call-centres.json"
+  },
+  "Schools": {
+   "total": 5763,
+   "phone": 1617,
+   "address": 5753,
+   "website": 911,
+   "cities": {
+    "Islamabad": 2249,
+    "Rawalpindi": 3514
+   },
+   "file": "data/schools.json"
+  },
+  "Colleges & Institutes": {
+   "total": 3542,
+   "phone": 2900,
+   "address": 3491,
+   "website": 2418,
+   "cities": {
+    "Islamabad": 1900,
+    "Rawalpindi": 1642
+   },
+   "file": "data/colleges.json"
+  },
+  "Universities": {
+   "total": 92,
+   "phone": 85,
+   "address": 88,
+   "website": 86,
+   "cities": {
+    "Islamabad": 57,
+    "Rawalpindi": 35
+   },
+   "file": "data/universities.json"
+  },
+  "Hospitals & Clinics": {
+   "total": 552,
+   "phone": 206,
+   "address": 546,
+   "website": 215,
+   "cities": {
+    "Rawalpindi": 238,
+    "Islamabad": 314
+   },
+   "file": "data/hospitals.json"
+  },
+  "Labs & Diagnostics": {
+   "total": 314,
+   "phone": 217,
+   "address": 314,
+   "website": 226,
+   "cities": {
+    "Islamabad": 201,
+    "Rawalpindi": 113
+   },
+   "file": "data/labs.json"
+  },
+  "Pharmacies & Chemists": {
+   "total": 197,
+   "phone": 68,
+   "address": 196,
+   "website": 65,
+   "cities": {
+    "Islamabad": 53,
+    "Rawalpindi": 144
+   },
+   "file": "data/pharmacies.json"
+  },
+  "Banks": {
+   "total": 1210,
+   "phone": 1047,
+   "address": 1204,
+   "website": 1125,
+   "cities": {
+    "Islamabad": 681,
+    "Rawalpindi": 529
+   },
+   "file": "data/banks.json"
+  },
+  "Finance & Exchange": {
+   "total": 282,
+   "phone": 172,
+   "address": 281,
+   "website": 148,
+   "cities": {
+    "Islamabad": 164,
+    "Rawalpindi": 118
+   },
+   "file": "data/finance.json"
+  },
+  "Insurance": {
+   "total": 78,
+   "phone": 64,
+   "address": 78,
+   "website": 73,
+   "cities": {
+    "Islamabad": 40,
+    "Rawalpindi": 38
+   },
+   "file": "data/insurance.json"
+  },
+  "Govt Offices": {
+   "total": 1016,
+   "phone": 472,
+   "address": 976,
+   "website": 482,
+   "cities": {
+    "Rawalpindi": 587,
+    "Islamabad": 428,
+    "Lahore": 1
+   },
+   "file": "data/govt.json"
+  },
+  "Courts": {
+   "total": 55,
+   "phone": 21,
+   "address": 50,
+   "website": 24,
+   "cities": {
+    "Rawalpindi": 22,
+    "Islamabad": 33
+   },
+   "file": "data/courts.json"
+  },
+  "Utilities": {
+   "total": 274,
+   "phone": 122,
+   "address": 266,
+   "website": 266,
+   "cities": {
+    "Islamabad": 104,
+    "Rawalpindi": 170
+   },
+   "file": "data/utilities.json"
+  },
+  "Police Stations": {
+   "total": 89,
+   "phone": 71,
+   "address": 88,
+   "website": 83,
+   "cities": {
+    "Islamabad": 41,
+    "Rawalpindi": 48
+   },
+   "file": "data/police-stations.json"
+  },
+  "Police Offices (IG/DIG/DPO)": {
+   "total": 24,
+   "phone": 22,
+   "address": 21,
+   "website": 24,
+   "cities": {
+    "Islamabad": 12,
+    "Rawalpindi": 7,
+    "Lahore": 5
+   },
+   "file": "data/police-offices.json"
+  },
+  "Hotels": {
+   "total": 117,
+   "phone": 70,
+   "address": 117,
+   "website": 43,
+   "cities": {
+    "Rawalpindi": 81,
+    "Islamabad": 36
+   },
+   "file": "data/hotels.json"
+  },
+  "Food & Restaurants": {
+   "total": 302,
+   "phone": 212,
+   "address": 302,
+   "website": 261,
+   "cities": {
+    "Rawalpindi": 122,
+    "Islamabad": 180
+   },
+   "file": "data/food.json"
+  },
+  "Retail & Shops": {
+   "total": 664,
+   "phone": 298,
+   "address": 664,
+   "website": 553,
+   "cities": {
+    "Rawalpindi": 300,
+    "Islamabad": 364
+   },
+   "file": "data/retail.json"
+  },
+  "Fuel & Auto": {
+   "total": 490,
+   "phone": 107,
+   "address": 488,
+   "website": 287,
+   "cities": {
+    "Rawalpindi": 282,
+    "Islamabad": 208
+   },
+   "file": "data/fuel-auto.json"
+  },
+  "Bike Spare Parts Shops": {
+   "total": 42,
+   "phone": 38,
+   "address": 42,
+   "website": 10,
+   "cities": {
+    "Islamabad": 19,
+    "Rawalpindi": 23
+   },
+   "file": "data/bike-spare-parts.json"
+  },
+  "Travel & Transport": {
+   "total": 240,
+   "phone": 120,
+   "address": 240,
+   "website": 174,
+   "cities": {
+    "Islamabad": 129,
+    "Rawalpindi": 111
+   },
+   "file": "data/travel.json"
+  },
+  "Rent a Car": {
+   "total": 44,
+   "phone": 18,
+   "address": 44,
+   "website": 20,
+   "cities": {
+    "Islamabad": 24,
+    "Rawalpindi": 20
+   },
+   "file": "data/rent-a-car.json"
+  },
+  "Telecom & Internet": {
+   "total": 99,
+   "phone": 20,
+   "address": 99,
+   "website": 88,
+   "cities": {
+    "Rawalpindi": 59,
+    "Islamabad": 40
+   },
+   "file": "data/telecom.json"
+  },
+  "IT & Software": {
+   "total": 25,
+   "phone": 14,
+   "address": 25,
+   "website": 20,
+   "cities": {
+    "Rawalpindi": 14,
+    "Islamabad": 11
+   },
+   "file": "data/it-software.json"
+  },
+  "NGOs & Welfare": {
+   "total": 128,
+   "phone": 74,
+   "address": 119,
+   "website": 85,
+   "cities": {
+    "Rawalpindi": 47,
+    "Islamabad": 81
+   },
+   "file": "data/ngo-welfare.json"
+  },
+  "Real Estate & Construction": {
+   "total": 4,
+   "phone": 3,
+   "address": 4,
+   "website": 4,
+   "cities": {
+    "Islamabad": 1,
+    "Rawalpindi": 3
+   },
+   "file": "data/real-estate.json"
+  },
+  "Media & Entertainment": {
+   "total": 14,
+   "phone": 7,
+   "address": 14,
+   "website": 11,
+   "cities": {
+    "Rawalpindi": 5,
+    "Islamabad": 9
+   },
+   "file": "data/media.json"
+  },
+  "Sports & Fitness": {
+   "total": 60,
+   "phone": 25,
+   "address": 60,
+   "website": 32,
+   "cities": {
+    "Rawalpindi": 20,
+    "Islamabad": 40
+   },
+   "file": "data/sports.json"
+  },
+  "General Businesses & Services": {
+   "total": 797,
+   "phone": 494,
+   "address": 782,
+   "website": 566,
+   "cities": {
+    "Rawalpindi": 330,
+    "Islamabad": 467
+   },
+   "file": "data/general-businesses.json"
+  }
+ },
+ "cityExpansion": {
+  "Lahore": {
+   "Universities": 15,
+   "file": "data/cities/lahore-universities.json"
+  },
+  "Karachi": {
+   "Universities": 15,
+   "file": "data/cities/karachi-universities.json"
+  }
+ }
+}

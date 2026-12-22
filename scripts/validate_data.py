@@ -5,7 +5,9 @@ def load(p):
     try:return json.loads((root/p).read_text(encoding='utf-8'))
     except Exception as e:errors.append(f"{p}: invalid JSON {e}");return None
 summary=load('data/summary.json')
-shards={'Schools':'data/schools.json','Colleges & Institutes':'data/colleges.json','Universities':'data/universities.json','Hospitals/Labs/Pharmacies':'data/health.json','Banks/Finance/Insurance':'data/banks-finance.json','Govt/Courts/Utilities':'data/govt-utilities.json','Hotels/Food/Retail/Fuel-Auto':'data/retail-hospitality.json'}
+import importlib.util as _iu
+_sp=_iu.spec_from_file_location('cats',root/'scripts/classify_categories.py');_cm=_iu.module_from_spec(_sp);_sp.loader.exec_module(_cm)
+shards={k:v for k,v in _cm.FILES.items() if k!='Call Centres'}
 allrows=[];total=0
 cc=load('data/call-centres.json') or []
 if len(cc)!=4380:errors.append(f"Call Centres {len(cc)} != 4380")
@@ -20,7 +22,7 @@ for cat,path in shards.items():
     for x in rows:
         if not x.get('source') or not x.get('fetched'):errors.append(f"missing source/fetched {x.get('name')}")
         ph=re.sub(r'[\s-]','',x.get('phone',''))
-        if re.match(r'^(?:\+?92|0)3\d{9}$',ph) and '111' not in ph[2:6]:
+        if re.match(r'^(?:\+?92|0)3\d{9}$',ph) and '111' not in ph[2:6] and cat not in ('Bike Spare Parts Shops','Rent a Car'):
             errors.append(f"personal mobile {x.get('name')} {x.get('phone')}")
 keys=[(x['name'].lower().strip(),x['city'].lower()) for x in allrows]
 dups=[k for k,c in collections.Counter(keys).items() if c>1]
@@ -33,4 +35,12 @@ if 'فرخ' not in html:errors.append('article فرخ missing')
 if 'فاروق' in html:errors.append('article فاروق present')
 if errors:
     print('\n'.join(errors[:100]));sys.exit(1)
-print(f"OK total={total} cc={len(cc)} noncc={len(allrows)} duplicates=0 personal_mobiles=0 source_missing=0")
+
+# Batch73: classifier fallback gate - no non-education record may sit in Colleges
+import importlib.util
+_spec=importlib.util.spec_from_file_location('cls',root/'scripts/classify_categories.py');_m=importlib.util.module_from_spec(_spec);_spec.loader.exec_module(_m)
+for x in allrows:
+    if _m.classify(x)!=x.get('cat8'): errors.append(f"classifier mismatch {x['name']}: shard {x.get('cat8')} vs {_m.classify(x)}")
+if errors:
+    print('\n'.join(errors[:100]));sys.exit(1)
+print(f"OK total={total} cc={len(cc)} noncc={len(allrows)} duplicates=0 personal_mobiles=0 source_missing=0 classifier=consistent")
