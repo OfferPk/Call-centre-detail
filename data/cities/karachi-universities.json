@@ -1,0 +1,167 @@
+[
+ {
+  "name": "University of Karachi",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-99261300",
+  "website": "https://uok.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "NED University of Engineering and Technology",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-99261261",
+  "website": "https://neduet.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Dow University of Health Sciences",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-99215754",
+  "website": "https://duhs.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Jinnah Sindh Medical University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-99205185",
+  "website": "https://jsmu.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Institute of Business Administration Karachi",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-38104701",
+  "website": "https://iba.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Sindh Madressatul Islam University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-111111885",
+  "website": "https://smiu.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Dawood University of Engineering and Technology",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-99232645",
+  "website": "https://duet.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Benazir Bhutto Shaheed University Lyari",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-32744017",
+  "website": "https://bbsul.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Aga Khan University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "021-34930051",
+  "website": "https://aku.edu",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Hamdard University Karachi",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://hamdard.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "SZABIST University Karachi",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://szabist.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Sir Syed University of Engineering and Technology",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://ssuet.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Ziauddin University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://zu.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Muhammad Ali Jinnah University",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://jinnah.edu",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ },
+ {
+  "name": "Institute of Business Management Karachi",
+  "category": "University",
+  "cat8": "Universities",
+  "city": "Karachi",
+  "address": "Karachi",
+  "phone": "",
+  "website": "https://iobm.edu.pk",
+  "source": "https://sindhhec.gov.pk/academics-detail/",
+  "fetched": "2026-12-22"
+ }
+]
