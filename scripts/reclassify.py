@@ -3,7 +3,7 @@ Usage: python3 scripts/reclassify.py <version> [extra_records.json ...]
 Extra records are deduped by name+city against all existing + call centres.
 Schools/Universities/Call Centres shards are preserved as-is.
 """
-import json, pathlib, sys, collections
+import json, pathlib, sys, collections, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from classify_categories import classify, GENERAL, CATS, FILES
 root = pathlib.Path(__file__).resolve().parents[1]
@@ -59,7 +59,7 @@ for cat, path in SHARDS.items():
     (root/path).write_text(json.dumps(rows,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     cats[cat] = stats(rows, path)
 cats = {k:cats[k] for k in CATS if k in cats}
-summary = {'version':version,'lastUpdated':'2026-12-22',
+summary = {'version':version,'lastUpdated':datetime.date.today().isoformat(),
   'total':sum(c['total'] for c in cats.values()),'categories':cats,
   'cityExpansion':{'Lahore':{'Universities':15,'file':'data/cities/lahore-universities.json'},
                    'Karachi':{'Universities':15,'file':'data/cities/karachi-universities.json'}}}

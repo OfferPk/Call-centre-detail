@@ -20,6 +20,7 @@ CATS = ["Call Centres","Schools","Colleges & Institutes","Universities",
  "Travel & Transport","Rent a Car","Car Spare Parts Shops","Car Workshops & Mechanics",
  "Marriage Halls & Banquets","Mobile & Electronics Shops","Grocery & Supermarkets",
  "Bakeries & Sweets","Furniture Shops","Hardware & Building Material","Tyre & Battery Shops",
+ "Salons & Beauty Parlours","Printing & Photocopy Shops","Courier & Cargo Offices","Driving Schools",
  "Telecom & Internet","IT & Software",
  "NGOs & Welfare","Real Estate & Construction","Media & Entertainment",
  "Sports & Fitness", GENERAL]
@@ -36,6 +37,8 @@ FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
  "Marriage Halls & Banquets":"data/marriage-halls.json","Mobile & Electronics Shops":"data/mobile-electronics.json",
  "Grocery & Supermarkets":"data/grocery.json","Bakeries & Sweets":"data/bakeries.json","Furniture Shops":"data/furniture.json",
  "Hardware & Building Material":"data/hardware.json","Tyre & Battery Shops":"data/tyre-battery.json",
+ "Salons & Beauty Parlours":"data/salons.json","Printing & Photocopy Shops":"data/printing.json",
+ "Courier & Cargo Offices":"data/courier.json","Driving Schools":"data/driving-schools.json",
  "Telecom & Internet":"data/telecom.json",
  "IT & Software":"data/it-software.json","NGOs & Welfare":"data/ngo-welfare.json",
  "Real Estate & Construction":"data/real-estate.json",
@@ -65,6 +68,10 @@ BAKERY = re.compile(r'baker|bakeshop|sweets|mithai|confection')
 FURNITURE = re.compile(r'furniture|sofa|bedding|mattress')
 HARDWARE = re.compile(r'hardware|sanitary|building material|paint shop|tiles|marble|\bcement\b|steel trader|iron store')
 TYRE = re.compile(r'tyre|tire|battery shop|batteries')
+SALON = re.compile(r'\bsalon\b|beauty parlour|beauty parlor|\bbarber\b')
+PRINTING = re.compile(r'printing|photocopy|\bprinters\b')
+COURIER = re.compile(r'\bcourier\b|cargo (office|service|services|centre|center|terminal|point)|leopards|\btcs\b|fastex')
+DRIVING = re.compile(r'driving school|driving institute|institute of driving|driving training')
 BIKE = re.compile(r'motorcycle|\bbike\b|\bbikes\b|spare parts shop')
 FUELAUTO = re.compile(r'petrol|filling station|fill stn|\bcng\b|\blpg\b|fuel|gas station|oil depot|lubricant|\bauto\b|motor|tyre|tire|showroom|car dealer|workshop|service station|car care|car wash|battery shop|petroleum|yadea|chery|electric bikes')
 RENTCAR = re.compile(r'rent a car|rent-a-car|car rental|rentacar|car hire|rentals?\b.*\bcar\b|\bcar\b.*rentals?')
@@ -79,6 +86,13 @@ RETAIL = re.compile(r'supermarket|hypermarket|shopping|grocery|retail|\bstore\b|
 
 def classify(x):
     n = x['name'].lower(); src = x.get('source', '').lower()
+    # Batch 107 named categories: strong name signal wins so existing records
+    # move to their named category (zero deletion). Exclusions keep combos
+    # (rent-a-car+driving, salon academy, mobile+photocopy, restaurant) put.
+    if DRIVING.search(n) and 'rent a car' not in n: return 'Driving Schools'
+    if COURIER.search(n) and 'restaurant' not in n and 'lounge' not in n: return 'Courier & Cargo Offices'
+    if SALON.search(n) and 'academy' not in n and 'training institute' not in n: return 'Salons & Beauty Parlours'
+    if PRINTING.search(n) and 'mobile' not in n: return 'Printing & Photocopy Shops'
     if x.get('category') in CATS: return x['category']
     if x.get('category')=='Police Offices': return 'Police Offices (IG/DIG/DPO)'
     if x.get('category') == 'School': return 'Schools'
