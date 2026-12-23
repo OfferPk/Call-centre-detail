@@ -1,7 +1,7 @@
 {
- "version": "v20261224-0142",
+ "version": "v20261224-0155",
  "lastUpdated": "2026-12-24",
- "total": 126271,
+ "total": 126636,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -52,9 +52,9 @@
    "file": "data/universities.json"
   },
   "Hospitals & Clinics": {
-   "total": 7432,
-   "phone": 1733,
-   "address": 7383,
+   "total": 7434,
+   "phone": 1735,
+   "address": 7385,
    "website": 432,
    "cityCount": 564,
    "cities": {
@@ -64,23 +64,23 @@
    "file": "data/hospitals.json"
   },
   "Labs & Diagnostics": {
-   "total": 3389,
-   "phone": 1769,
-   "address": 3389,
-   "website": 1349,
-   "cityCount": 224,
+   "total": 3646,
+   "phone": 1906,
+   "address": 3646,
+   "website": 1585,
+   "cityCount": 306,
    "cities": {
-    "Islamabad": 384,
-    "Rawalpindi": 360
+    "Islamabad": 393,
+    "Rawalpindi": 369
    },
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 2251,
-   "phone": 775,
-   "address": 2250,
-   "website": 406,
-   "cityCount": 105,
+   "total": 2281,
+   "phone": 791,
+   "address": 2280,
+   "website": 432,
+   "cityCount": 108,
    "cities": {
     "Islamabad": 66,
     "Rawalpindi": 263
@@ -124,9 +124,9 @@
    "file": "data/insurance.json"
   },
   "Govt Offices": {
-   "total": 6712,
-   "phone": 3621,
-   "address": 5374,
+   "total": 6756,
+   "phone": 3665,
+   "address": 5418,
    "website": 3507,
    "cityCount": 906,
    "cities": {
@@ -148,9 +148,9 @@
    "file": "data/police-stations.json"
   },
   "Police Offices (IG/DIG/DPO)": {
-   "total": 1979,
-   "phone": 937,
-   "address": 1063,
+   "total": 1985,
+   "phone": 943,
+   "address": 1069,
    "website": 1552,
    "cityCount": 220,
    "cities": {
@@ -172,11 +172,11 @@
    "file": "data/courts.json"
   },
   "Utilities": {
-   "total": 3140,
-   "phone": 1323,
-   "address": 2293,
+   "total": 3148,
+   "phone": 1331,
+   "address": 2301,
    "website": 2963,
-   "cityCount": 643,
+   "cityCount": 644,
    "cities": {
     "Islamabad": 115,
     "Rawalpindi": 172
@@ -448,9 +448,9 @@
    "file": "data/it-software.json"
   },
   "NGOs & Welfare": {
-   "total": 5262,
-   "phone": 610,
-   "address": 3236,
+   "total": 5263,
+   "phone": 611,
+   "address": 3237,
    "website": 849,
    "cityCount": 204,
    "cities": {
@@ -472,9 +472,9 @@
    "file": "data/real-estate.json"
   },
   "Media & Entertainment": {
-   "total": 1129,
-   "phone": 886,
-   "address": 608,
+   "total": 1130,
+   "phone": 887,
+   "address": 609,
    "website": 194,
    "cityCount": 126,
    "cities": {
@@ -496,11 +496,11 @@
    "file": "data/sports.json"
   },
   "General Businesses & Services": {
-   "total": 2994,
-   "phone": 1739,
-   "address": 2978,
+   "total": 3010,
+   "phone": 1755,
+   "address": 2994,
    "website": 803,
-   "cityCount": 137,
+   "cityCount": 142,
    "cities": {
     "Islamabad": 530,
     "Rawalpindi": 346
