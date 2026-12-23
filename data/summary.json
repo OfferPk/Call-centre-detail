@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0730",
+ "version": "v20261223-0745",
  "lastUpdated": "2026-12-23",
- "total": 32101,
+ "total": 32185,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -17,7 +17,7 @@
   },
   "Schools": {
    "total": 5817,
-   "phone": 1651,
+   "phone": 1663,
    "address": 5806,
    "website": 951,
    "cityCount": 2,
@@ -29,7 +29,7 @@
   },
   "Colleges & Institutes": {
    "total": 3563,
-   "phone": 2921,
+   "phone": 2922,
    "address": 3512,
    "website": 2434,
    "cityCount": 2,
@@ -53,7 +53,7 @@
   },
   "Hospitals & Clinics": {
    "total": 552,
-   "phone": 273,
+   "phone": 274,
    "address": 546,
    "website": 215,
    "cityCount": 2,
@@ -65,7 +65,7 @@
   },
   "Labs & Diagnostics": {
    "total": 314,
-   "phone": 246,
+   "phone": 250,
    "address": 314,
    "website": 226,
    "cityCount": 2,
@@ -77,7 +77,7 @@
   },
   "Pharmacies & Chemists": {
    "total": 197,
-   "phone": 73,
+   "phone": 74,
    "address": 196,
    "website": 65,
    "cityCount": 2,
@@ -160,10 +160,10 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 2368,
-   "phone": 1272,
-   "address": 1390,
-   "website": 2277,
+   "total": 2370,
+   "phone": 1280,
+   "address": 1392,
+   "website": 2279,
    "cityCount": 246,
    "cities": {
     "Islamabad": 45,
@@ -173,7 +173,7 @@
   },
   "Police Offices (IG/DIG/DPO)": {
    "total": 1259,
-   "phone": 674,
+   "phone": 681,
    "address": 967,
    "website": 1223,
    "cityCount": 184,
@@ -209,7 +209,7 @@
   },
   "Retail & Shops": {
    "total": 672,
-   "phone": 348,
+   "phone": 355,
    "address": 672,
    "website": 555,
    "cityCount": 10,
@@ -232,11 +232,11 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 5096,
-   "phone": 2915,
-   "address": 5076,
+   "total": 5170,
+   "phone": 2916,
+   "address": 5150,
    "website": 352,
-   "cityCount": 847,
+   "cityCount": 851,
    "cities": {
     "Islamabad": 40,
     "Rawalpindi": 58
@@ -256,11 +256,11 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 2484,
-   "phone": 1807,
-   "address": 2446,
+   "total": 2492,
+   "phone": 1817,
+   "address": 2454,
    "website": 333,
-   "cityCount": 443,
+   "cityCount": 446,
    "cities": {
     "Islamabad": 76,
     "Rawalpindi": 42
@@ -341,7 +341,7 @@
   },
   "General Businesses & Services": {
    "total": 879,
-   "phone": 517,
+   "phone": 521,
    "address": 863,
    "website": 581,
    "cityCount": 57,
