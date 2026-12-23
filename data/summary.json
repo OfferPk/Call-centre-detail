@@ -1,7 +1,7 @@
 {
- "version": "v20261223-1635",
+ "version": "v20261223-1645",
  "lastUpdated": "2026-12-23",
- "total": 53693,
+ "total": 54048,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -52,14 +52,14 @@
    "file": "data/universities.json"
   },
   "Hospitals & Clinics": {
-   "total": 1759,
-   "phone": 764,
-   "address": 1723,
+   "total": 1869,
+   "phone": 874,
+   "address": 1833,
    "website": 319,
-   "cityCount": 285,
+   "cityCount": 294,
    "cities": {
     "Islamabad": 344,
-    "Rawalpindi": 268
+    "Rawalpindi": 273
    },
    "file": "data/hospitals.json"
   },
@@ -88,14 +88,14 @@
    "file": "data/pharmacies.json"
   },
   "Banks": {
-   "total": 5172,
-   "phone": 5077,
-   "address": 5166,
+   "total": 5417,
+   "phone": 5322,
+   "address": 5411,
    "website": 4546,
-   "cityCount": 524,
+   "cityCount": 525,
    "cities": {
-    "Islamabad": 730,
-    "Rawalpindi": 561
+    "Islamabad": 733,
+    "Rawalpindi": 565
    },
    "file": "data/banks.json"
   },
