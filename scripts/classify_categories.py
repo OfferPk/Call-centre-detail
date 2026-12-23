@@ -19,6 +19,7 @@ CATS = ["Call Centres","Schools","Colleges & Institutes","Universities",
  "Hotels","Food & Restaurants","Retail & Shops","Fuel & Auto","Bike Spare Parts Shops",
  "Travel & Transport","Rent a Car","Car Spare Parts Shops","Car Workshops & Mechanics",
  "Marriage Halls & Banquets","Mobile & Electronics Shops","Grocery & Supermarkets",
+ "Bakeries & Sweets","Furniture Shops","Hardware & Building Material","Tyre & Battery Shops",
  "Telecom & Internet","IT & Software",
  "NGOs & Welfare","Real Estate & Construction","Media & Entertainment",
  "Sports & Fitness", GENERAL]
@@ -33,7 +34,9 @@ FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
  "Travel & Transport":"data/travel.json","Rent a Car":"data/rent-a-car.json",
  "Car Spare Parts Shops":"data/car-spare-parts.json","Car Workshops & Mechanics":"data/car-workshops.json",
  "Marriage Halls & Banquets":"data/marriage-halls.json","Mobile & Electronics Shops":"data/mobile-electronics.json",
- "Grocery & Supermarkets":"data/grocery.json","Telecom & Internet":"data/telecom.json",
+ "Grocery & Supermarkets":"data/grocery.json","Bakeries & Sweets":"data/bakeries.json","Furniture Shops":"data/furniture.json",
+ "Hardware & Building Material":"data/hardware.json","Tyre & Battery Shops":"data/tyre-battery.json",
+ "Telecom & Internet":"data/telecom.json",
  "IT & Software":"data/it-software.json","NGOs & Welfare":"data/ngo-welfare.json",
  "Real Estate & Construction":"data/real-estate.json",
  "Media & Entertainment":"data/media.json","Sports & Fitness":"data/sports.json",
@@ -58,6 +61,10 @@ WORKSHOP = re.compile(r'car workshop|auto workshop|motor workshop|\bmechanic\b|\
 MARRIAGE = re.compile(r'marriage hall|banquet|marquee|wedding hall|event lawn|shadi hall')
 MOBILESHOP = re.compile(r'mobile shop|mobile store|electronics shop|mobile centre|mobile center|cellular')
 GROCERY = re.compile(r'grocery|supermarket|cash and carry|cash & carry|departmental store|hypermarket')
+BAKERY = re.compile(r'baker|bakeshop|sweets|mithai|confection')
+FURNITURE = re.compile(r'furniture|sofa|bedding|mattress')
+HARDWARE = re.compile(r'hardware|sanitary|building material|paint shop|tiles|marble|\bcement\b|steel trader|iron store')
+TYRE = re.compile(r'tyre|tire|battery shop|batteries')
 BIKE = re.compile(r'motorcycle|\bbike\b|\bbikes\b|spare parts shop')
 FUELAUTO = re.compile(r'petrol|filling station|fill stn|\bcng\b|\blpg\b|fuel|gas station|oil depot|lubricant|\bauto\b|motor|tyre|tire|showroom|car dealer|workshop|service station|car care|car wash|battery shop|petroleum|yadea|chery|electric bikes')
 RENTCAR = re.compile(r'rent a car|rent-a-car|car rental|rentacar|car hire|rentals?\b.*\bcar\b|\bcar\b.*rentals?')
@@ -68,7 +75,7 @@ NGO = re.compile(r'welfare|foundation|trust\b|ngo|charity|orphan|edhi|saylani|re
 REAL = re.compile(r'real estate|property|housing society|developers|builders|construction|architect|interior design|estate agency')
 MEDIA = re.compile(r'television|\btv\b|radio|news|media|newspaper|magazine|film|production house|cinema|joyland|entertainment')
 SPORTS = re.compile(r'sport|cricket|football|stadium|\bgym\b|fitness|gymkhana|safari club|\bclub\b')
-RETAIL = re.compile(r'supermarket|hypermarket|shopping|grocery|retail|\bstore\b|\bstores\b|\bshop\b|\bmart\b|\bmall\b|boutique|fashion|garments|shoes|footwear|stylo|ndure|electronics|haier|furniture|jewell|diamond|\bgold\b|watch|optics|camera|bookshop|book store|stationery|\btoy\b|gift|cosmetic|beauty|salon|\bspa\b|general store|departmental|wholesale|distributor|traders|trading|foam|inverter|solar|generator|air condition|refrigeration|home appliance|sanitary|hardware|\bpaint\b|tiles|marble|cement|printing|\bpress\b|photocopy|photography|studio|decoration|catering|security services|cleaning|laundry|dry clean|tailor|franchise|cash and carry|dealer|khaadi|outfitters|limelight|insignia|borjan|imtiaz|inverex|dawlance|gul ahmed|ideas by')
+RETAIL = re.compile(r'supermarket|hypermarket|shopping|grocery|retail|\bstore\b|\bstores\b|\bshop\b|\bmart\b|\bmall\b|boutique|fashion|garments|shoes|footwear|stylo|ndure|electronics|haier|furniture|jewell|diamond|\bgold\b|watch|optics|camera|bookshop|book store|stationery|\btoy\b|gift|cosmetic|beauty|salon|\bspa\b|general store|departmental|wholesale|distributor|traders|trading|foam|inverter|solar|generator|air condition|refrigeration|home appliance|sanitary|hardware|\bpaint\b|tiles|marble|\bcement\b|printing|\bpress\b|photocopy|photography|studio|decoration|catering|security services|cleaning|laundry|dry clean|tailor|franchise|cash and carry|dealer|khaadi|outfitters|limelight|insignia|borjan|imtiaz|inverex|dawlance|gul ahmed|ideas by')
 
 def classify(x):
     n = x['name'].lower(); src = x.get('source', '').lower()
@@ -92,6 +99,10 @@ def classify(x):
     if GROCERY.search(n): return 'Grocery & Supermarkets'
     if MOBILESHOP.search(n): return 'Mobile & Electronics Shops'
     if CARSPARE.search(n) and 'bike' not in n and 'motorcycle' not in n: return 'Car Spare Parts Shops'
+    if BAKERY.search(n): return 'Bakeries & Sweets'
+    if TYRE.search(n) and 'motorcycle' not in n and 'bike' not in n: return 'Tyre & Battery Shops'
+    if FURNITURE.search(n): return 'Furniture Shops'
+    if HARDWARE.search(n): return 'Hardware & Building Material'
     if BIKE.search(n): return 'Bike Spare Parts Shops'
     if WORKSHOP.search(n) and 'motorcycle' not in n and 'bike' not in n: return 'Car Workshops & Mechanics'
     if RENTCAR.search(n): return 'Rent a Car'
