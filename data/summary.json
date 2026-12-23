@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0530",
+ "version": "v20261223-0630",
  "lastUpdated": "2026-12-23",
- "total": 31086,
+ "total": 31469,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -53,7 +53,7 @@
   },
   "Hospitals & Clinics": {
    "total": 552,
-   "phone": 272,
+   "phone": 273,
    "address": 546,
    "website": 215,
    "cityCount": 2,
@@ -160,8 +160,8 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 2365,
-   "phone": 1214,
+   "total": 2366,
+   "phone": 1264,
    "address": 1388,
    "website": 2275,
    "cityCount": 245,
@@ -172,11 +172,11 @@
    "file": "data/police-stations.json"
   },
   "Police Offices (IG/DIG/DPO)": {
-   "total": 1224,
-   "phone": 660,
+   "total": 1257,
+   "phone": 668,
    "address": 965,
-   "website": 1206,
-   "cityCount": 174,
+   "website": 1221,
+   "cityCount": 184,
    "cities": {
     "Islamabad": 53,
     "Rawalpindi": 25
@@ -209,7 +209,7 @@
   },
   "Retail & Shops": {
    "total": 672,
-   "phone": 345,
+   "phone": 346,
    "address": 672,
    "website": 555,
    "cityCount": 10,
@@ -221,7 +221,7 @@
   },
   "Fuel & Auto": {
    "total": 513,
-   "phone": 132,
+   "phone": 143,
    "address": 511,
    "website": 288,
    "cityCount": 18,
@@ -232,14 +232,14 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 4515,
-   "phone": 2690,
-   "address": 4495,
-   "website": 340,
-   "cityCount": 829,
+   "total": 4695,
+   "phone": 2850,
+   "address": 4675,
+   "website": 346,
+   "cityCount": 834,
    "cities": {
-    "Islamabad": 26,
-    "Rawalpindi": 39
+    "Islamabad": 28,
+    "Rawalpindi": 44
    },
    "file": "data/bike-spare-parts.json"
   },
@@ -256,14 +256,14 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 2088,
-   "phone": 1447,
-   "address": 2059,
-   "website": 283,
-   "cityCount": 426,
+   "total": 2257,
+   "phone": 1622,
+   "address": 2219,
+   "website": 310,
+   "cityCount": 431,
    "cities": {
-    "Islamabad": 65,
-    "Rawalpindi": 35
+    "Islamabad": 76,
+    "Rawalpindi": 42
    },
    "file": "data/rent-a-car.json"
   },
