@@ -1,7 +1,7 @@
 {
- "version": "v20261223-1645",
+ "version": "v20261223-1715",
  "lastUpdated": "2026-12-23",
- "total": 54048,
+ "total": 58800,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -88,14 +88,14 @@
    "file": "data/pharmacies.json"
   },
   "Banks": {
-   "total": 5417,
-   "phone": 5322,
-   "address": 5411,
-   "website": 4546,
-   "cityCount": 525,
+   "total": 9880,
+   "phone": 9785,
+   "address": 9057,
+   "website": 9009,
+   "cityCount": 1052,
    "cities": {
-    "Islamabad": 733,
-    "Rawalpindi": 565
+    "Islamabad": 754,
+    "Rawalpindi": 621
    },
    "file": "data/banks.json"
   },
@@ -124,11 +124,11 @@
    "file": "data/insurance.json"
   },
   "Govt Offices": {
-   "total": 2852,
-   "phone": 1250,
-   "address": 2405,
-   "website": 1810,
-   "cityCount": 691,
+   "total": 3004,
+   "phone": 1251,
+   "address": 2555,
+   "website": 1962,
+   "cityCount": 703,
    "cities": {
     "Islamabad": 436,
     "Rawalpindi": 589
@@ -160,11 +160,11 @@
    "file": "data/police-offices.json"
   },
   "Courts": {
-   "total": 162,
-   "phone": 43,
+   "total": 255,
+   "phone": 47,
    "address": 74,
-   "website": 103,
-   "cityCount": 87,
+   "website": 142,
+   "cityCount": 153,
    "cities": {
     "Islamabad": 34,
     "Rawalpindi": 22
@@ -172,11 +172,11 @@
    "file": "data/courts.json"
   },
   "Utilities": {
-   "total": 2325,
-   "phone": 947,
-   "address": 1478,
-   "website": 2294,
-   "cityCount": 508,
+   "total": 2369,
+   "phone": 1025,
+   "address": 1522,
+   "website": 2338,
+   "cityCount": 517,
    "cities": {
     "Islamabad": 109,
     "Rawalpindi": 171
