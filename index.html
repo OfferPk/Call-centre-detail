@@ -343,13 +343,13 @@ html[data-theme="dark"] .lbl{color:#cbd5e1}
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261223-1130</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261223-1150</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
 
 
-<div class="unisearch" id="unisearch"><label for="uni-q">🌐 Bara search — tamam 29 categories mein dhoondein</label><div class="urow"><input type="search" id="uni-q" autocomplete="off" placeholder="Naam, sheher, phone ya category likhein…"><select id="uni-scope" aria-label="Bara search scope"><option value="all" selected>🌐 Tamam 29 categories</option><option value="active">📂 Sirf ye category</option></select></div><div class="uniscope" id="uni-scope-line">Ye <b>bara search</b> hai: talash <b>tamam 29 categories</b> mein hai. Category page ke andar wala search sirf usi category mein dhoondta hai.</div><div id="uni-results" aria-live="polite"></div></div>
+<div class="unisearch" id="unisearch"><label for="uni-q">🌐 Bara search — tamam 34 categories mein dhoondein</label><div class="urow"><input type="search" id="uni-q" autocomplete="off" placeholder="Naam, sheher, phone ya category likhein…"><select id="uni-scope" aria-label="Bara search scope"><option value="all" selected>🌐 Tamam 34 categories</option><option value="active">📂 Sirf ye category</option></select></div><div class="uniscope" id="uni-scope-line">Ye <b>bara search</b> hai: talash <b>tamam 34 categories</b> mein hai. Category page ke andar wala search sirf usi category mein dhoondta hai.</div><div id="uni-results" aria-live="polite"></div></div>
   <div class="page" id="home-page">
   <h2>🏠 Home — Dashboard (sirf kul tadaad)</h2>
   <div class="catgrid" id="catgrid"></div>
@@ -605,7 +605,7 @@ prepareCCRows();
 
 function renderStats(){
   var s = STATS;
-  $("datadate").textContent = "Data: 22 Dec 2026";
+  $("datadate").textContent = "Data: 23 Dec 2026";
   var items = [
     ["Total Centres", s.total, "", false, true],
     ["Registered", s.reg, "green", true, false],
@@ -1064,7 +1064,7 @@ $("lb-dl").addEventListener("click", lbDownload);
 
 /* ===== Business Scraper: taleemi categories (batch 1, 19 Dec 2026) ===== */
 var EDU = [];
-var CAT_META={"Call Centres":["📋","#2563eb","cc"],"Schools":["🏫","#15803d","School"],"Colleges & Institutes":["🎒","#c2410c","College"],"Universities":["🎓","#8e44ad","University"],"Hospitals & Clinics":["🏥","#dc2626"],"Labs & Diagnostics":["🔬","#be123c"],"Pharmacies & Chemists":["💊","#db2777"],"Banks":["🏦","#0e7490"],"Finance & Exchange":["💱","#0e7490"],"Insurance":["🛡️","#0369a1"],"Govt Offices":["🏛️","#475569"],"Courts":["⚖️","#334155"],"Utilities":["💡","#a16207"],"Police Stations":["🚔","#1d4ed8"],"Police Offices (IG/DIG/DPO)":["👮","#1e40af"],"Hotels":["🏨","#b45309"],"Food & Restaurants":["🍽️","#c2410c"],"Retail & Shops":["🛍️","#9333ea"],"Fuel & Auto":["⛽","#57534e"],"Bike Spare Parts Shops":["🏍️","#b91c1c"],"Travel & Transport":["🚌","#0284c7"],"Rent a Car":["🚗","#0369a1"],"Telecom & Internet":["📶","#1d4ed8"],"IT & Software":["💻","#4f46e5"],"NGOs & Welfare":["🤲","#047857"],"Real Estate & Construction":["🏗️","#a16207"],"Media & Entertainment":["📺","#c026d3"],"Sports & Fitness":["🏏","#15803d"],"General Businesses & Services":["🧰","#0f766e"]};
+var CAT_META={"Call Centres":["📋","#2563eb","cc"],"Schools":["🏫","#15803d","School"],"Colleges & Institutes":["🎒","#c2410c","College"],"Universities":["🎓","#8e44ad","University"],"Hospitals & Clinics":["🏥","#dc2626"],"Labs & Diagnostics":["🔬","#be123c"],"Pharmacies & Chemists":["💊","#db2777"],"Banks":["🏦","#0e7490"],"Finance & Exchange":["💱","#0e7490"],"Insurance":["🛡️","#0369a1"],"Govt Offices":["🏛️","#475569"],"Courts":["⚖️","#334155"],"Utilities":["💡","#a16207"],"Police Stations":["🚔","#1d4ed8"],"Police Offices (IG/DIG/DPO)":["👮","#1e40af"],"Hotels":["🏨","#b45309"],"Food & Restaurants":["🍽️","#c2410c"],"Retail & Shops":["🛍️","#9333ea"],"Fuel & Auto":["⛽","#57534e"],"Bike Spare Parts Shops":["🏍️","#b91c1c"],"Travel & Transport":["🚌","#0284c7"],"Rent a Car":["🚗","#0369a1"],"Telecom & Internet":["📶","#1d4ed8"],"IT & Software":["💻","#4f46e5"],"NGOs & Welfare":["🤲","#047857"],"Real Estate & Construction":["🏗️","#a16207"],"Media & Entertainment":["📺","#c026d3"],"Sports & Fitness":["🏏","#15803d"],"Car Spare Parts Shops":["🔩","#9a3412"],"Car Workshops & Mechanics":["🔧","#7c2d12"],"Marriage Halls & Banquets":["💍","#be185d"],"Mobile & Electronics Shops":["📱","#6d28d9"],"Grocery & Supermarkets":["🛒","#15803d"],"General Businesses & Services":["🧰","#0f766e"]};
 var EDU_COLORS={};Object.keys(CAT_META).forEach(function(c){EDU_COLORS[c]=CAT_META[c][1];});EDU_COLORS.School="#15803d";EDU_COLORS.College="#c2410c";EDU_COLORS.University="#8e44ad";
 function eduOf(cat){ var map={"School":"Schools","College":"Colleges & Institutes","University":"Universities"}; var want=map[cat]||cat; return EDU.filter(function(x){ return (x.cat8||x.category) === want; }); }
 function cnt(list, fn){ return list.filter(fn).length; }
@@ -1130,7 +1130,7 @@ EDU.forEach(function(x){ if(x.phone){ var d=telDigits(x.phone); EDU_PHONE_COUNT[
 var eduShown = 30;
 var policeDashCache="";
 function renderPoliceDash(cat){
-  var box=$("police-dash"); if(cat!=="Police Stations"&&cat!=="Police Offices (IG/DIG/DPO)"&&cat!=="Bike Spare Parts Shops"&&cat!=="Rent a Car"){box.style.display="none";policeDashCache="";return;}
+  var box=$("police-dash"); if(cat!=="Police Stations"&&cat!=="Police Offices (IG/DIG/DPO)"&&cat!=="Bike Spare Parts Shops"&&cat!=="Rent a Car"&&cat!=="Car Spare Parts Shops"&&cat!=="Car Workshops & Mechanics"){box.style.display="none";policeDashCache="";return;}
   var want=cat, rows=[], by={};
   for(var i=0;i<EDU.length;i++){var x=EDU[i]; if((x.cat8||x.category)!==want)continue; rows.push(x); var c=x.city||"—"; by[c]=by[c]||{t:0,p:0}; by[c].t++; if(x.phone)by[c].p++;}
   var cities=Object.keys(by).sort(function(a,b){return by[b].t-by[a].t||a.localeCompare(b);});
@@ -1178,7 +1178,7 @@ function renderEdu(){
   }
   renderPoliceDash(cat);
   $("edu-search-label").textContent="📂 Is category mein talash — sirf "+want;
-  $("edu-search-hint").textContent="Ye andar wala search hai: sirf "+want+" ke "+catTotal.toLocaleString("en-US")+" record mein talash hogi. Tamam 29 categories ke liye oopar wala bara search istemal karein.";
+  $("edu-search-hint").textContent="Ye andar wala search hai: sirf "+want+" ke "+catTotal.toLocaleString("en-US")+" record mein talash hogi. Tamam 34 categories ke liye oopar wala bara search istemal karein.";
   $("edu-q").placeholder=(want==="Police Stations"?"Bharakhu, Saddar…":"Naam, sheher ya phone…");
   if(eduShown>list.length && list.length) eduShown=Math.ceil(list.length/30)*30;
   var eduStart=Math.max(0,eduShown-30);
@@ -1326,13 +1326,13 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  function applyTheme(t){theme=t;document.documentElement.setAttribute("data-theme",t);$("themebtn").textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("bs-theme",t);}catch(e){}}
  applyTheme(theme); $("themebtn").addEventListener("click",function(){applyTheme(theme==="dark"?"light":"dark");});
  var current="home", oldShow=showPage;
- var SYN={"Call Centres":"call centre center bpo","Schools":"school schools taleemi","Colleges & Institutes":"college colleges institute institutes","Universities":"university universities","Hospitals & Clinics":"hospital hospitals clinic clinics sehat","Labs & Diagnostics":"lab labs laboratory diagnostic diagnostics test","Pharmacies & Chemists":"pharmacy pharmacies chemist chemists dawai medical store","Banks":"bank banks banking","Finance & Exchange":"finance exchange money","Insurance":"insurance bima","Govt Offices":"government govt office offices sarkari","Courts":"court courts adalat","Utilities":"utility utilities bijli gas pani","Police Stations":"police station stations thana thany thanay","Police Offices (IG/DIG/DPO)":"police office offices ig dig dpo cpo","Hotels":"hotel hotels","Food & Restaurants":"food restaurant restaurants khana","Retail & Shops":"retail shop shops dukaan store","Fuel & Auto":"fuel auto petrol pump workshop car","Bike Spare Parts Shops":"bike motorcycle spare parts shop shops","Travel & Transport":"travel transport bus tour","Rent a Car":"rent car rental rentacar gaari gari","Telecom & Internet":"telecom internet mobile network","IT & Software":"it software computer","NGOs & Welfare":"ngo welfare charity","Real Estate & Construction":"real estate construction property","Media & Entertainment":"media entertainment tv radio","Sports & Fitness":"sports fitness gym","General Businesses & Services":"business service services"};
+ var SYN={"Call Centres":"call centre center bpo","Schools":"school schools taleemi","Colleges & Institutes":"college colleges institute institutes","Universities":"university universities","Hospitals & Clinics":"hospital hospitals clinic clinics sehat","Labs & Diagnostics":"lab labs laboratory diagnostic diagnostics test","Pharmacies & Chemists":"pharmacy pharmacies chemist chemists dawai medical store","Banks":"bank banks banking","Finance & Exchange":"finance exchange money","Insurance":"insurance bima","Govt Offices":"government govt office offices sarkari","Courts":"court courts adalat","Utilities":"utility utilities bijli gas pani","Police Stations":"police station stations thana thany thanay","Police Offices (IG/DIG/DPO)":"police office offices ig dig dpo cpo","Hotels":"hotel hotels","Food & Restaurants":"food restaurant restaurants khana","Retail & Shops":"retail shop shops dukaan store","Fuel & Auto":"fuel auto petrol pump cng","Bike Spare Parts Shops":"bike motorcycle","Travel & Transport":"travel transport bus tour","Rent a Car":"rent car rental rentacar gaari gari","Telecom & Internet":"telecom internet mobile network","IT & Software":"it software computer","NGOs & Welfare":"ngo welfare charity","Real Estate & Construction":"real estate construction property","Media & Entertainment":"media entertainment tv radio","Sports & Fitness":"sports fitness gym","Car Spare Parts Shops":"car spare parts auto parts gaari purzay","Car Workshops & Mechanics":"car workshop mechanic mistri denting painting","Marriage Halls & Banquets":"marriage hall banquet marquee shadi wedding","Mobile & Electronics Shops":"mobile electronics phone shop","Grocery & Supermarkets":"grocery supermarket cash carry kiryana","General Businesses & Services":"business service services"};
  var INDEX=null,indexPromise=null,lastResults=[],lastCounts={},shownResults=30,chipCat="",searchSeq=0;
  function catLabelForPage(pg){return pg==="home"?"Home":pg==="cc"?"Call Centres":catForPage(pg);}
  function scopeLine(){
    var line=$("uni-scope-line");
-   if($("uni-scope").value==="all"){line.innerHTML="Ye <b>bara search</b> hai: talash <b>tamam 29 categories</b> mein hai. Category page ke andar wala search sirf usi category mein dhoondta hai.";}
-   else{line.innerHTML="Bara search abhi sirf <b>"+esc(catLabelForPage(current))+"</b> par hai. <button type=\"button\" id=\"uni-back-all\">Tamam 29 categories mein talash karein</button>";
+   if($("uni-scope").value==="all"){line.innerHTML="Ye <b>bara search</b> hai: talash <b>tamam 34 categories</b> mein hai. Category page ke andar wala search sirf usi category mein dhoondta hai.";}
+   else{line.innerHTML="Bara search abhi sirf <b>"+esc(catLabelForPage(current))+"</b> par hai. <button type=\"button\" id=\"uni-back-all\">Tamam 34 categories mein talash karein</button>";
      var b=$("uni-back-all"); if(b)b.addEventListener("click",function(){$("uni-scope").value="all";chipCat="";scopeLine();runSearch();});}
    $("uni-q").placeholder=$("uni-scope").value==="all"?"Rent a Car, Honda, Police…":catLabelForPage(current)+" mein dhoondein…";
  }
@@ -1405,7 +1405,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
    var q=normSearch(rawQ), box=$("uni-results"), seq=++searchSeq;
    chipCat=""; shownResults=30;
    if(q.length<2){box.className="";box.innerHTML="";lastResults=[];lastCounts={};return;}
-   box.className="open"; box.innerHTML='<div class="bar-note" style="margin-top:8px">Tamam 29 categories mein talash ho rahi hai… keyboard chalta rahega, thoda intezaar karein.</div>';
+   box.className="open"; box.innerHTML='<div class="bar-note" style="margin-top:8px">Tamam 34 categories mein talash ho rahi hai… keyboard chalta rahega, thoda intezaar karein.</div>';
    await buildIndex();
    if(seq!==searchSeq)return;
    var toks=q.split(/\s+/).filter(Boolean), out=[], counts={};
@@ -1444,7 +1444,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;scopeLine();},search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();allResults(q);}};
 })();
 
-var APP_VERSION="v20261223-1130"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20261223-1150"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
