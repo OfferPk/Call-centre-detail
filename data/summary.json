@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0745",
+ "version": "v20261223-0815",
  "lastUpdated": "2026-12-23",
- "total": 32185,
+ "total": 32538,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -28,13 +28,13 @@
    "file": "data/schools.json"
   },
   "Colleges & Institutes": {
-   "total": 3563,
+   "total": 3566,
    "phone": 2922,
-   "address": 3512,
-   "website": 2434,
+   "address": 3515,
+   "website": 2437,
    "cityCount": 2,
    "cities": {
-    "Islamabad": 1909,
+    "Islamabad": 1912,
     "Rawalpindi": 1654
    },
    "file": "data/colleges.json"
@@ -53,7 +53,7 @@
   },
   "Hospitals & Clinics": {
    "total": 552,
-   "phone": 274,
+   "phone": 275,
    "address": 546,
    "website": 215,
    "cityCount": 2,
@@ -160,11 +160,11 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 2370,
+   "total": 2374,
    "phone": 1280,
-   "address": 1392,
-   "website": 2279,
-   "cityCount": 246,
+   "address": 1396,
+   "website": 2283,
+   "cityCount": 247,
    "cities": {
     "Islamabad": 45,
     "Rawalpindi": 61
@@ -232,14 +232,14 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 5170,
-   "phone": 2916,
-   "address": 5150,
-   "website": 352,
-   "cityCount": 851,
+   "total": 5489,
+   "phone": 2983,
+   "address": 5469,
+   "website": 354,
+   "cityCount": 865,
    "cities": {
     "Islamabad": 40,
-    "Rawalpindi": 58
+    "Rawalpindi": 60
    },
    "file": "data/bike-spare-parts.json"
   },
@@ -256,14 +256,14 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 2492,
-   "phone": 1817,
-   "address": 2454,
-   "website": 333,
-   "cityCount": 446,
+   "total": 2519,
+   "phone": 1841,
+   "address": 2481,
+   "website": 334,
+   "cityCount": 458,
    "cities": {
     "Islamabad": 76,
-    "Rawalpindi": 42
+    "Rawalpindi": 44
    },
    "file": "data/rent-a-car.json"
   },
