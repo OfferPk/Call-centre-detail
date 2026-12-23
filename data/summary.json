@@ -1,7 +1,7 @@
 {
- "version": "v20261223-0630",
+ "version": "v20261223-0730",
  "lastUpdated": "2026-12-23",
- "total": 31469,
+ "total": 32101,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -89,7 +89,7 @@
   },
   "Banks": {
    "total": 1210,
-   "phone": 1114,
+   "phone": 1115,
    "address": 1204,
    "website": 1125,
    "cityCount": 2,
@@ -125,7 +125,7 @@
   },
   "Govt Offices": {
    "total": 1017,
-   "phone": 509,
+   "phone": 510,
    "address": 977,
    "website": 482,
    "cityCount": 4,
@@ -160,11 +160,11 @@
    "file": "data/utilities.json"
   },
   "Police Stations": {
-   "total": 2366,
-   "phone": 1264,
-   "address": 1388,
-   "website": 2275,
-   "cityCount": 245,
+   "total": 2368,
+   "phone": 1272,
+   "address": 1390,
+   "website": 2277,
+   "cityCount": 246,
    "cities": {
     "Islamabad": 45,
     "Rawalpindi": 61
@@ -172,13 +172,13 @@
    "file": "data/police-stations.json"
   },
   "Police Offices (IG/DIG/DPO)": {
-   "total": 1257,
-   "phone": 668,
-   "address": 965,
-   "website": 1221,
+   "total": 1259,
+   "phone": 674,
+   "address": 967,
+   "website": 1223,
    "cityCount": 184,
    "cities": {
-    "Islamabad": 53,
+    "Islamabad": 54,
     "Rawalpindi": 25
    },
    "file": "data/police-offices.json"
@@ -209,7 +209,7 @@
   },
   "Retail & Shops": {
    "total": 672,
-   "phone": 346,
+   "phone": 348,
    "address": 672,
    "website": 555,
    "cityCount": 10,
@@ -232,14 +232,14 @@
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 4695,
-   "phone": 2850,
-   "address": 4675,
-   "website": 346,
-   "cityCount": 834,
+   "total": 5096,
+   "phone": 2915,
+   "address": 5076,
+   "website": 352,
+   "cityCount": 847,
    "cities": {
-    "Islamabad": 28,
-    "Rawalpindi": 44
+    "Islamabad": 40,
+    "Rawalpindi": 58
    },
    "file": "data/bike-spare-parts.json"
   },
@@ -256,11 +256,11 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 2257,
-   "phone": 1622,
-   "address": 2219,
-   "website": 310,
-   "cityCount": 431,
+   "total": 2484,
+   "phone": 1807,
+   "address": 2446,
+   "website": 333,
+   "cityCount": 443,
    "cities": {
     "Islamabad": 76,
     "Rawalpindi": 42
@@ -293,7 +293,7 @@
   },
   "NGOs & Welfare": {
    "total": 128,
-   "phone": 80,
+   "phone": 81,
    "address": 119,
    "website": 85,
    "cityCount": 2,
@@ -341,7 +341,7 @@
   },
   "General Businesses & Services": {
    "total": 879,
-   "phone": 516,
+   "phone": 517,
    "address": 863,
    "website": 581,
    "cityCount": 57,
