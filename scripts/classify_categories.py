@@ -17,7 +17,9 @@ CATS = ["Call Centres","Schools","Colleges & Institutes","Universities",
  "Banks","Finance & Exchange","Insurance",
  "Govt Offices","Courts","Utilities","Police Stations","Police Offices (IG/DIG/DPO)",
  "Hotels","Food & Restaurants","Retail & Shops","Fuel & Auto","Bike Spare Parts Shops",
- "Travel & Transport","Rent a Car","Telecom & Internet","IT & Software",
+ "Travel & Transport","Rent a Car","Car Spare Parts Shops","Car Workshops & Mechanics",
+ "Marriage Halls & Banquets","Mobile & Electronics Shops","Grocery & Supermarkets",
+ "Telecom & Internet","IT & Software",
  "NGOs & Welfare","Real Estate & Construction","Media & Entertainment",
  "Sports & Fitness", GENERAL]
 FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
@@ -28,7 +30,10 @@ FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
  "Govt Offices":"data/govt.json","Police Stations":"data/police-stations.json","Police Offices (IG/DIG/DPO)":"data/police-offices.json","Courts":"data/courts.json","Utilities":"data/utilities.json",
  "Hotels":"data/hotels.json","Food & Restaurants":"data/food.json",
  "Retail & Shops":"data/retail.json","Fuel & Auto":"data/fuel-auto.json","Bike Spare Parts Shops":"data/bike-spare-parts.json",
- "Travel & Transport":"data/travel.json","Rent a Car":"data/rent-a-car.json","Telecom & Internet":"data/telecom.json",
+ "Travel & Transport":"data/travel.json","Rent a Car":"data/rent-a-car.json",
+ "Car Spare Parts Shops":"data/car-spare-parts.json","Car Workshops & Mechanics":"data/car-workshops.json",
+ "Marriage Halls & Banquets":"data/marriage-halls.json","Mobile & Electronics Shops":"data/mobile-electronics.json",
+ "Grocery & Supermarkets":"data/grocery.json","Telecom & Internet":"data/telecom.json",
  "IT & Software":"data/it-software.json","NGOs & Welfare":"data/ngo-welfare.json",
  "Real Estate & Construction":"data/real-estate.json",
  "Media & Entertainment":"data/media.json","Sports & Fitness":"data/sports.json",
@@ -48,6 +53,11 @@ UTIL = re.compile(r'iesco|wapda|sngpl|ptcl|water supply|sewerage|\bwasa\b|rwasa|
 GOVT = re.compile(r'nadra|\bcda\b|ministry|embassy|consulate|consular|police|tehsil|municipal|metropolitan corporation|union council|passport|excise|secretariat|directorate|rescue 1122|fire station|election commission|railway|airport|district council|deputy commissioner|assistant commissioner|commissioner office|government|\bgovt\b|sarkari|authority\b|commission\b|council\b|board of|department of|district office|revenue|land record|registrar|environmental protection|environment protection|safe cities|development authority|food authority|drug regulatory|treasury|accountant general|customs|\bfbr\b|tax office|income tax|sales tax|provincial assembly|national assembly|senate|parliament|prime minister|governor house|chief minister|district health|district education|agriculture|forest office|wildlife|fisheries|livestock|veterinary|arts council|public library|registry|survey of pakistan|bureau of|arazi record|market committee|programme headquarters|program headquarters')
 HOTEL = re.compile(r'hotel|lodge|resort|guest house|marquee|banquet|wedding hall|event lawn')
 FOOD = re.compile(r'restaurant|cafe|bakery|bakers|bakeshop|pizza|burger|\bkfc\b|cheezious|subway|optp|chaaye|khana|foods?\b|biryani|bbq|karahi|chai|coffee|juice|ice cream|sweets|mithai|savour|layers|bunny|gourmet|charcoal|nando|xander|fri chiks|sabroso|second cup|esajee|tehzeeb|rahat|bread|dairy|meat shop|chicken shop')
+CARSPARE = re.compile(r'car spare|auto spare|car parts|auto parts')
+WORKSHOP = re.compile(r'car workshop|auto workshop|motor workshop|\bmechanic\b|\bmechanics\b|denting|painting workshop|car ac|auto electrician')
+MARRIAGE = re.compile(r'marriage hall|banquet|marquee|wedding hall|event lawn|shadi hall')
+MOBILESHOP = re.compile(r'mobile shop|mobile store|electronics shop|mobile centre|mobile center|cellular')
+GROCERY = re.compile(r'grocery|supermarket|cash and carry|cash & carry|departmental store|hypermarket')
 BIKE = re.compile(r'motorcycle|\bbike\b|\bbikes\b|spare parts shop')
 FUELAUTO = re.compile(r'petrol|filling station|fill stn|\bcng\b|\blpg\b|fuel|gas station|oil depot|lubricant|\bauto\b|motor|tyre|tire|showroom|car dealer|workshop|service station|car care|car wash|battery shop|petroleum|yadea|chery|electric bikes')
 RENTCAR = re.compile(r'rent a car|rent-a-car|car rental|rentacar|car hire|rentals?\b.*\bcar\b|\bcar\b.*rentals?')
@@ -78,7 +88,12 @@ def classify(x):
     if POLICEOFF.search(n) and 'foundation' not in n and 'hospital' not in n and 'school' not in n and 'college' not in n: return 'Police Offices (IG/DIG/DPO)'
     if POLICE.search(n): return 'Police Stations'
     if UTIL.search(n): return 'Utilities'
+    if MARRIAGE.search(n): return 'Marriage Halls & Banquets'
+    if GROCERY.search(n): return 'Grocery & Supermarkets'
+    if MOBILESHOP.search(n): return 'Mobile & Electronics Shops'
+    if CARSPARE.search(n) and 'bike' not in n and 'motorcycle' not in n: return 'Car Spare Parts Shops'
     if BIKE.search(n): return 'Bike Spare Parts Shops'
+    if WORKSHOP.search(n) and 'motorcycle' not in n and 'bike' not in n: return 'Car Workshops & Mechanics'
     if RENTCAR.search(n): return 'Rent a Car'
     if GOVT.search(n): return 'Govt Offices'
     if HOTEL.search(n): return 'Hotels'
