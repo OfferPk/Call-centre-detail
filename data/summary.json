@@ -1,7 +1,7 @@
 {
  "version": "v20261223-1530",
  "lastUpdated": "2026-12-23",
- "total": 45497,
+ "total": 45494,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -340,10 +340,10 @@
    "file": "data/bakeries.json"
   },
   "Furniture Shops": {
-   "total": 245,
-   "phone": 189,
-   "address": 245,
-   "website": 26,
+   "total": 244,
+   "phone": 188,
+   "address": 244,
+   "website": 25,
    "cityCount": 51,
    "cities": {
     "Islamabad": 9,
@@ -424,9 +424,9 @@
    "file": "data/driving-schools.json"
   },
   "Telecom & Internet": {
-   "total": 298,
-   "phone": 64,
-   "address": 298,
+   "total": 297,
+   "phone": 63,
+   "address": 297,
    "website": 272,
    "cityCount": 124,
    "cities": {
@@ -472,14 +472,14 @@
    "file": "data/real-estate.json"
   },
   "Media & Entertainment": {
-   "total": 185,
+   "total": 184,
    "phone": 117,
    "address": 114,
    "website": 95,
    "cityCount": 35,
    "cities": {
     "Islamabad": 19,
-    "Rawalpindi": 7
+    "Rawalpindi": 6
    },
    "file": "data/media.json"
   },
