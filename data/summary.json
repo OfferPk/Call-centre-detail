@@ -1,7 +1,7 @@
 {
- "version": "v20261223-1545",
+ "version": "v20261223-1600",
  "lastUpdated": "2026-12-23",
- "total": 50668,
+ "total": 51122,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -88,14 +88,14 @@
    "file": "data/pharmacies.json"
   },
   "Banks": {
-   "total": 4631,
-   "phone": 4536,
-   "address": 4625,
+   "total": 4974,
+   "phone": 4879,
+   "address": 4968,
    "website": 4546,
-   "cityCount": 505,
+   "cityCount": 519,
    "cities": {
-    "Islamabad": 725,
-    "Rawalpindi": 559
+    "Islamabad": 728,
+    "Rawalpindi": 561
    },
    "file": "data/banks.json"
   },
@@ -112,13 +112,13 @@
    "file": "data/finance.json"
   },
   "Insurance": {
-   "total": 94,
-   "phone": 85,
-   "address": 94,
+   "total": 126,
+   "phone": 117,
+   "address": 126,
    "website": 82,
-   "cityCount": 9,
+   "cityCount": 28,
    "cities": {
-    "Islamabad": 41,
+    "Islamabad": 43,
     "Rawalpindi": 38
    },
    "file": "data/insurance.json"
@@ -220,11 +220,11 @@
    "file": "data/retail.json"
   },
   "Fuel & Auto": {
-   "total": 650,
-   "phone": 213,
-   "address": 648,
+   "total": 721,
+   "phone": 284,
+   "address": 719,
    "website": 311,
-   "cityCount": 74,
+   "cityCount": 78,
    "cities": {
     "Islamabad": 199,
     "Rawalpindi": 272
@@ -400,13 +400,13 @@
    "file": "data/printing.json"
   },
   "Courier & Cargo Offices": {
-   "total": 345,
-   "phone": 285,
-   "address": 340,
+   "total": 353,
+   "phone": 293,
+   "address": 348,
    "website": 283,
-   "cityCount": 60,
+   "cityCount": 61,
    "cities": {
-    "Islamabad": 51,
+    "Islamabad": 52,
     "Rawalpindi": 56
    },
    "file": "data/courier.json"
