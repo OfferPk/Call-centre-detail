@@ -1,7 +1,7 @@
 {
- "version": "v20261223-1215",
+ "version": "v20261223-1230",
  "lastUpdated": "2026-12-23",
- "total": 35318,
+ "total": 36706,
  "categories": {
   "Call Centres": {
    "total": 4380,
@@ -184,26 +184,26 @@
    "file": "data/utilities.json"
   },
   "Hotels": {
-   "total": 665,
-   "phone": 118,
-   "address": 604,
-   "website": 59,
-   "cityCount": 56,
+   "total": 991,
+   "phone": 251,
+   "address": 916,
+   "website": 85,
+   "cityCount": 60,
    "cities": {
-    "Islamabad": 60,
-    "Rawalpindi": 64
+    "Islamabad": 67,
+    "Rawalpindi": 66
    },
    "file": "data/hotels.json"
   },
   "Food & Restaurants": {
-   "total": 531,
-   "phone": 387,
-   "address": 520,
-   "website": 270,
-   "cityCount": 20,
+   "total": 922,
+   "phone": 640,
+   "address": 911,
+   "website": 319,
+   "cityCount": 31,
    "cities": {
-    "Islamabad": 249,
-    "Rawalpindi": 124
+    "Islamabad": 268,
+    "Rawalpindi": 135
    },
    "file": "data/food.json"
   },
@@ -268,34 +268,34 @@
    "file": "data/rent-a-car.json"
   },
   "Car Spare Parts Shops": {
-   "total": 336,
-   "phone": 242,
-   "address": 336,
-   "website": 11,
-   "cityCount": 69,
+   "total": 469,
+   "phone": 329,
+   "address": 469,
+   "website": 17,
+   "cityCount": 71,
    "cities": {
-    "Islamabad": 7,
-    "Rawalpindi": 11
+    "Islamabad": 11,
+    "Rawalpindi": 13
    },
    "file": "data/car-spare-parts.json"
   },
   "Car Workshops & Mechanics": {
-   "total": 213,
-   "phone": 133,
-   "address": 213,
-   "website": 6,
-   "cityCount": 45,
+   "total": 386,
+   "phone": 262,
+   "address": 386,
+   "website": 21,
+   "cityCount": 51,
    "cities": {
-    "Islamabad": 28,
-    "Rawalpindi": 10
+    "Islamabad": 35,
+    "Rawalpindi": 15
    },
    "file": "data/car-workshops.json"
   },
   "Marriage Halls & Banquets": {
-   "total": 220,
-   "phone": 136,
-   "address": 212,
-   "website": 36,
+   "total": 278,
+   "phone": 178,
+   "address": 270,
+   "website": 44,
    "cityCount": 13,
    "cities": {
     "Islamabad": 45,
@@ -304,26 +304,26 @@
    "file": "data/marriage-halls.json"
   },
   "Mobile & Electronics Shops": {
-   "total": 293,
-   "phone": 232,
-   "address": 293,
-   "website": 60,
-   "cityCount": 26,
+   "total": 465,
+   "phone": 362,
+   "address": 465,
+   "website": 70,
+   "cityCount": 29,
    "cities": {
-    "Islamabad": 38,
-    "Rawalpindi": 45
+    "Islamabad": 52,
+    "Rawalpindi": 56
    },
    "file": "data/mobile-electronics.json"
   },
   "Grocery & Supermarkets": {
-   "total": 298,
-   "phone": 166,
-   "address": 298,
-   "website": 161,
+   "total": 433,
+   "phone": 219,
+   "address": 433,
+   "website": 170,
    "cityCount": 44,
    "cities": {
-    "Islamabad": 39,
-    "Rawalpindi": 15
+    "Islamabad": 43,
+    "Rawalpindi": 22
    },
    "file": "data/grocery.json"
   },
