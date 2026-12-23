@@ -1,7 +1,7 @@
-var APP_VERSION = "v20261223-0815";
+var APP_VERSION = "v20261223-0915";
 var CACHE = "business-scraper-" + APP_VERSION;
 var FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./data/summary.json"];
-self.addEventListener("install", function(e){ e.waitUntil(caches.open(CACHE).then(function(c){ return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){});})); })); });
+self.addEventListener("install", function(e){ self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(function(c){ return Promise.all(FILES.map(function(f){return c.add(f).catch(function(){});})); })); });
 self.addEventListener("message", function(e){ if(e.data && e.data.type === "SKIP_WAITING") self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(caches.keys().then(function(keys){ return Promise.all(keys.filter(function(k){return k!==CACHE;}).map(function(k){return caches.delete(k);})); }).then(function(){return self.clients.claim();})); });
 self.addEventListener("fetch", function(e){

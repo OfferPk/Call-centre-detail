@@ -233,7 +233,7 @@
 .unisearch{position:sticky;top:68px;z-index:19;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:10px;margin-bottom:12px;box-shadow:0 4px 14px rgba(15,23,42,.10)}
 .unisearch label{font-size:13px;font-weight:800;color:#102a43;display:block;margin-bottom:6px}
 .unisearch .urow{display:flex;gap:8px}.unisearch input{flex:1;min-width:0;min-height:48px;font-size:16px;padding:11px 12px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
-.unisearch select{min-height:48px;max-width:118px;font-size:14px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
+.unisearch select{min-height:48px;flex:0 0 142px;max-width:142px;font-size:14px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#111827}
 #uni-results{display:none;margin-top:8px}#uni-results.open{display:block}
 .uniresult{display:block;width:100%;text-align:left;padding:10px;border:1px solid #dbe3ec;border-radius:10px;background:#f8fafc;color:#102a43;margin-top:6px;font-size:14px;cursor:pointer}
 #edu-q,#q{display:none!important}
@@ -268,6 +268,20 @@ html[data-theme="dark"] .benchrow small{color:#cbd5e1}
 html[data-theme="dark"] .prevwrap th{background:#1e293b;color:#f8fafc}
 html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border-color:#475569}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]) .howto{background:#292006;color:#fef3c7;border-color:#a16207}html:not([data-theme="light"]) .bar-note{background:#1e293b;color:#e2e8f0}html:not([data-theme="light"]) .legend-note{background:#2a1215;color:#fecaca}html:not([data-theme="light"]) .grounds{background:#1e293b;color:#e2e8f0}}
+/* Hotfix 2026-12-23: phone speed + tamam categories search */
+.card,.educard,.catcard,.uniresult{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.uniscope{margin-top:8px;font-size:13px;font-weight:800;color:#14532d;background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:8px 10px}
+.uniscope button{min-height:44px;margin-left:8px;padding:7px 11px;border:0;border-radius:9px;background:#14532d;color:#fff;font-weight:800;cursor:pointer}
+.unichips{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 4px;-webkit-overflow-scrolling:touch}
+.unichip{flex:0 0 auto;min-height:44px;padding:8px 11px;border:1.5px solid #94a3b8;border-radius:99px;background:#fff;color:#102a43;font-weight:800;cursor:pointer}
+.unichip.active{background:#14532d;color:#fff;border-color:#14532d}
+.uniresult{cursor:default}.uniresult .openrec{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0;min-height:44px}
+.uniresult .rmeta{font-size:13px;opacity:.86;margin-top:3px;overflow-wrap:anywhere}
+.uniresult a[href^="tel:"]{display:inline-block;margin:7px 6px 2px 0;padding:9px 13px;border-radius:10px;background:#1565c0;color:#fff!important;text-decoration:none;font-weight:800}
+.uniload{width:100%;min-height:48px;margin-top:8px;border:0;border-radius:11px;background:#102a43;color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+html[data-theme="dark"] .uniscope{background:#052e16;color:#bbf7d0;border-color:#166534}
+html[data-theme="dark"] .unichip{background:#101820;color:#f8fafc;border-color:#475569}
+html[data-theme="dark"] .unichip.active{background:#16a34a;color:#fff}
 </style>
 </head>
 <body>
@@ -282,13 +296,13 @@ html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261223-0815</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261223-0915</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
 
 
-<div class="unisearch" id="unisearch"><label for="uni-q">🔎 Ek hi search — active page mein dhoondein</label><div class="urow"><input type="search" id="uni-q" placeholder="Naam, phone ya area likhein… (jaise: Mars)"><select id="uni-scope" aria-label="Search scope"><option value="active">Active page</option><option value="all">Sab categories</option></select></div><div id="uni-results" aria-live="polite"></div></div>
+<div class="unisearch" id="unisearch"><label for="uni-q">🔎 Bara search — tamam 29 categories mein dhoondein</label><div class="urow"><input type="search" id="uni-q" autocomplete="off" placeholder="Naam, sheher, phone ya category likhein…"><select id="uni-scope" aria-label="Search scope"><option value="all" selected>Tamam categories</option><option value="active">Sirf ye page</option></select></div><div class="uniscope" id="uni-scope-line">Talash tamam 29 categories mein hai.</div><div id="uni-results" aria-live="polite"></div></div>
   <div class="page" id="home-page">
   <h2>🏠 Home — Dashboard (sirf kul tadaad)</h2>
   <div class="catgrid" id="catgrid"></div>
@@ -346,7 +360,7 @@ html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border
   <div id="police-note" style="display:none;margin:8px 0;padding:10px;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:800">🚨 Emergency mein 15 dial karein — Police Stations / Thany, sirf official public number, zaati mobile nahi.</div>
   <div class="countline" id="edu-countline"></div>
   <div id="edu-cards"></div>
-  <button class="morebtn" id="edu-more" style="display:none">Aur dikhayen ⬇</button>
+  <button class="morebtn" id="edu-prev" style="display:none;background:#475569">⬆ Pichla safha</button><button class="morebtn" id="edu-more" style="display:none">Agla safha ⬇</button>
   </div>
 
   <div id="cc-section" class="page">
@@ -446,7 +460,7 @@ html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border
 
   <div class="countline" id="countline"></div>
   <div id="cards"></div>
-  <button class="morebtn" id="more" style="display:none">Aur dikhayen ⬇</button>
+  <button class="morebtn" id="cc-prev" style="display:none;background:#475569">⬆ Pichla safha</button><button class="morebtn" id="more" style="display:none">Agla safha ⬇</button>
 
   <h2>📋 List Banayen — Excel</h2>
   <div class="builder">
@@ -506,7 +520,7 @@ html[data-theme="dark"] .prevwrap th,html[data-theme="dark"] .prevwrap td{border
 <script>
 var DATA = {"rows":[],"stats":{total:0,unchecked:0,cities:0,newc:0,cityStats:[],areas:{}}}; var SUMMARY=null; var LOADED={};
 var ROWS = DATA.rows, STATS = DATA.stats;
-var PAGE = 50, shown = PAGE;
+var PAGE = 30, shown = PAGE;
 var state = {q:"", city:"", area:"", tier:"", secp:"", newOnly:false};
 var PALETTE = [["#e74c3c","#fff"],["#e67e22","#fff"],["#f1c40f","#5d4e00"],["#27ae60","#fff"],["#2980b9","#fff"],["#8e44ad","#fff"],["#d63384","#fff"]];
 
@@ -705,17 +719,18 @@ function applyFilters(){
 }
 function renderCards(){
   if(nameObs) nameObs.disconnect();
-  var list = filtered.slice(0, shown);
-  $("countline").textContent = filtered.length.toLocaleString("en-US") + " centres mile" + (state.city ? " — " + state.city : "") + (state.area ? " • " + state.area : "");
-  $("cards").innerHTML = list.map(function(x, k){ return cardHtml(x, k + 1); }).join("") || '<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;color:#666">Koi centre nahi mila — search ya filter badal kar dekhein.</div>';
-  document.querySelectorAll(".cardhead").forEach(function(h){
-    h.addEventListener("click", function(){ h.parentElement.classList.toggle("open"); });
-  });
+  if(shown>filtered.length && filtered.length) shown=Math.ceil(filtered.length/PAGE)*PAGE;
+  var start=Math.max(0,shown-PAGE), list = filtered.slice(start, shown);
+  $("countline").textContent = filtered.length.toLocaleString("en-US") + " centres mile" + (state.city ? " — " + state.city : "") + (state.area ? " • " + state.area : "") + (filtered.length?" — record "+(start+1).toLocaleString("en-US")+"–"+Math.min(shown,filtered.length).toLocaleString("en-US")+" dikh rahe hain":"");
+  $("cards").innerHTML = list.map(function(x, k){ return cardHtml(x, start + k + 1); }).join("") || '<div style="background:#fff;border-radius:12px;padding:20px;text-align:center;color:#666">Koi centre nahi mila — search ya filter badal kar dekhein.</div>';
+  /* card kholna ek hi delegated listener se hai (neeche), har card par alag nahi */
   document.querySelectorAll(".card").forEach(function(c){
     if(nameObs) nameObs.observe(c);
     else c.classList.add("is-visible");
   });
   $("more").style.display = filtered.length > shown ? "block" : "none";
+  $("more").textContent="Agla safha ⬇ ("+Math.min(PAGE,Math.max(0,filtered.length-shown)).toLocaleString("en-US")+" aur)";
+  var cp=$("cc-prev"); if(cp)cp.style.display=shown>PAGE?"block":"none";
 }
 
 $("q").addEventListener("input", function(){ state.q = this.value.trim(); applyFilters(); });
@@ -729,7 +744,9 @@ $("clear").addEventListener("click", function(){
   $("q").value=""; $("city").value=""; $("tier").value=""; $("secp").value=""; $("newonly").checked=false;
   renderAreaSelect(); applyFilters();
 });
-$("more").addEventListener("click", function(){ shown += PAGE; renderCards(); });
+$("more").addEventListener("click", function(){ shown += PAGE; renderCards(); window.scrollTo({top:$("cards").offsetTop-80}); });
+$("cc-prev").addEventListener("click", function(){ shown=Math.max(PAGE,shown-PAGE); renderCards(); window.scrollTo({top:$("cards").offsetTop-80}); });
+$("cards").addEventListener("click",function(e){var h=e.target.closest?e.target.closest(".cardhead"):null;if(h)h.parentElement.classList.toggle("open");});
 var deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", function(e){
   e.preventDefault();
@@ -1057,39 +1074,47 @@ function renderEduBars(){
 }
 var EDU_PHONE_COUNT = {};
 EDU.forEach(function(x){ if(x.phone){ var d=telDigits(x.phone); EDU_PHONE_COUNT[d]=(EDU_PHONE_COUNT[d]||0)+1; } });
-var eduShown = 50;
+var eduShown = 30;
 function renderPoliceDash(cat){
   var box=$("police-dash"); if(cat!=="Police Stations"&&cat!=="Police Offices (IG/DIG/DPO)"&&cat!=="Bike Spare Parts Shops"&&cat!=="Rent a Car"){box.style.display="none";return;}
-  var rows=eduOf(cat), by={};
-  rows.forEach(function(x){var c=x.city||"—";by[c]=by[c]||{t:0,p:0};by[c].t++;if(x.phone)by[c].p++;});
-  var cities=Object.keys(by).sort();
-  // city filter options from actual police data (sooba ba sooba barhta jayega)
+  var want=cat, rows=[], by={};
+  for(var i=0;i<EDU.length;i++){var x=EDU[i]; if((x.cat8||x.category)!==want)continue; rows.push(x); var c=x.city||"—"; by[c]=by[c]||{t:0,p:0}; by[c].t++; if(x.phone)by[c].p++;}
+  var cities=Object.keys(by).sort(function(a,b){return by[b].t-by[a].t||a.localeCompare(b);});
   var sel=$("edu-city"), cur=sel.value;
-  sel.innerHTML='<option value="">Sheher: sab</option>'+cities.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+"</option>";}).join("");
-  sel.value=cur;
+  if(sel.getAttribute("data-cat")!==cat){sel.innerHTML='<option value="">Sheher: sab ('+cities.length.toLocaleString("en-US")+' sheher)</option>'+cities.slice().sort().map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+" ("+by[c].t+")</option>";}).join("");sel.setAttribute("data-cat",cat);sel.value=cur;}
+  var phoneTotal=rows.filter(function(x){return x.phone;}).length;
+  function cityBtn(c){var v=by[c];return '<button type="button" class="police-city" data-city="'+esc(c)+'" style="text-align:left;padding:10px;border-radius:12px;border:1.5px solid #1d4ed8;background:var(--card,#fff);color:inherit;cursor:pointer;min-height:44px"><b>'+esc(c)+'</b><br>Kul: <b>'+v.t.toLocaleString("en-US")+'</b> • Phone: <b>'+v.p.toLocaleString("en-US")+'</b></button>';}
   box.style.display="block";
-  box.innerHTML='<div style="font-weight:900;margin-bottom:6px">🚔 '+esc(cat)+' Dashboard — sheher par tap karein, sirf usi sheher ke record dikhenge</div>'
-   +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'
-   +cities.map(function(c){var v=by[c];return '<button type="button" class="police-city" data-city="'+esc(c)+'" style="text-align:left;padding:10px;border-radius:12px;border:1.5px solid #1d4ed8;background:var(--card,#fff);color:inherit;cursor:pointer;min-height:44px"><b>'+esc(c)+'</b><br>Kul record: <b>'+v.t.toLocaleString("en-US")+'</b><br>Phone walay: <b>'+v.p.toLocaleString("en-US")+'</b><br>Bagair phone: <b>'+(v.t-v.p).toLocaleString("en-US")+'</b></button>';}).join("")
-   +'</div><button type="button" class="police-city" data-city="" style="margin-top:8px;padding:8px 14px;border-radius:10px;border:1.5px solid #1d4ed8;background:transparent;color:inherit;cursor:pointer;min-height:44px;font-weight:800">Sab sheher dikhayen — Kul '+rows.length.toLocaleString("en-US")+' • Phone walay '+rows.filter(function(x){return x.phone;}).length.toLocaleString("en-US")+'</button>';
-  box.querySelectorAll(".police-city").forEach(function(b){b.addEventListener("click",function(){$("edu-city").value=b.getAttribute("data-city");eduShown=50;renderEdu();});});
+  box.innerHTML='<div style="font-weight:900;margin-bottom:6px">'+esc(cat)+' — sheher ke hisaab se kul</div>'
+   +'<div class="bar-note">Kul <b>'+rows.length.toLocaleString("en-US")+'</b> record • <b>'+cities.length.toLocaleString("en-US")+'</b> sheher • Phone walay <b>'+phoneTotal.toLocaleString("en-US")+'</b>. Sheher par tap karein ya oopar wali list se chunein.</div>'
+   +'<div class="police-city-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px">'+cities.slice(0,30).map(cityBtn).join("")+'</div>'
+   +(cities.length>30?'<button type="button" class="uniload" id="police-all-cities">Sab '+cities.length.toLocaleString("en-US")+' sheher dikhayen</button>':"")
+   +'<button type="button" class="police-city" data-city="" style="margin-top:8px;padding:8px 14px;border-radius:10px;border:1.5px solid #1d4ed8;background:transparent;color:inherit;cursor:pointer;min-height:44px;font-weight:800">Sab sheher ke record dikhayen</button>';
+  box.onclick=function(e){var b=e.target.closest?e.target.closest(".police-city"):null;
+    if(e.target.id==="police-all-cities"){box.querySelector(".police-city-grid").innerHTML=cities.map(cityBtn).join("");e.target.remove();return;}
+    if(!b)return; $("edu-city").value=b.getAttribute("data-city"); eduShown=30; renderEdu();};
 }
+
 function renderEdu(){
-  var q = $("edu-q").value.trim().toLowerCase();
+  var q = $("edu-q").value.trim().toLowerCase(), toks=q?q.split(/\s+/):[];
   var cat = $("edu-cat").value, city = $("edu-city").value;
-  var phoneOnly = $("edu-phoneonly").checked;
-  var list = EDU.filter(function(x){
-    if(cat && eduOf(cat).indexOf(x)===-1) return false;
-    if(city && x.city !== city) return false;
-    if(phoneOnly && !x.phone) return false;
-    if(q && (x.name+" "+x.address+" "+x.city+" "+x.category).toLowerCase().indexOf(q) === -1) return false;
-    return true;
-  });
+  var want={"School":"Schools","College":"Colleges & Institutes","University":"Universities"}[cat]||cat;
+  var phoneOnly = $("edu-phoneonly").checked, list=[], catTotal=0;
+  for(var i=0;i<EDU.length;i++){var x=EDU[i]; if((x.cat8||x.category)!==want)continue; catTotal++;
+    if(city && x.city !== city) continue;
+    if(phoneOnly && !x.phone) continue;
+    if(toks.length){var hay=x._search||(x._search=((x.name||"")+" "+(x.address||"")+" "+(x.city||"")+" "+(x.cat8||x.category||"")+" "+(x.phone||"")+" "+digits(x.phone)).toLowerCase());
+      var ok=true; for(var j=0;j<toks.length;j++) if(hay.indexOf(toks[j])===-1){ok=false;break;} if(!ok)continue;}
+    list.push(x);
+  }
   renderPoliceDash(cat);
-  var catTotal = eduOf(cat).length;
-  $("edu-countline").textContent = list.length.toLocaleString("en-US") + " idaray mile (kul " + catTotal.toLocaleString("en-US") + " " + cat + "s mein se)" + (list.length > eduShown ? " — pehle " + eduShown.toLocaleString("en-US") + " dikh rahe hain" : "");
+  if(eduShown>list.length && list.length) eduShown=Math.ceil(list.length/30)*30;
+  var eduStart=Math.max(0,eduShown-30);
+  $("edu-countline").textContent = list.length.toLocaleString("en-US") + " record mile (kul " + catTotal.toLocaleString("en-US") + " " + want + " mein se)" + (list.length ? " — record " + (eduStart+1).toLocaleString("en-US") + "–" + Math.min(eduShown,list.length).toLocaleString("en-US") + " dikh rahe hain" : "");
   $("edu-more").style.display = list.length > eduShown ? "block" : "none";
-  $("edu-cards").innerHTML = list.slice(0, eduShown).map(function(x){
+  $("edu-more").textContent = "Agla safha ⬇ (" + Math.min(30,Math.max(0,list.length-eduShown)).toLocaleString("en-US") + " aur)";
+  var ep=$("edu-prev"); if(ep)ep.style.display=eduShown>30?"block":"none";
+  $("edu-cards").innerHTML = list.slice(eduStart, eduShown).map(function(x){
     var color = EDU_COLORS[x.cat8||x.category] || "#555";
     return '<div class="educard" style="--accent:'+color+'">'
       + '<div class="enm">'+esc(x.name)+' <span class="catbadge" style="--accent:'+color+'">'+esc(x.cat8||x.category)+'</span>'+(x.phone && x.website ? ' <span class="catbadge" style="--accent:#1e8449">✓ Mukammal</span>' : '')+'</div>'
@@ -1098,7 +1123,8 @@ function renderEdu(){
       + (x.website ? ' • <a class="extlink" href="'+esc(x.website)+'" target="_blank" rel="noopener">🌐 Website</a>' : '')+'</div>'
       + '<div class="emeta"><a class="extlink" href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a> • Data: '+esc(x.fetched)+'</div>'
       + '</div>';
-  }).join("") || '<div class="bar-note">Koi idara nahi mila — filter badal kar dobara try karein.</div>';
+  }).join("") || '<div class="bar-note">Koi record nahi mila — filter badal kar dobara try karein.</div>';
+  enhanceContactButtons($("edu-cards"));
 }
 
 function waNumber(raw){
@@ -1135,7 +1161,7 @@ function renderSimpleTotals(){
     + "<br>Phone walay: <b>" + (ccPhone + eduPhone).toLocaleString("en-US") + "</b>"
     + " (Call Centres " + ccPhone.toLocaleString("en-US") + ", Taleemi " + eduPhone.toLocaleString("en-US") + ")";
 }
-var contactObserver = new MutationObserver(function(){ enhanceContactButtons(document); });
+var contactTimer=null; var contactObserver = new MutationObserver(function(){ clearTimeout(contactTimer); contactTimer=setTimeout(function(){enhanceContactButtons(document);},120); });
 function catMeta(c){return CAT_META[c]||["🧰","#0f766e"];}
 function pageKey(c){return (CAT_META[c]&&CAT_META[c][2])||c;}
 function catForPage(pg){for(var c in CAT_META){if(pageKey(c)===pg)return c;}return pg;}
@@ -1153,8 +1179,7 @@ function ensureShard(page){
   LOADED[page]=fetchJson(file).then(function(rows){
     if(page==="cc"){ROWS=rows;DATA.rows=rows;return fetchJson("data/cc-stats.json").then(function(st){STATS=st;DATA.stats=st;initCC();});}
     var seen={};EDU.forEach(function(x){seen[x.name+"|"+x.city+"|"+x.cat8]=1;});
-    rows.forEach(function(x){var k=x.name+"|"+x.city+"|"+x.cat8;if(!seen[k]){EDU.push(x);seen[k]=1;}});
-    EDU_PHONE_COUNT={};EDU.forEach(function(x){if(x.phone){var d=telDigits(x.phone);EDU_PHONE_COUNT[d]=(EDU_PHONE_COUNT[d]||0)+1;}});
+    rows.forEach(function(x){var k=x.name+"|"+x.city+"|"+x.cat8;if(!seen[k]){x._search=((x.name||"")+" "+(x.address||"")+" "+(x.city||"")+" "+(x.cat8||x.category||"")+" "+(x.phone||"")+" "+digits(x.phone)).toLowerCase();EDU.push(x);seen[k]=1;if(x.phone){var d=telDigits(x.phone);EDU_PHONE_COUNT[d]=(EDU_PHONE_COUNT[d]||0)+1;}}});
   }).catch(function(e){delete LOADED[page];throw e;});
   return LOADED[page];
 }
@@ -1192,7 +1217,7 @@ function showPage(name){
   $("edu-section").classList.toggle("active",isEdu);
   document.querySelectorAll("#drawer .navitem").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-page")===name); });
   $("page-title").textContent=PAGE_TITLES[name];
-  if(isEdu){ $("police-note").style.display=((name==="Police Stations"||name==="Police Offices (IG/DIG/DPO)"))?"block":"none"; $("edu-cat").value=name; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=50; $("edu-countline").textContent="Data load ho raha hai…"; ensureShard(name).then(function(){renderEdu();enhanceContactButtons(document);}); } if(name==="cc"){ensureShard("cc").then(function(){enhanceContactButtons(document);});}
+  if(isEdu){ $("police-note").style.display=((name==="Police Stations"||name==="Police Offices (IG/DIG/DPO)"))?"block":"none"; $("edu-cat").value=name; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=30; $("edu-countline").textContent="Data load ho raha hai…"; ensureShard(name).then(function(){renderEdu();enhanceContactButtons(document);}); } if(name==="cc"){ensureShard("cc").then(function(){enhanceContactButtons(document);});}
   closeDrawer();
   try{ history.replaceState(null,"","#"+name); }catch(e){}
   window.scrollTo({top:0});
@@ -1202,14 +1227,15 @@ $("menubtn").addEventListener("click",function(){ $("drawer").classList.contains
 $("scrim").addEventListener("click",closeDrawer);
 document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeDrawer(); });
 document.querySelectorAll("#drawer .navitem").forEach(function(b){ b.addEventListener("click",function(){ showPage(b.getAttribute("data-page")); }); });
-$("edu-q").addEventListener("input", function(){ eduShown = 50; renderEdu(); });
+$("edu-q").addEventListener("input", function(){ eduShown = 30; renderEdu(); });
 $("edu-cat").addEventListener("change", function(){ setSection(this.value); });
-$("edu-city").addEventListener("change", function(){ eduShown = 50; renderEdu(); });
-$("edu-phoneonly").addEventListener("change", function(){ eduShown = 50; renderEdu(); });
-$("edu-more").addEventListener("click", function(){ eduShown += 50; renderEdu(); });
+$("edu-city").addEventListener("change", function(){ eduShown = 30; renderEdu(); });
+$("edu-phoneonly").addEventListener("change", function(){ eduShown = 30; renderEdu(); });
+$("edu-more").addEventListener("click", function(){ eduShown += 30; renderEdu(); window.scrollTo({top:$("edu-cards").offsetTop-80}); });
+$("edu-prev").addEventListener("click", function(){ eduShown=Math.max(30,eduShown-30); renderEdu(); window.scrollTo({top:$("edu-cards").offsetTop-80}); });
 $("edu-bar-city").addEventListener("change", renderEduBars);
 $("edu-clear").addEventListener("click", function(){
-  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; eduShown = 50; renderEdu();
+  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; eduShown = 30; renderEdu();
 });
 
 function openArticle(){ $("article-view").classList.add("open"); $("article-card").style.display = "none"; $("article-view").scrollIntoView(); }
@@ -1228,27 +1254,125 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  function applyTheme(t){theme=t;document.documentElement.setAttribute("data-theme",t);$("themebtn").textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("bs-theme",t);}catch(e){}}
  applyTheme(theme); $("themebtn").addEventListener("click",function(){applyTheme(theme==="dark"?"light":"dark");});
  var current="home", oldShow=showPage;
- showPage=function(name){current=name;oldShow(name);$("uni-q").placeholder=name==="cc"?"Call Centres mein dhoondein… (jaise: Mars)":name==="home"?"Sab categories mein dhoondein…":"Is page mein dhoondein…";};
- document.querySelectorAll("#drawer .navitem").forEach(function(b){b.addEventListener("click",function(){current=b.getAttribute("data-page");});});
+ var SYN={"Call Centres":"call centre center bpo","Schools":"school schools taleemi","Colleges & Institutes":"college colleges institute institutes","Universities":"university universities","Hospitals & Clinics":"hospital hospitals clinic clinics sehat","Labs & Diagnostics":"lab labs laboratory diagnostic diagnostics test","Pharmacies & Chemists":"pharmacy pharmacies chemist chemists dawai medical store","Banks":"bank banks banking","Finance & Exchange":"finance exchange money","Insurance":"insurance bima","Govt Offices":"government govt office offices sarkari","Courts":"court courts adalat","Utilities":"utility utilities bijli gas pani","Police Stations":"police station stations thana thany thanay","Police Offices (IG/DIG/DPO)":"police office offices ig dig dpo cpo","Hotels":"hotel hotels","Food & Restaurants":"food restaurant restaurants khana","Retail & Shops":"retail shop shops dukaan store","Fuel & Auto":"fuel auto petrol pump workshop car","Bike Spare Parts Shops":"bike motorcycle spare parts shop shops","Travel & Transport":"travel transport bus tour","Rent a Car":"rent car rental rentacar gaari gari","Telecom & Internet":"telecom internet mobile network","IT & Software":"it software computer","NGOs & Welfare":"ngo welfare charity","Real Estate & Construction":"real estate construction property","Media & Entertainment":"media entertainment tv radio","Sports & Fitness":"sports fitness gym","General Businesses & Services":"business service services"};
+ var INDEX=null,indexPromise=null,lastResults=[],lastCounts={},shownResults=30,chipCat="",searchSeq=0;
+ function catLabelForPage(pg){return pg==="home"?"Home":pg==="cc"?"Call Centres":catForPage(pg);}
+ function scopeLine(){
+   var line=$("uni-scope-line");
+   if($("uni-scope").value==="all"){line.innerHTML="Talash <b>tamam 29 categories</b> mein hai — naam, sheher, phone ya category likhein.";}
+   else{line.innerHTML="Talash sirf <b>"+esc(catLabelForPage(current))+"</b> mein hai. <button type=\"button\" id=\"uni-back-all\">Tamam categories mein talash karein</button>";
+     var b=$("uni-back-all"); if(b)b.addEventListener("click",function(){$("uni-scope").value="all";chipCat="";scopeLine();runSearch();});}
+   $("uni-q").placeholder=$("uni-scope").value==="all"?"Tamam categories mein dhoondein… (Rent a Car, Honda, Police)":catLabelForPage(current)+" mein dhoondein…";
+ }
+ showPage=function(name){current=name;oldShow(name);scopeLine();};
+ document.querySelectorAll("#drawer .navitem").forEach(function(b){b.addEventListener("click",function(){current=b.getAttribute("data-page");scopeLine();});});
  function syncActive(q){
    if(current==="cc"){$("q").value=q;applyFilters();}
-   else if(current!=="home"&&current!=="cc"){$("edu-q").value=q;eduShown=50;renderEdu();}
+   else if(current!=="home"){$("edu-q").value=q;eduShown=30;renderEdu();}
+   else{$("uni-scope").value="all";scopeLine();allResults(q);}
  }
- function allResults(q){
-   if(!window.__allLoaded){window.__allLoaded=true;ensureAll().then(function(){allResults(q);});}
-   var box=$("uni-results"); if(!q){box.className="";box.innerHTML="";return;}
-   var out=[];
-   ROWS.forEach(function(x){if((x.n+" "+x.c+" "+x.p).toLowerCase().indexOf(q)>-1&&out.length<50)out.push({n:x.n,c:"Call Centres",city:x.c,page:"cc"});});
-   EDU.forEach(function(x){if((x.name+" "+x.city+" "+x.phone+" "+x.address).toLowerCase().indexOf(q)>-1&&out.length<50)out.push({n:x.name,c:x.cat8||x.category,city:x.city,page:pageKey(x.cat8||x.category)});});
-   box.className="open"; box.innerHTML=out.length?out.map(function(x,i){return '<button type="button" class="uniresult" data-i="'+i+'"><b>'+esc(x.n)+'</b><br>'+esc(x.c)+' • '+esc(x.city)+'</button>';}).join(""):'<div class="bar-note">Koi record nahi mila.</div>';
-   box.querySelectorAll(".uniresult").forEach(function(b){b.addEventListener("click",function(){var x=out[+b.getAttribute("data-i")];showPage(x.page);$("uni-scope").value="active";syncActive(x.n.toLowerCase());});});
+ function yieldNow(){return new Promise(function(r){setTimeout(r,0);});}
+ function buildIndex(){
+   if(INDEX)return Promise.resolve(INDEX);
+   if(indexPromise)return indexPromise;
+   var cats=SUMMARY?Object.keys(SUMMARY.categories):Object.keys(CAT_META);
+   INDEX=[];
+   indexPromise=(async function(){
+     for(var i=0;i<cats.length;i++){
+       var cat=cats[i],page=pageKey(cat);
+       try{await ensureShard(page);}catch(e){continue;}
+       if(cat==="Call Centres"){
+         for(var a=0;a<ROWS.length;a++){var x=ROWS[a];
+           INDEX.push({n:x.n||"",c:cat,city:x.c||"",phone:x.p||"",addr:x.a||"",page:"cc",
+             hay:((x.n||"")+" "+(x.c||"")+" "+(x.a||"")+" "+(x.p||"")+" "+digits(x.p)+" "+cat+" "+SYN[cat]).toLowerCase(),
+             nameL:(x.n||"").toLowerCase(),cityL:(x.c||"").toLowerCase(),catL:(cat+" "+SYN[cat]).toLowerCase(),phoneD:digits(x.p)});}
+       }else{
+         for(var b=0;b<EDU.length;b++){var y=EDU[b]; if((y.cat8||y.category)!==cat)continue;
+           INDEX.push({n:y.name||"",c:cat,city:y.city||"",phone:y.phone||"",addr:y.address||"",page:page,
+             hay:((y.name||"")+" "+(y.city||"")+" "+(y.address||"")+" "+(y.phone||"")+" "+digits(y.phone)+" "+cat+" "+(SYN[cat]||"")).toLowerCase(),
+             nameL:(y.name||"").toLowerCase(),cityL:(y.city||"").toLowerCase(),catL:(cat+" "+(SYN[cat]||"")).toLowerCase(),phoneD:digits(y.phone)});}
+       }
+       if(i%3===2)await yieldNow();
+     }
+     return INDEX;
+   })();
+   return indexPromise;
  }
- $("uni-q").addEventListener("input",function(){var q=this.value.trim().toLowerCase();if($("uni-scope").value==="all"||current==="home")allResults(q);else{$("uni-results").className="";syncActive(q);}});
- $("uni-scope").addEventListener("change",function(){$("uni-q").dispatchEvent(new Event("input"));});
- window.__bsPhase1={setPage:function(n){current=n;},search:function(q){$("uni-q").value=q;$("uni-q").dispatchEvent(new Event("input"));}};
+ function scoreHit(x,q,toks){
+   var score=0;
+   if(x.nameL===q)score+=120; else if(x.nameL.indexOf(q)===0)score+=90; else if(x.nameL.indexOf(q)>-1)score+=70;
+   if(x.cityL===q)score+=65; else if(x.cityL.indexOf(q)>-1)score+=45;
+   var qd=digits(q);
+   if(qd.length>=3){if(x.phoneD===qd||x.phoneD==="92"+qd.replace(/^0/,""))score+=110;else if(x.phoneD.indexOf(qd)>-1)score+=75;}
+   if(x.catL.indexOf(q)>-1)score+=55;
+   for(var i=0;i<toks.length;i++){var t=toks[i];
+     if(x.nameL.indexOf(t)>-1)score+=18; else if(x.cityL.indexOf(t)>-1)score+=13;
+     else if(x.catL.indexOf(t)>-1)score+=11; else if(x.addr.toLowerCase().indexOf(t)>-1)score+=5;}
+   if(x.phone)score+=2;
+   return score;
+ }
+ function resultHtml(x,i){
+   return '<div class="uniresult"><button type="button" class="openrec" data-i="'+i+'"><b>'+esc(x.n)+'</b><div class="rmeta">'+esc(x.c)+' • '+esc(x.city)+(x.addr?' • '+esc(x.addr):'')+'</div></button>'
+     +(x.phone?'<a href="tel:'+esc(telDigits(x.phone))+'">📞 Call: '+esc(x.phone)+'</a>':'')+'</div>';
+ }
+ function paintResults(){
+   var box=$("uni-results");
+   var list=chipCat?lastResults.filter(function(x){return x.c===chipCat;}):lastResults;
+   var cats=Object.keys(lastCounts).sort(function(a,b){return lastCounts[b]-lastCounts[a];});
+   var chips='<div class="unichips"><button type="button" class="unichip'+(!chipCat?" active":"")+'" data-chip="">Sab categories ('+lastResults.length.toLocaleString("en-US")+')</button>'
+     +cats.map(function(c){return '<button type="button" class="unichip'+(chipCat===c?" active":"")+'" data-chip="'+esc(c)+'">'+esc(c)+' ('+lastCounts[c].toLocaleString("en-US")+')</button>';}).join("")+'</div>';
+   if(shownResults>list.length&&list.length)shownResults=Math.ceil(list.length/30)*30; var rStart=Math.max(0,shownResults-30);
+   var head='<div class="bar-note" style="margin-top:8px"><b>'+list.length.toLocaleString("en-US")+'</b> record mile'+(chipCat?' — sirf '+esc(chipCat):' — tamam categories se')+(list.length?'. Record '+(rStart+1).toLocaleString("en-US")+'–'+Math.min(shownResults,list.length).toLocaleString("en-US")+' dikh rahe hain.':'')+'</div>';
+   box.className="open";
+   box.innerHTML=chips+head+(list.length?list.slice(rStart,shownResults).map(function(x){return resultHtml(x,lastResults.indexOf(x));}).join(""):'<div class="bar-note">Koi record nahi mila — naam, sheher ya phone badal kar dekhein.</div>')
+     +(shownResults>30?'<button type="button" class="uniload" id="uni-prev" style="background:#475569">⬆ Pichla safha</button>':"")
+     +(list.length>shownResults?'<button type="button" class="uniload" id="uni-more">Agla safha ⬇ ('+Math.min(30,list.length-shownResults).toLocaleString("en-US")+' aur)</button>':"");
+   enhanceContactButtons(box);
+ }
+ async function allResults(rawQ){
+   var q=String(rawQ||"").trim().toLowerCase(), box=$("uni-results"), seq=++searchSeq;
+   chipCat=""; shownResults=30;
+   if(q.length<2){box.className="";box.innerHTML="";lastResults=[];lastCounts={};return;}
+   box.className="open"; box.innerHTML='<div class="bar-note" style="margin-top:8px">Tamam 29 categories mein talash ho rahi hai… keyboard chalta rahega, thoda intezaar karein.</div>';
+   await buildIndex();
+   if(seq!==searchSeq)return;
+   var toks=q.split(/\s+/).filter(Boolean), out=[], counts={};
+   for(var i=0;i<INDEX.length;i++){var x=INDEX[i],ok=true;
+     for(var j=0;j<toks.length;j++) if(x.hay.indexOf(toks[j])===-1){ok=false;break;}
+     if(!ok)continue;
+     x._score=scoreHit(x,q,toks); out.push(x); counts[x.c]=(counts[x.c]||0)+1;
+     if(i%6000===5999){await yieldNow(); if(seq!==searchSeq)return;}
+   }
+   out.sort(function(a,b){return b._score-a._score||a.n.localeCompare(b.n);});
+   lastResults=out; lastCounts=counts; paintResults();
+ }
+ $("uni-results").addEventListener("click",function(e){
+   var chip=e.target.closest?e.target.closest("[data-chip]"):null;
+   if(chip){chipCat=chip.getAttribute("data-chip");shownResults=30;paintResults();return;}
+   if(e.target.id==="uni-more"){shownResults+=30;paintResults();return;}
+   if(e.target.id==="uni-prev"){shownResults=Math.max(30,shownResults-30);paintResults();return;}
+   var open=e.target.closest?e.target.closest(".openrec"):null;
+   if(open){var x=lastResults[+open.getAttribute("data-i")]; if(!x)return;
+     showPage(x.page); $("uni-scope").value="active"; scopeLine(); syncActive(x.n.toLowerCase());}
+ });
+ var uniTimer=null;
+ function runSearch(){
+   var q=$("uni-q").value.trim();
+   if($("uni-scope").value==="all"||current==="home"){if(current==="home")$("uni-scope").value="all";scopeLine();allResults(q);}
+   else{$("uni-results").className="";$("uni-results").innerHTML="";scopeLine();syncActive(q.toLowerCase());}
+ }
+ $("uni-q").addEventListener("focus",function(){if($("uni-scope").value==="all")buildIndex();});
+ $("uni-q").addEventListener("input",function(){clearTimeout(uniTimer);uniTimer=setTimeout(runSearch,180);});
+ $("uni-scope").addEventListener("change",function(){scopeLine();runSearch();});
+ scopeLine();
+ window.__bsSearch={search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();return allResults(q);},
+   state:function(){return{total:lastResults.length,counts:lastCounts,shown:Math.min(shownResults,chipCat?lastResults.filter(function(x){return x.c===chipCat;}).length:lastResults.length),
+     cards:document.querySelectorAll("#uni-results .uniresult").length,
+     first:lastResults.slice(0,5).map(function(x){return{n:x.n,c:x.c,city:x.city};})};}};
+ window.__bsPhase1={setPage:function(n){current=n;scopeLine();},search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();allResults(q);}};
 })();
 
-var APP_VERSION="v20261223-0815"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20261223-0915"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
