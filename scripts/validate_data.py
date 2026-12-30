@@ -17,12 +17,12 @@ if ccstats.get('total')!=len(cc):errors.append(f"cc-stats total {ccstats.get('to
 for _k,_exp in [('reg',sum(x.get('s')=='R' for x in cc)),('notreg',sum(x.get('s')=='N' for x in cc)),('amb',sum(x.get('s')=='A' for x in cc)),('unchecked',sum(not x.get('s') for x in cc)),('red',sum(x.get('t')=='RED' for x in cc)),('yel',sum(x.get('t')=='YELLOW' for x in cc)),('newc',sum(bool(x.get('nw')) for x in cc))]:
     if ccstats.get(_k)!=_exp:errors.append(f"cc-stats {_k} {ccstats.get(_k)} != {_exp}")
 if sum(x.get('n',0) for x in ccstats.get('cityStats',[]))+sum(x.get('c')=='—' for x in cc)!=len(cc):errors.append('cc-stats cityStats + blank-city != Call Centres total')
-_ccdup=[k for k,c in collections.Counter((x.get('n','').lower().strip(),x.get('c','').lower()) for x in cc).items() if c>1]
-if _ccdup:errors.append(f"duplicate Call Centre name+city {_ccdup[:10]}")
+_ccdup=[k for k,c in collections.Counter((x.get('n','').lower().strip(),x.get('c','').lower(),x.get('a','').lower().strip()) for x in cc).items() if c>1]
+if _ccdup:errors.append(f"duplicate Call Centre name+city+address {_ccdup[:10]}")
 for x in cc:
     if x.get('nw') and x.get('d','')>='2026-12-30' and not x.get('src'):errors.append(f"new Call Centre missing source {x.get('n')}")
 total+=len(cc)
-cckeys={(x.get('n','').lower().strip(),x.get('c','').lower()) for x in cc}
+cckeys={(x.get('n','').lower().strip(),x.get('c','').lower(),x.get('a','').lower().strip()) for x in cc}
 ccphones={(re.sub(r'\D','',x.get('p','')),x.get('c','').lower()) for x in cc if x.get('p')}
 for cat,path in shards.items():
     rows=load(path) or [];total+=len(rows);allrows+=rows
@@ -34,11 +34,11 @@ for cat,path in shards.items():
         ph=re.sub(r'[\s-]','',x.get('phone',''))
         if re.match(r'^(?:\+?92|0)3\d{9}$',ph) and '111' not in ph[2:6] and cat not in ('Bike Spare Parts Shops','Rent a Car','Police Stations','Police Offices (IG/DIG/DPO)','Car Spare Parts Shops','Car Workshops & Mechanics','Marriage Halls & Banquets','Mobile & Electronics Shops','Grocery & Supermarkets','Hotels','Food & Restaurants','Bakeries & Sweets','Furniture Shops','Hardware & Building Material','Tyre & Battery Shops','Salons & Beauty Parlours','Printing & Photocopy Shops','Courier & Cargo Offices','Driving Schools','General Businesses & Services','Retail & Shops','IT & Software','Real Estate & Construction','Finance & Exchange','Pharmacies & Chemists','Hospitals & Clinics','Labs & Diagnostics','Telecom & Internet','NGOs & Welfare','Media & Entertainment','Sports & Fitness','Insurance','Travel & Transport','Fuel & Auto'):  # public business/office numbers only; Govt/Schools/Banks/Courts/Utilities excluded
             errors.append(f"personal mobile {x.get('name')} {x.get('phone')}")
-keys=[(x['name'].lower().strip(),x['city'].lower()) for x in allrows]
+keys=[(x['name'].lower().strip(),x['city'].lower(),x.get('address','').lower().strip()) for x in allrows]
 dups=[k for k,c in collections.Counter(keys).items() if c>1]
-if dups:errors.append(f"duplicate name+city {dups[:10]}")
+if dups:errors.append(f"duplicate name+city+address {dups[:10]}")
 for x in allrows:
-    if (x['name'].lower().strip(),x['city'].lower()) in cckeys:errors.append(f"CC collision {x['name']}")
+    if (x['name'].lower().strip(),x['city'].lower(),x.get('address','').lower().strip()) in cckeys:errors.append(f"CC collision {x['name']}")
 if total!=summary['total']:errors.append(f"total {total} != summary {summary['total']}")
 html=(root/'index.html').read_text(encoding='utf-8')+(root/'data/articles.json').read_text(encoding='utf-8') if (root/'data/articles.json').exists() else (root/'index.html').read_text(encoding='utf-8')
 if 'فرخ' not in html:errors.append('article فرخ missing')
