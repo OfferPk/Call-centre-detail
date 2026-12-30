@@ -1,29 +1,29 @@
 {
- "version": "v20261230-1753",
+ "version": "v20261230-1823",
  "lastUpdated": "2026-12-30",
- "total": 144290,
+ "total": 146951,
  "categories": {
   "Call Centres": {
-   "total": 4393,
-   "phone": 3166,
-   "address": 3150,
-   "website": 468,
+   "total": 4397,
+   "phone": 3168,
+   "address": 3154,
+   "website": 472,
    "cityCount": 51,
    "cities": {
     "Islamabad": 596,
-    "Rawalpindi": 864
+    "Rawalpindi": 865
    },
    "file": "data/call-centres.json"
   },
   "Schools": {
-   "total": 6820,
+   "total": 6823,
    "phone": 2066,
-   "address": 6709,
-   "website": 1482,
+   "address": 6712,
+   "website": 1485,
    "cityCount": 142,
    "cities": {
     "Islamabad": 2270,
-    "Rawalpindi": 3593
+    "Rawalpindi": 3596
    },
    "file": "data/schools.json"
   },
@@ -40,11 +40,11 @@
    "file": "data/colleges.json"
   },
   "Universities": {
-   "total": 956,
-   "phone": 321,
-   "address": 649,
-   "website": 556,
-   "cityCount": 228,
+   "total": 978,
+   "phone": 327,
+   "address": 671,
+   "website": 578,
+   "cityCount": 229,
    "cities": {
     "Islamabad": 73,
     "Rawalpindi": 38
@@ -52,70 +52,70 @@
    "file": "data/universities.json"
   },
   "Hospitals & Clinics": {
-   "total": 7709,
+   "total": 7851,
    "phone": 1772,
-   "address": 7660,
-   "website": 494,
-   "cityCount": 571,
+   "address": 7802,
+   "website": 557,
+   "cityCount": 583,
    "cities": {
-    "Islamabad": 506,
-    "Rawalpindi": 312
+    "Islamabad": 508,
+    "Rawalpindi": 313
    },
    "file": "data/hospitals.json"
   },
   "Labs & Diagnostics": {
-   "total": 3806,
-   "phone": 1934,
-   "address": 3806,
-   "website": 1726,
-   "cityCount": 327,
+   "total": 3846,
+   "phone": 1963,
+   "address": 3846,
+   "website": 1761,
+   "cityCount": 328,
    "cities": {
-    "Islamabad": 395,
-    "Rawalpindi": 371
+    "Islamabad": 403,
+    "Rawalpindi": 373
    },
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 2868,
+   "total": 3126,
    "phone": 940,
-   "address": 2867,
+   "address": 3125,
    "website": 439,
-   "cityCount": 169,
+   "cityCount": 189,
    "cities": {
     "Islamabad": 70,
-    "Rawalpindi": 310
+    "Rawalpindi": 321
    },
    "file": "data/pharmacies.json"
   },
   "Banks": {
-   "total": 14462,
-   "phone": 13698,
-   "address": 13639,
-   "website": 12039,
-   "cityCount": 1370,
+   "total": 14520,
+   "phone": 13713,
+   "address": 13697,
+   "website": 12097,
+   "cityCount": 1377,
    "cities": {
-    "Islamabad": 794,
+    "Islamabad": 795,
     "Rawalpindi": 667
    },
    "file": "data/banks.json"
   },
   "Finance & Exchange": {
-   "total": 3635,
-   "phone": 1934,
-   "address": 3634,
-   "website": 843,
-   "cityCount": 377,
+   "total": 3808,
+   "phone": 1966,
+   "address": 3807,
+   "website": 1016,
+   "cityCount": 416,
    "cities": {
     "Islamabad": 249,
-    "Rawalpindi": 184
+    "Rawalpindi": 185
    },
    "file": "data/finance.json"
   },
   "Insurance": {
-   "total": 1451,
-   "phone": 831,
-   "address": 1432,
-   "website": 1177,
+   "total": 1457,
+   "phone": 833,
+   "address": 1438,
+   "website": 1182,
    "cityCount": 197,
    "cities": {
     "Islamabad": 81,
@@ -124,23 +124,23 @@
    "file": "data/insurance.json"
   },
   "Govt Offices": {
-   "total": 7288,
-   "phone": 3948,
-   "address": 5528,
-   "website": 4036,
-   "cityCount": 920,
+   "total": 7525,
+   "phone": 3955,
+   "address": 5678,
+   "website": 4273,
+   "cityCount": 924,
    "cities": {
-    "Islamabad": 571,
+    "Islamabad": 572,
     "Rawalpindi": 624
    },
    "file": "data/govt.json"
   },
   "Police Stations": {
-   "total": 2725,
-   "phone": 1327,
-   "address": 1468,
-   "website": 2569,
-   "cityCount": 262,
+   "total": 2761,
+   "phone": 1334,
+   "address": 1504,
+   "website": 2605,
+   "cityCount": 264,
    "cities": {
     "Islamabad": 46,
     "Rawalpindi": 82
@@ -148,23 +148,23 @@
    "file": "data/police-stations.json"
   },
   "Police Offices (IG/DIG/DPO)": {
-   "total": 2029,
+   "total": 2049,
    "phone": 951,
-   "address": 1079,
-   "website": 1596,
+   "address": 1087,
+   "website": 1616,
    "cityCount": 220,
    "cities": {
-    "Islamabad": 81,
+    "Islamabad": 82,
     "Rawalpindi": 52
    },
    "file": "data/police-offices.json"
   },
   "Courts": {
-   "total": 2050,
+   "total": 2116,
    "phone": 247,
    "address": 1057,
-   "website": 881,
-   "cityCount": 459,
+   "website": 947,
+   "cityCount": 460,
    "cities": {
     "Islamabad": 44,
     "Rawalpindi": 30
@@ -172,11 +172,11 @@
    "file": "data/courts.json"
   },
   "Utilities": {
-   "total": 3211,
-   "phone": 1379,
-   "address": 2364,
-   "website": 3007,
-   "cityCount": 650,
+   "total": 3259,
+   "phone": 1387,
+   "address": 2412,
+   "website": 3055,
+   "cityCount": 652,
    "cities": {
     "Islamabad": 115,
     "Rawalpindi": 173
@@ -184,69 +184,69 @@
    "file": "data/utilities.json"
   },
   "Hotels": {
-   "total": 2257,
-   "phone": 810,
-   "address": 2182,
-   "website": 189,
-   "cityCount": 239,
+   "total": 2269,
+   "phone": 814,
+   "address": 2194,
+   "website": 197,
+   "cityCount": 243,
    "cities": {
-    "Islamabad": 115,
+    "Islamabad": 116,
     "Rawalpindi": 84
    },
    "file": "data/hotels.json"
   },
   "Food & Restaurants": {
-   "total": 4575,
-   "phone": 2028,
-   "address": 4564,
-   "website": 1219,
+   "total": 4620,
+   "phone": 2070,
+   "address": 4609,
+   "website": 1261,
    "cityCount": 264,
    "cities": {
     "Islamabad": 491,
-    "Rawalpindi": 180
+    "Rawalpindi": 181
    },
    "file": "data/food.json"
   },
   "Retail & Shops": {
-   "total": 3099,
-   "phone": 1850,
-   "address": 3099,
-   "website": 2720,
-   "cityCount": 142,
+   "total": 3280,
+   "phone": 1863,
+   "address": 3280,
+   "website": 2901,
+   "cityCount": 143,
    "cities": {
-    "Islamabad": 413,
-    "Rawalpindi": 310
+    "Islamabad": 431,
+    "Rawalpindi": 312
    },
    "file": "data/retail.json"
   },
   "Fuel & Auto": {
-   "total": 3482,
+   "total": 3621,
    "phone": 372,
-   "address": 3480,
-   "website": 2385,
-   "cityCount": 463,
+   "address": 3619,
+   "website": 2524,
+   "cityCount": 500,
    "cities": {
-    "Islamabad": 246,
+    "Islamabad": 247,
     "Rawalpindi": 301
    },
    "file": "data/fuel-auto.json"
   },
   "Bike Spare Parts Shops": {
-   "total": 6243,
-   "phone": 3055,
-   "address": 6221,
-   "website": 725,
-   "cityCount": 885,
+   "total": 6304,
+   "phone": 3057,
+   "address": 6282,
+   "website": 786,
+   "cityCount": 887,
    "cities": {
     "Islamabad": 48,
-    "Rawalpindi": 78
+    "Rawalpindi": 81
    },
    "file": "data/bike-spare-parts.json"
   },
   "Travel & Transport": {
-   "total": 3335,
-   "phone": 1901,
-   "address": 3000,
+   "total": 3381,
+   "phone": 1945,
+   "address": 3046,
    "website": 551,
    "cityCount": 265,
    "cities": {
@@ -256,21 +256,21 @@
    "file": "data/travel.json"
   },
   "Rent a Car": {
-   "total": 2636,
-   "phone": 1862,
-   "address": 2598,
-   "website": 367,
+   "total": 2644,
+   "phone": 1864,
+   "address": 2606,
+   "website": 375,
    "cityCount": 460,
    "cities": {
-    "Islamabad": 89,
-    "Rawalpindi": 45
+    "Islamabad": 95,
+    "Rawalpindi": 46
    },
    "file": "data/rent-a-car.json"
   },
   "Car Spare Parts Shops": {
-   "total": 2384,
+   "total": 2395,
    "phone": 1042,
-   "address": 2381,
+   "address": 2392,
    "website": 130,
    "cityCount": 182,
    "cities": {
@@ -280,47 +280,47 @@
    "file": "data/car-spare-parts.json"
   },
   "Car Workshops & Mechanics": {
-   "total": 1600,
-   "phone": 701,
-   "address": 1599,
-   "website": 447,
-   "cityCount": 224,
+   "total": 1611,
+   "phone": 702,
+   "address": 1610,
+   "website": 458,
+   "cityCount": 225,
    "cities": {
     "Islamabad": 55,
-    "Rawalpindi": 28
+    "Rawalpindi": 29
    },
    "file": "data/car-workshops.json"
   },
   "Marriage Halls & Banquets": {
-   "total": 1313,
-   "phone": 544,
-   "address": 1294,
-   "website": 152,
-   "cityCount": 139,
+   "total": 1333,
+   "phone": 559,
+   "address": 1314,
+   "website": 171,
+   "cityCount": 140,
    "cities": {
-    "Islamabad": 73,
+    "Islamabad": 76,
     "Rawalpindi": 84
    },
    "file": "data/marriage-halls.json"
   },
   "Mobile & Electronics Shops": {
-   "total": 2452,
-   "phone": 1017,
-   "address": 2452,
-   "website": 1224,
-   "cityCount": 345,
+   "total": 2499,
+   "phone": 1020,
+   "address": 2499,
+   "website": 1271,
+   "cityCount": 348,
    "cities": {
-    "Islamabad": 101,
-    "Rawalpindi": 113
+    "Islamabad": 108,
+    "Rawalpindi": 124
    },
    "file": "data/mobile-electronics.json"
   },
   "Grocery & Supermarkets": {
-   "total": 1734,
-   "phone": 600,
-   "address": 1630,
-   "website": 596,
-   "cityCount": 129,
+   "total": 1749,
+   "phone": 607,
+   "address": 1645,
+   "website": 608,
+   "cityCount": 130,
    "cities": {
     "Islamabad": 111,
     "Rawalpindi": 117
@@ -328,9 +328,9 @@
    "file": "data/grocery.json"
   },
   "Bakeries & Sweets": {
-   "total": 2087,
+   "total": 2092,
    "phone": 497,
-   "address": 1007,
+   "address": 1012,
    "website": 634,
    "cityCount": 70,
    "cities": {
@@ -340,59 +340,59 @@
    "file": "data/bakeries.json"
   },
   "Furniture Shops": {
-   "total": 1387,
-   "phone": 369,
-   "address": 1169,
-   "website": 574,
+   "total": 1395,
+   "phone": 372,
+   "address": 1177,
+   "website": 580,
    "cityCount": 159,
    "cities": {
-    "Islamabad": 46,
+    "Islamabad": 49,
     "Rawalpindi": 66
    },
    "file": "data/furniture.json"
   },
   "Hardware & Building Material": {
-   "total": 4229,
-   "phone": 715,
-   "address": 4229,
-   "website": 3469,
-   "cityCount": 412,
+   "total": 4429,
+   "phone": 719,
+   "address": 4429,
+   "website": 3658,
+   "cityCount": 418,
    "cities": {
-    "Islamabad": 274,
-    "Rawalpindi": 196
+    "Islamabad": 328,
+    "Rawalpindi": 222
    },
    "file": "data/hardware.json"
   },
   "Tyre & Battery Shops": {
-   "total": 1797,
-   "phone": 381,
-   "address": 1733,
-   "website": 191,
+   "total": 1809,
+   "phone": 384,
+   "address": 1745,
+   "website": 194,
    "cityCount": 333,
    "cities": {
-    "Islamabad": 74,
-    "Rawalpindi": 91
+    "Islamabad": 76,
+    "Rawalpindi": 92
    },
    "file": "data/tyre-battery.json"
   },
   "Salons & Beauty Parlours": {
-   "total": 1085,
-   "phone": 535,
-   "address": 1083,
-   "website": 235,
+   "total": 1092,
+   "phone": 538,
+   "address": 1090,
+   "website": 237,
    "cityCount": 39,
    "cities": {
-    "Islamabad": 61,
+    "Islamabad": 62,
     "Rawalpindi": 46
    },
    "file": "data/salons.json"
   },
   "Printing & Photocopy Shops": {
-   "total": 2265,
-   "phone": 868,
-   "address": 1235,
+   "total": 2270,
+   "phone": 869,
+   "address": 1240,
    "website": 83,
-   "cityCount": 58,
+   "cityCount": 59,
    "cities": {
     "Islamabad": 31,
     "Rawalpindi": 94
@@ -400,21 +400,21 @@
    "file": "data/printing.json"
   },
   "Courier & Cargo Offices": {
-   "total": 2626,
-   "phone": 993,
-   "address": 2620,
-   "website": 1454,
-   "cityCount": 227,
+   "total": 2646,
+   "phone": 1006,
+   "address": 2640,
+   "website": 1468,
+   "cityCount": 229,
    "cities": {
-    "Islamabad": 87,
+    "Islamabad": 88,
     "Rawalpindi": 107
    },
    "file": "data/courier.json"
   },
   "Driving Schools": {
-   "total": 484,
+   "total": 485,
    "phone": 232,
-   "address": 459,
+   "address": 460,
    "website": 152,
    "cityCount": 118,
    "cities": {
@@ -424,70 +424,70 @@
    "file": "data/driving-schools.json"
   },
   "Telecom & Internet": {
-   "total": 2072,
-   "phone": 355,
-   "address": 1856,
-   "website": 1690,
+   "total": 2100,
+   "phone": 359,
+   "address": 1884,
+   "website": 1695,
    "cityCount": 390,
    "cities": {
-    "Islamabad": 93,
-    "Rawalpindi": 89
+    "Islamabad": 94,
+    "Rawalpindi": 94
    },
    "file": "data/telecom.json"
   },
   "IT & Software": {
-   "total": 2291,
-   "phone": 281,
-   "address": 911,
-   "website": 478,
-   "cityCount": 108,
+   "total": 2382,
+   "phone": 283,
+   "address": 917,
+   "website": 487,
+   "cityCount": 109,
    "cities": {
-    "Islamabad": 369,
+    "Islamabad": 419,
     "Rawalpindi": 124
    },
    "file": "data/it-software.json"
   },
   "NGOs & Welfare": {
-   "total": 5427,
-   "phone": 625,
-   "address": 3353,
-   "website": 963,
-   "cityCount": 206,
+   "total": 5448,
+   "phone": 636,
+   "address": 3371,
+   "website": 984,
+   "cityCount": 207,
    "cities": {
-    "Islamabad": 716,
-    "Rawalpindi": 239
+    "Islamabad": 717,
+    "Rawalpindi": 240
    },
    "file": "data/ngo-welfare.json"
   },
   "Real Estate & Construction": {
-   "total": 5692,
-   "phone": 1157,
-   "address": 5676,
-   "website": 4633,
+   "total": 5964,
+   "phone": 1158,
+   "address": 5948,
+   "website": 4905,
    "cityCount": 96,
    "cities": {
-    "Islamabad": 302,
+    "Islamabad": 312,
     "Rawalpindi": 167
    },
    "file": "data/real-estate.json"
   },
   "Media & Entertainment": {
-   "total": 1735,
-   "phone": 1102,
-   "address": 858,
-   "website": 291,
-   "cityCount": 190,
+   "total": 1764,
+   "phone": 1111,
+   "address": 886,
+   "website": 310,
+   "cityCount": 191,
    "cities": {
-    "Islamabad": 161,
+    "Islamabad": 166,
     "Rawalpindi": 37
    },
    "file": "data/media.json"
   },
   "Sports & Fitness": {
-   "total": 2148,
-   "phone": 512,
-   "address": 1587,
-   "website": 696,
+   "total": 2186,
+   "phone": 513,
+   "address": 1625,
+   "website": 703,
    "cityCount": 272,
    "cities": {
     "Islamabad": 78,
@@ -496,14 +496,14 @@
    "file": "data/sports.json"
   },
   "General Businesses & Services": {
-   "total": 4411,
-   "phone": 2635,
-   "address": 4395,
+   "total": 4626,
+   "phone": 2838,
+   "address": 4610,
    "website": 807,
-   "cityCount": 175,
+   "cityCount": 191,
    "cities": {
-    "Islamabad": 562,
-    "Rawalpindi": 362
+    "Islamabad": 568,
+    "Rawalpindi": 380
    },
    "file": "data/general-businesses.json"
   }
