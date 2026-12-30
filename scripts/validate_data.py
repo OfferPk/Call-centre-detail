@@ -10,7 +10,17 @@ _sp=_iu.spec_from_file_location('cats',root/'scripts/classify_categories.py');_c
 shards={k:v for k,v in _cm.FILES.items() if k!='Call Centres'}
 allrows=[];total=0
 cc=load('data/call-centres.json') or []
-if len(cc)!=4380:errors.append(f"Call Centres {len(cc)} != 4380")
+if len(cc)<4380:errors.append(f"Call Centres {len(cc)} < preserved 4380")
+if len(cc)!=summary['categories']['Call Centres']['total']:errors.append(f"Call Centres {len(cc)} != summary {summary['categories']['Call Centres']['total']}")
+ccstats=load('data/cc-stats.json') or {}
+if ccstats.get('total')!=len(cc):errors.append(f"cc-stats total {ccstats.get('total')} != Call Centres {len(cc)}")
+for _k,_exp in [('reg',sum(x.get('s')=='R' for x in cc)),('notreg',sum(x.get('s')=='N' for x in cc)),('amb',sum(x.get('s')=='A' for x in cc)),('unchecked',sum(not x.get('s') for x in cc)),('red',sum(x.get('t')=='RED' for x in cc)),('yel',sum(x.get('t')=='YELLOW' for x in cc)),('newc',sum(bool(x.get('nw')) for x in cc))]:
+    if ccstats.get(_k)!=_exp:errors.append(f"cc-stats {_k} {ccstats.get(_k)} != {_exp}")
+if sum(x.get('n',0) for x in ccstats.get('cityStats',[]))+sum(x.get('c')=='—' for x in cc)!=len(cc):errors.append('cc-stats cityStats + blank-city != Call Centres total')
+_ccdup=[k for k,c in collections.Counter((x.get('n','').lower().strip(),x.get('c','').lower()) for x in cc).items() if c>1]
+if _ccdup:errors.append(f"duplicate Call Centre name+city {_ccdup[:10]}")
+for x in cc:
+    if x.get('nw') and x.get('d','')>='2026-12-30' and not x.get('src'):errors.append(f"new Call Centre missing source {x.get('n')}")
 total+=len(cc)
 cckeys={(x.get('n','').lower().strip(),x.get('c','').lower()) for x in cc}
 ccphones={(re.sub(r'\D','',x.get('p','')),x.get('c','').lower()) for x in cc if x.get('p')}

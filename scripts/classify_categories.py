@@ -92,7 +92,7 @@ def classify(x):
     if DRIVING.search(n) and 'rent a car' not in n: return 'Driving Schools'
     if COURIER.search(n) and 'restaurant' not in n and 'lounge' not in n: return 'Courier & Cargo Offices'
     if SALON.search(n) and 'academy' not in n and 'training institute' not in n: return 'Salons & Beauty Parlours'
-    if PRINTING.search(n) and 'mobile' not in n: return 'Printing & Photocopy Shops'
+    if PRINTING.search(n) and 'mobile' not in n and not re.search(r'\b(college|institute|university|school)\b',n) and 'printing inks' not in n and 'printing ink' not in n: return 'Printing & Photocopy Shops'
     if x.get('category') in CATS: return x['category']
     if x.get('category')=='Police Offices': return 'Police Offices (IG/DIG/DPO)'
     if x.get('category') == 'School': return 'Schools'
