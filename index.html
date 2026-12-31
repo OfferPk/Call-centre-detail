@@ -356,6 +356,28 @@ html[data-theme="dark"] .quality-panel{background:#171f28;border-color:#475569;c
 html[data-theme="dark"] .qtablewrap th{background:#1e293b;color:#f8fafc}
 html[data-theme="dark"] .qtablewrap th,html[data-theme="dark"] .qtablewrap td{border-color:#475569}
 html[data-theme="dark"] .cluster{background:#101820;color:#f8fafc;border-color:#475569}
+
+/* WhatsApp-ready export pack (Chief idea, 2026-12-31) */
+.xp-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.xp-grid label{font-size:13px;font-weight:800}
+.xp-grid select{width:100%;min-height:44px;padding:8px;border-radius:10px;border:1.5px solid #ccd0d5;background:#fff;color:#102a43;font-size:15px}
+.xp-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.xp-btns button{flex:1 1 140px;min-height:48px;border:none;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;padding:10px}
+.xp-btns button:disabled{opacity:.45;cursor:not-allowed}
+.xp-build{background:#14532d;color:#fff}
+.xp-xlsx{background:#166534;color:#fff}
+.xp-csv{background:#1d4ed8;color:#fff}
+.xp-wa{background:#128c4a;color:#fff}
+.xp-reset{background:#e2e8f0;color:#102a43}
+.xp-status{margin-top:10px;font-size:13.5px;line-height:1.6}
+.xp-prev{overflow-x:auto;margin-top:8px}
+.xp-prev table{border-collapse:collapse;font-size:12.5px;width:100%}
+.xp-prev th,.xp-prev td{border:1px solid #e3e5e8;padding:6px 8px;text-align:left;white-space:nowrap}
+.xp-prev th{background:#f2f3f4}
+html[data-theme="dark"] .xp-grid select{background:#1f2937;color:#f8fafc;border-color:#475569}
+html[data-theme="dark"] .xp-reset{background:#334155;color:#f8fafc}
+html[data-theme="dark"] .xp-prev th{background:#1e293b;color:#f8fafc}
+html[data-theme="dark"] .xp-prev th,html[data-theme="dark"] .xp-prev td{border-color:#475569}
 </style>
 </head>
 <body>
@@ -370,7 +392,7 @@ html[data-theme="dark"] .cluster{background:#101820;color:#f8fafc;border-color:#
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261231-1928</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261231-1941</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
@@ -389,6 +411,39 @@ html[data-theme="dark"] .cluster{background:#101820;color:#f8fafc;border-color:#
     </details>
     <button class="uniload" id="quality-run" type="button">🔍 Tamam 42 categories ki quality jaanch karein</button>
     <div id="quality-out" aria-live="polite"></div>
+  </div>
+  <div class="quality-panel" id="export-panel">
+    <h3>📦 WhatsApp-ready Export Pack — شہر / کیٹیگری کی صاف فائل</h3>
+    <div class="bar-note">Category aur sheher chunein, <b>sirf public number</b> walay record ek saaf Excel/CSV file mein milenge — istemal ya farokht ke qabil asset. <b>Zaati mobile number kabhi export nahi hota</b> (sirf police ke official public number, source saboot ke saath). Ghair mulki ya ghalat format number bhi nahi aata. Kuch delete nahi hota.</div>
+    <div class="xp-grid">
+      <label for="xp-cat">Category chunein</label>
+      <select id="xp-cat"><option value="">⏳ Categories load ho rahi hain…</option></select>
+      <label for="xp-city">Sheher chunein</label>
+      <select id="xp-city"><option value="">Sab sheher</option></select>
+      <label for="xp-quality">Number quality</label>
+      <select id="xp-quality">
+        <option value="call-ready" selected>✓ Sirf Call-ready (behtareen — phone + pata + source)</option>
+        <option value="public">Public number walay (✓ Call-ready + ◐ phone walay)</option>
+        <option value="all">Mashkook samait (⚠️ nishan column mein saaf likha hoga)</option>
+      </select>
+      <label for="xp-limit">Kitne record chahiye?</label>
+      <select id="xp-limit">
+        <option value="0" selected>Sab milne walay</option>
+        <option value="100">Pehle 100 (quality score zyada pehle)</option>
+        <option value="500">Pehle 500</option>
+        <option value="1000">Pehle 1,000</option>
+      </select>
+    </div>
+    <div class="xp-btns">
+      <button class="xp-build" id="xp-build" type="button">🔍 Pack banayen — ginti dekhein</button>
+      <button class="xp-xlsx" id="xp-xlsx" type="button" disabled>⬇️ Excel (.xlsx)</button>
+      <button class="xp-csv" id="xp-csv" type="button" disabled>⬇️ CSV</button>
+      <button class="xp-wa" id="xp-wa" type="button" disabled>💬 WhatsApp text copy</button>
+      <button class="xp-reset" id="xp-reset" type="button">↺ Reset</button>
+    </div>
+    <div class="xp-status" id="xp-status" aria-live="polite">Category chunein, phir "Pack banayen" dabayen — pehle exact ginti aur preview aayega, phir download khulega.</div>
+    <div class="xp-prev" id="xp-preview" style="display:none"></div>
+    <div class="bar-note" style="margin-top:8px">WhatsApp Link column har public number ke saath hoga — link tab chalega jab woh number WhatsApp par registered ho. Offline file mein bhi pack banta hai, internet ki zaroorat nahi.</div>
   </div>
   <div class="bar-note" style="margin-top:8px">Sari tadaad data se khud gin kar aati hai. Taleemi data filhal sirf Islamabad aur Rawalpindi ka hai, har ghantay naya data shamil hota hai.</div>
 
@@ -603,7 +658,8 @@ html[data-theme="dark"] .cluster{background:#101820;color:#f8fafc;border-color:#
     8. <b>📊 Sheher ki Bars</b> se kisi bhi sheher ka hisaab aik nazar mein dekhein — neeli heartbeat bar kul centres, us ke neeche hari (registered), peeli (not sure) aur laal (not registered) bars.<br>
     9. <b>🔖 NEW batch</b> — bahar se aayi nayi files ke centres par NEW tag laga hai; filter mein "NEW batch hi dikhayen" tick karein to sirf wohi centres dikhen ge.<br>
     10. <b>🎯 Benchmark</b> — dekhein ke Pakistan mein asal mein kitne call centres hone chahiye (PSEB 1,000+, SECP 2,408) aur hamari list mein kitne registered, not registered aur check nahi hue hain.<br>
-    11. <b>📞 Number Quality</b> — har card par ✓ Call-ready, ⚠️ Mashkook ya ◐ Adhoora ka nishan aur score hai, wajah card par likhi hai. Home par tamam 42 categories ki quality jaanch aur duplicate-cluster review queue bhi hai — wahan se sirf review hota hai, kuch delete nahi hota.
+    11. <b>📞 Number Quality</b> — har card par ✓ Call-ready, ⚠️ Mashkook ya ◐ Adhoora ka nishan aur score hai, wajah card par likhi hai. Home par tamam 42 categories ki quality jaanch aur duplicate-cluster review queue bhi hai — wahan se sirf review hota hai, kuch delete nahi hota.<br>
+    12. <b>📦 WhatsApp-ready Export Pack</b> — Home par category aur sheher chunein, sirf public number walay record ki saaf Excel/CSV file download karein. Zaati mobile kabhi export nahi hota. Pehle exact ginti aur preview aata hai, phir download khulta hai.
   </div>
 
   <footer id="foot"></footer>
@@ -1701,7 +1757,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;scopeLine();},search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();allResults(q);}};
 })();
 
-var APP_VERSION="v20261231-1928"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20261231-1941"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
@@ -1906,6 +1962,196 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
    }
    btn.disabled=false;
  });
+})();
+
+/* ===== WhatsApp-ready export pack (Chief idea, 2026-12-31) =====
+   Sirf public number export hota hai: landline/UAN/toll-free/short code.
+   Mobile-format (03xx) kabhi nahi, siwaye Police ke official public number
+   ke source saboot ke saath. Ghair mulki/ghalat format kabhi nahi. */
+(function(){
+ var panel=$("export-panel");if(!panel)return;
+ var rows=[],busy=false,cache={},summary=null,builtLabel="";
+ function num(n){return n.toLocaleString("en-US");}
+ function slug(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");}
+ function isPublic(r){
+   var k=r.q.kind;
+   if(k==="landline"||k==="uan"||k==="tollfree")return true;
+   if(k==="short"&&qNormPhone(r.phone).length<=4)return true;
+   if(k==="mobile"&&(r.cat==="Police Stations"||r.cat==="Police Offices (IG/DIG/DPO)")&&r.ev)return true;
+   return false;
+ }
+ function waLink(r){var d=qNormPhone(r.phone);if(!d||d.charAt(0)!=="0")return "";return "https://wa.me/92"+d.slice(1);}
+ function csvCell(v){v=String(v==null?"":v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"';}
+ window.__XP__={isPublic:isPublic,waLink:waLink,csvCell:csvCell};
+ function status(t){$("xp-status").innerHTML=t;}
+ function setDownloads(on){["xp-xlsx","xp-csv","xp-wa"].forEach(function(id){$(id).disabled=!on||busy;});}
+ function invalidate(){rows=[];builtLabel="";setDownloads(false);$("xp-preview").style.display="none";}
+ function saveSel(){try{localStorage.setItem("bs-export-pack",JSON.stringify({cat:$("xp-cat").value,city:$("xp-city").value,quality:$("xp-quality").value,limit:$("xp-limit").value}));}catch(e){}}
+ function loadSel(){try{return JSON.parse(localStorage.getItem("bs-export-pack")||"null");}catch(e){return null;}}
+ function normRec(cat,x){
+   return cat==="Call Centres"
+     ? {name:x.n||"",cat:cat,sub:"",city:x.c||"",district:x.district||"",addr:x.a||"",phone:x.p||"",web:x.w||"",src:x.src||"",ev:!!(x.src||x.s||x.u||x.d)}
+     : {name:x.name||"",cat:cat,sub:subcatOf(x)||"",city:x.city||"",district:x.district||"",addr:x.address||"",phone:x.phone||"",web:x.website||"",src:x.source||"",ev:!!x.source};
+ }
+ function loadCat(cat){
+   if(cache[cat])return Promise.resolve(cache[cat]);
+   return fetchJson(summary.categories[cat].file).then(function(raw){
+     var recs=raw.map(function(x){return normRec(cat,x);});
+     var pc={};recs.forEach(function(r){var d=qNormPhone(r.phone);if(d)pc[d]=(pc[d]||0)+1;});
+     recs.forEach(function(r){r.q=qualityOf({phone:r.phone,address:r.addr,website:r.web,evidence:r.ev},pc[qNormPhone(r.phone)]||0);});
+     cache[cat]=recs;return recs;
+   });
+ }
+ function populateCities(recs,keep){
+   var counts={};recs.forEach(function(r){if(r.city)counts[r.city]=(counts[r.city]||0)+1;});
+   var cities=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);});
+   $("xp-city").innerHTML='<option value="">Sab sheher ('+num(recs.length)+' record)</option>'+
+     cities.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+' ('+num(counts[c])+')</option>';}).join("");
+   if(keep&&counts[keep])$("xp-city").value=keep;
+ }
+ function onCatChange(keepCity){
+   invalidate();saveSel();
+   var cat=$("xp-cat").value;
+   if(!cat){$("xp-city").innerHTML='<option value="">Sab sheher</option>';
+     status('Tamam 42 categories chuni hain — sheher ki fehrist "Pack banayen" par tamam data load honay ke baad aayegi. Ya ek category chunein, sheher foran aa jayenge.');
+     return Promise.resolve();}
+   status("⏳ "+esc(cat)+" load ho rahi hai — sheher gin rahe hain…");
+   return loadCat(cat).then(function(recs){
+     populateCities(recs,keepCity);saveSel();
+     status(esc(cat)+" tayyar hai: kul <b>"+num(recs.length)+"</b> record. Sheher aur quality chunein, phir \"Pack banayen\" dabayen.");
+   }).catch(function(){
+     status("⚠️ Ye category load nahi hui — internet check karein, ya poori offline file se kholein (halki category file mein sirf wohi category hoti hai).");
+   });
+ }
+ function init(){
+   return fetchJson("data/summary.json").then(function(sum){
+     summary=sum;SUMMARY=sum;
+     var cats=Object.keys(sum.categories);
+     $("xp-cat").innerHTML='<option value="">🌐 Tamam 42 categories ('+num(sum.total)+' record)</option>'+
+       cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+' ('+num(sum.categories[c].total)+')</option>';}).join("");
+     var saved=loadSel();
+     if(saved){
+       if(saved.cat&&sum.categories[saved.cat])$("xp-cat").value=saved.cat;
+       if(saved.quality)$("xp-quality").value=saved.quality;
+       if(saved.limit)$("xp-limit").value=saved.limit;
+       return onCatChange(saved.city||"");
+     }
+     status('Category chunein, phir "Pack banayen" dabayen — pehle exact ginti aur preview aayega, phir download khulega.');
+   }).catch(function(){status("⚠️ Categories load nahi huin — internet check karke page dobara kholein.");});
+ }
+ $("xp-cat").addEventListener("change",function(){onCatChange("");});
+ ["xp-city","xp-quality","xp-limit"].forEach(function(id){
+   $(id).addEventListener("change",function(){invalidate();saveSel();
+     status('Selection badal gayi hai — naya hisaab dekhne ke liye "Pack banayen" dobara dabayen.');});
+ });
+ $("xp-reset").addEventListener("click",function(){
+   if(busy)return;
+   try{localStorage.removeItem("bs-export-pack");}catch(e){}
+   $("xp-cat").value="";$("xp-quality").value="call-ready";$("xp-limit").value="0";
+   onCatChange("");
+ });
+ $("xp-build").addEventListener("click",async function(){
+   if(busy||!summary)return;busy=true;$("xp-build").disabled=true;setDownloads(false);
+   try{
+     var cat=$("xp-cat").value,city=$("xp-city").value,mode=$("xp-quality").value;
+     var limit=parseInt($("xp-limit").value,10)||0;
+     var cats=cat?[cat]:Object.keys(summary.categories),all=[];
+     for(var i=0;i<cats.length;i++){
+       if(cats.length>1)status("⏳ Data load ho raha hai — "+esc(cats[i])+" ("+(i+1)+"/"+cats.length+")…");
+       var recs=await loadCat(cats[i]);all=all.concat(recs);
+       await new Promise(function(res){setTimeout(res,0);});
+     }
+     if(!cat)populateCities(all,city);
+     var kul=all.length;
+     var sheherBaad=city?all.filter(function(r){return r.city===city;}):all;
+     var publicWalay=sheherBaad.filter(isPublic);
+     var qualityBaad=publicWalay.filter(function(r){
+       if(mode==="call-ready")return r.q.tier==="call-ready";
+       if(mode==="public")return r.q.tier!=="mashkook";
+       return true;
+     });
+     var seen={},dedup=[];
+     qualityBaad.forEach(function(r){
+       var k=r.name.toLowerCase().trim()+"|"+r.city.toLowerCase().trim()+"|"+qNormPhone(r.phone);
+       if(!seen[k]){seen[k]=1;dedup.push(r);}
+     });
+     var dupHataye=qualityBaad.length-dedup.length;
+     dedup.sort(function(a,b){return b.q.score-a.q.score||a.name.localeCompare(b.name);});
+     rows=limit>0?dedup.slice(0,limit):dedup;
+     builtLabel=(cat||"Tamam categories")+(city?" — "+city:" — Sab sheher");
+     var modeLabel=mode==="call-ready"?"✓ Sirf Call-ready":mode==="public"?"Public number walay (✓+◐)":"Mashkook samait";
+     status("📦 <b>"+esc(builtLabel)+"</b> • "+esc(modeLabel)+"<br>"
+       +"Kul record <b>"+num(kul)+"</b> → sheher ke baad <b>"+num(sheherBaad.length)+"</b>"
+       +" → public number walay <b>"+num(publicWalay.length)+"</b>"
+       +" → quality ke baad <b>"+num(qualityBaad.length)+"</b>"
+       +" → duplicate hataye <b>"+num(dupHataye)+"</b>"
+       +" → <b>pack mein "+num(rows.length)+" record</b>"
+       +(limit>0&&dedup.length>rows.length?" (kul milne walay "+num(dedup.length)+" mein se pehle "+num(rows.length)+", quality score zyada pehle)":"")
+       +".<br>Zaati mobile aur ghalat format number pack mein nahi hain. Ab Excel/CSV download karein ya WhatsApp text copy karein.");
+     var prev=rows.slice(0,10);
+     $("xp-preview").innerHTML=prev.length
+       ? '<table><tr><th>#</th><th>Naam</th><th>Category</th><th>Sheher</th><th>Public Phone</th><th>Quality</th></tr>'+
+         prev.map(function(r,k){return '<tr><td>'+(k+1)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.cat)+'</td><td>'+esc(r.city)+'</td><td>'+esc(r.phone)+'</td><td>'+QUALITY_LABEL[r.q.tier]+" "+r.q.score+'/100</td></tr>';}).join("")+"</table>"
+         +(rows.length>10?'<div class="bar-note">…aur '+num(rows.length-10)+' record file mein hain.</div>':"")
+       : "";
+     $("xp-preview").style.display=prev.length?"block":"none";
+     setDownloads(rows.length>0);
+     if(!rows.length)status("Koi record nahi mila is selection par — sheher ya quality badal kar dobara pack banayen. Kuch delete nahi hua.");
+     saveSel();
+   }catch(err){
+     invalidate();
+     status("⚠️ Pack nahi bana — internet check karke dobara dabayen. (Offline file mein tamam data andar hota hai, wahan pack chalega.)");
+   }
+   busy=false;$("xp-build").disabled=false;setDownloads(rows.length>0);
+ });
+ var HEAD=["No.","Name","Category","Subcategory","City","District","Address","Public Phone","WhatsApp Link","Website","Number Quality","Quality Score","Source"];
+ function rowVals(r,k){return [String(k+1),r.name,r.cat,r.sub,r.city,r.district,r.addr,r.phone,waLink(r),r.web,QUALITY_LABEL[r.q.tier],String(r.q.score),r.src];}
+ function fileBase(ext){
+   var cat=$("xp-cat").value||"tamam-categories",city=$("xp-city").value||"sab-sheher";
+   return "business-scraper-"+slug(cat)+"-"+slug(city)+"-"+$("xp-quality").value+"-"+rows.length+"."+ext;
+ }
+ function downloadBlob(name,blob){
+   var url=URL.createObjectURL(blob),a=document.createElement("a");
+   a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+   setTimeout(function(){URL.revokeObjectURL(url);},3000);
+ }
+ $("xp-csv").addEventListener("click",function(){
+   if(busy||!rows.length)return;
+   var lines=[HEAD.map(csvCell).join(",")];
+   rows.forEach(function(r,k){lines.push(rowVals(r,k).map(csvCell).join(","));});
+   downloadBlob(fileBase("csv"),new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}));
+   status("✓ CSV download ho gayi: <b>"+num(rows.length)+"</b> record ("+esc(builtLabel)+").");
+ });
+ $("xp-xlsx").addEventListener("click",function(){
+   if(busy||!rows.length)return;
+   var sheet='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+   function rowXml(r,vals){var s='<row r="'+r+'">';vals.forEach(function(v,i){
+     s+='<c r="'+colLetter(i)+r+'" t="inlineStr"><is><t>'+xlsxEscape(v)+'</t></is></c>';});return s+'</row>';}
+   sheet+=rowXml(1,HEAD);
+   rows.forEach(function(r,k){sheet+=rowXml(k+2,rowVals(r,k));});
+   sheet+='</sheetData></worksheet>';
+   var files=[
+     {name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+     {name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+     {name:"xl/workbook.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Export Pack" sheetId="1" r:id="rId1"/></sheets></workbook>'},
+     {name:"xl/_rels/workbook.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+     {name:"xl/worksheets/sheet1.xml",data:sheet},
+     {name:"xl/styles.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts><font><sz val="11"/><name val="Calibri"/></font></fonts><fills><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs><cellStyles><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'}
+   ];
+   downloadBlob(fileBase("xlsx"),zipStore(files));
+   status("✓ Excel download ho gayi: <b>"+num(rows.length)+"</b> record ("+esc(builtLabel)+").");
+ });
+ $("xp-wa").addEventListener("click",function(){
+   if(busy||!rows.length)return;
+   var text="📦 Business Scraper Export Pack\n"+builtLabel+"\nKul record: "+num(rows.length)+" (sirf public number)\n\n"+
+     rows.slice(0,30).map(function(r,k){return (k+1)+". "+r.name+" ("+r.city+") — "+r.phone+(waLink(r)?"\n"+waLink(r):"");}).join("\n")+
+     (rows.length>30?"\n…aur "+num(rows.length-30)+" record Excel/CSV file mein hain.":"");
+   function done(){status("✓ WhatsApp text copy ho gaya — WhatsApp mein paste karke bhej dein. Kul <b>"+num(rows.length)+"</b> record, pehle "+Math.min(30,rows.length)+" text mein hain.");}
+   function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();
+     try{document.execCommand("copy");done();}catch(e){status("⚠️ Copy nahi hua — Excel/CSV file download karke bhej dein.");}ta.remove();}
+   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}else fallback();
+ });
+ init();
 })();
 </script>
 </body>
