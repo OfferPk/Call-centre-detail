@@ -332,6 +332,30 @@ html[data-theme="dark"] .lbl{color:#cbd5e1}
 .routebtn,.copybtn{display:inline-block;margin:7px 6px 2px 0;padding:9px 13px;border:0;border-radius:10px;background:#b45309;color:#fff!important;text-decoration:none;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}.copybtn{background:#475569}
 html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#475569}html[data-theme="dark"] .subchip.active{background:#16a34a;color:#fff}
 @media (max-width:380px){.unisearch .urow{flex-wrap:wrap}.unisearch input{flex:1 1 170px}.unisearch select{flex:1 1 130px;max-width:none}.police-city-grid{grid-template-columns:1fr 1fr}}
+
+/* Public number quality score (Chief idea 2, 2026-12-31) */
+.qbadge{display:inline-block;font-size:11px;font-weight:800;border-radius:20px;padding:2px 8px;margin-top:6px;vertical-align:middle}
+.qbadge.q-call-ready{background:#eafaf1;color:#145a32;border:1px solid #27ae60}
+.qbadge.q-mashkook{background:#fef3c7;color:#92400e;border:1px solid #d97706}
+.qbadge.q-adhoora{background:#f2f3f4;color:#475569;border:1px solid #94a3b8}
+.qline{font-size:12.5px;line-height:1.5;color:#475569;margin-top:4px;overflow-wrap:anywhere}
+.quality-panel{background:#fff;border:1px solid #e3e5e8;border-radius:14px;padding:14px;margin-top:12px}
+.quality-panel h3{font-size:16px;margin-bottom:6px}
+.qtablewrap{overflow-x:auto;margin-top:10px}
+.qtablewrap table{border-collapse:collapse;font-size:12.5px;width:100%}
+.qtablewrap th,.qtablewrap td{border:1px solid #e3e5e8;padding:6px 8px;text-align:left;white-space:nowrap}
+.qtablewrap th{background:#f2f3f4}
+.cluster{border:1px solid #dbe3ec;border-radius:12px;padding:10px;margin-top:8px;background:#f8fafc;color:#102a43}
+.cluster .chead{font-weight:800;font-size:13.5px}
+.cluster .crec{font-size:13px;line-height:1.55;margin-top:6px;overflow-wrap:anywhere}
+html[data-theme="dark"] .qbadge.q-call-ready{background:#052e16;color:#86efac;border-color:#16a34a}
+html[data-theme="dark"] .qbadge.q-mashkook{background:#292006;color:#fde68a;border-color:#d97706}
+html[data-theme="dark"] .qbadge.q-adhoora{background:#1f2937;color:#e5e7eb;border-color:#64748b}
+html[data-theme="dark"] .qline{color:#cbd5e1}
+html[data-theme="dark"] .quality-panel{background:#171f28;border-color:#475569;color:#f8fafc}
+html[data-theme="dark"] .qtablewrap th{background:#1e293b;color:#f8fafc}
+html[data-theme="dark"] .qtablewrap th,html[data-theme="dark"] .qtablewrap td{border-color:#475569}
+html[data-theme="dark"] .cluster{background:#101820;color:#f8fafc;border-color:#475569}
 </style>
 </head>
 <body>
@@ -346,7 +370,7 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261231-1609</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20261231-1628</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
@@ -357,6 +381,15 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
   <h2>🏠 Home — Dashboard (sirf kul tadaad)</h2>
   <div class="catgrid" id="catgrid"></div>
   <div class="grandtotal" id="grand-total"></div>
+  <div class="quality-panel" id="quality-panel">
+    <h3>📞 Number Quality — کال کے لیے تیار / مشکوک / ادھورا</h3>
+    <div class="bar-note">Har record par number ka nishan hai: <b>✓ Call-ready</b> (sahi format phone + pata + source/check saboot), <b>⚠️ Mashkook</b> (format shakki, ghair mulki, pattern wala, ya 10 se zyada records par yehi mushtarika number), <b>◐ Adhoora</b> (phone nahi, ya pata/source nahi). Score 0–100 hai aur har card par wajah likhi hai — andaza nahi, qaida neeche hai.</div>
+    <details class="moreinfo"><summary>ℹ️ Quality ka qaida — score kaise banta hai</summary>
+    <div class="bar-note">Sahi format phone +50 (ghair mulki +20, shakki format +10) • Pata +20 • Source ya SECP check saboot +20 • Website +10. Katauti: pattern wala number (aakhir mein 1234 ya 7777 jaisa) −25 • Mushtarika number 10 se zyada records par −20, 2–10 records par −5 • Ek field mein kai number −5. Mushtarika ginti usi category ke andar ki hai. Ye nishan sirf rehnumai hai — koi record delete ya chhupaya nahi jata.</div>
+    </details>
+    <button class="uniload" id="quality-run" type="button">🔍 Tamam 42 categories ki quality jaanch karein</button>
+    <div id="quality-out" aria-live="polite"></div>
+  </div>
   <div class="bar-note" style="margin-top:8px">Sari tadaad data se khud gin kar aati hai. Taleemi data filhal sirf Islamabad aur Rawalpindi ka hai, har ghantay naya data shamil hota hai.</div>
 
   <details class="moreinfo"><summary>ℹ️ Mazeed malomat — sheher ki bars, benchmark, rang ka matlab</summary>
@@ -408,6 +441,7 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
     <label class="newrow"><input type="checkbox" id="edu-phoneonly"> صرف فون والے / Phone only</label>
     <label class="newrow"><input type="checkbox" id="edu-addronly"> صرف پتے والے / Address only (rasta ke liye)</label>
     <div class="searchhint" style="margin-top:8px">ذیلی درجہ / Subcategory chunein (ginti data se khud):</div><div class="subchips" id="edu-subcats" aria-label="Subcategory filter"></div>
+    <div class="searchhint" style="margin-top:8px">Number quality chunein:</div><div class="subchips" id="edu-quality" aria-label="Number quality filter"></div>
     <button class="clearbtn" id="edu-clear">✕ Filters saaf karein</button>
     <button class="dlbtn" id="cat-dlbtn" type="button">⬇️ Sirf is category ki offline file (halki)</button>
   </div>
@@ -512,6 +546,7 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
       </select>
     </div>
     <label class="newrow"><input type="checkbox" id="newonly"> 🔖 NEW batch hi dikhayen <span id="newcount" class="newcount"></span></label>
+    <div class="searchhint" style="margin-top:8px">Number quality chunein:</div><div class="subchips" id="cc-quality" aria-label="Number quality filter"></div>
     <button class="clearbtn" id="clear">✕ Filters saaf karein</button>
   </div>
 
@@ -567,7 +602,8 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
     7. <b>📋 List Banayen</b> se kisi bhi sheher / area / campaign / status ki Excel list bana sakte hain — jaise Islamabad ke 50 not-registered centres, Rehmanabad ke saare centres, ya Final Expense campaign ke saare centres.<br>
     8. <b>📊 Sheher ki Bars</b> se kisi bhi sheher ka hisaab aik nazar mein dekhein — neeli heartbeat bar kul centres, us ke neeche hari (registered), peeli (not sure) aur laal (not registered) bars.<br>
     9. <b>🔖 NEW batch</b> — bahar se aayi nayi files ke centres par NEW tag laga hai; filter mein "NEW batch hi dikhayen" tick karein to sirf wohi centres dikhen ge.<br>
-    10. <b>🎯 Benchmark</b> — dekhein ke Pakistan mein asal mein kitne call centres hone chahiye (PSEB 1,000+, SECP 2,408) aur hamari list mein kitne registered, not registered aur check nahi hue hain.
+    10. <b>🎯 Benchmark</b> — dekhein ke Pakistan mein asal mein kitne call centres hone chahiye (PSEB 1,000+, SECP 2,408) aur hamari list mein kitne registered, not registered aur check nahi hue hain.<br>
+    11. <b>📞 Number Quality</b> — har card par ✓ Call-ready, ⚠️ Mashkook ya ◐ Adhoora ka nishan aur score hai, wajah card par likhi hai. Home par tamam 42 categories ki quality jaanch aur duplicate-cluster review queue bhi hai — wahan se sirf review hota hai, kuch delete nahi hota.
   </div>
 
   <footer id="foot"></footer>
@@ -578,7 +614,7 @@ html[data-theme="dark"] .subchip{background:#101820;color:#f8fafc;border-color:#
 var DATA = {"rows":[],"stats":{total:0,unchecked:0,cities:0,newc:0,cityStats:[],areas:{}}}; var SUMMARY=null; var LOADED={};
 var ROWS = DATA.rows, STATS = DATA.stats;
 var PAGE = 30, shown = PAGE;
-var state = {q:"", city:"", area:"", tier:"", secp:"", newOnly:false};
+var state = {q:"", city:"", area:"", tier:"", secp:"", newOnly:false, quality:""};
 var PALETTE = [["#b91c1c","#fff"],["#c2410c","#fff"],["#f1c40f","#5d4e00"],["#15803d","#fff"],["#0369a1","#fff"],["#7e22ce","#fff"],["#be185d","#fff"]];
 
 function $(id){ return document.getElementById(id); }
@@ -646,6 +682,86 @@ document.addEventListener("click",function(e){
 });
 
 
+
+/* ===== Public number quality score (Chief idea 2, 2026-12-31) =====
+   Qaida: sahi format phone +50 (ghair mulki +20, shakki format +10), pata +20,
+   source/check saboot +20, website +10. Katauti: pattern wala number -25,
+   mushtarika number >10 records par -20, 2-10 par -5, ek field mein kai number -5.
+   Call-ready = sahi phone + pata + saboot, koi shak alamat nahi.
+   Mashkook = format shakki / ghair mulki / pattern wala / mushtarika >10.
+   Adhoora = phone nahi, ya pata/saboot nahi. Mushtarika ginti usi category ke andar. */
+var QUALITY_LABEL={"call-ready":"✓ Call-ready","mashkook":"⚠️ Mashkook","adhoora":"◐ Adhoora"};
+function qFirstPhone(raw){var m=String(raw||"").match(/\+?\d[\d\s\-()]{5,}\d/);return m?m[0]:String(raw||"");}
+function qNormPhone(raw){var d=digits(qFirstPhone(raw));
+  if(d.indexOf("0092")===0)d="0"+d.slice(4);
+  else if(d.indexOf("92")===0&&d.length>=11)d="0"+d.slice(2);
+  return d;}
+function qPhoneKind(raw,d){
+  if(!d)return "none";
+  var r=String(raw||"").trim();
+  if(r.charAt(0)==="+"&&r.indexOf("+92")!==0)return "foreign";
+  if(d.length<=5)return "short";
+  if(/^0800\d{4,7}$/.test(d))return "tollfree";
+  if(/^111\d{6}$/.test(d)||/^0\d{2,4}111\d{6}$/.test(d))return "uan";
+  if(/^03\d{9}$/.test(d))return "mobile";
+  if(d.length>=9&&d.length<=12&&/^0[2-9]/.test(d))return "landline";
+  return "invalid";
+}
+function qPatterned(d){
+  if(!d||d.length<7)return false;
+  var tail=d.slice(-4);
+  if(tail[0]===tail[1]&&tail[1]===tail[2]&&tail[2]===tail[3])return true;
+  var last6=d.slice(-6),seq="0123456789",rseq="9876543210";
+  for(var i=0;i+4<=last6.length;i++){var s=last6.slice(i,i+4);if(seq.indexOf(s)>-1||rseq.indexOf(s)>-1)return true;}
+  return false;
+}
+function qualityOf(rec,shared){
+  var raw=rec.phone||"",d=qNormPhone(raw),kind=qPhoneKind(raw,d);
+  var reasons=[],score=0,shak=false;
+  var multi=(String(raw).match(/\+?\d[\d\s\-()]{5,}\d/g)||[]).length>1;
+  if(kind==="none"){reasons.push("Phone nahi hai");}
+  else if(kind==="foreign"){score+=20;shak=true;reasons.push("Ghair mulki number hai");}
+  else if(kind==="invalid"){score+=10;shak=true;reasons.push("Number ka format theek nahi lagta (area code ya digit kam/zyada)");}
+  else score+=50;
+  if(kind!=="none"&&qPatterned(d)){score-=25;shak=true;reasons.push("Number mein pattern hai (aakhir mein 1234 ya 7777 jaisa) — dobara check karein");}
+  shared=shared||0;
+  if(kind!=="none"&&shared>10){score-=20;shak=true;reasons.push("Yehi number is category ke "+shared.toLocaleString("en-US")+" records par hai — mushtarika/helpline number lagta hai, is jagah ka apna number nahi");}
+  else if(kind!=="none"&&shared>1){score-=5;reasons.push("Yehi number is category ke "+shared.toLocaleString("en-US")+" records par hai");}
+  if(multi){score-=5;reasons.push("Ek field mein kai number likhe hain");}
+  if(rec.address)score+=20; else reasons.push("Pata nahi hai");
+  if(rec.evidence)score+=20; else reasons.push("Source/check ka saboot nahi hai");
+  if(rec.website)score+=10;
+  if(score<0)score=0; if(score>100)score=100;
+  var tier;
+  if(kind==="none")tier="adhoora";
+  else if(shak)tier="mashkook";
+  else if(!rec.address||!rec.evidence)tier="adhoora";
+  else tier="call-ready";
+  if(tier==="call-ready")reasons.unshift("Phone + pata + source/check saboot mojood hai");
+  return {tier:tier,score:score,kind:kind,shared:shared,reasons:reasons};
+}
+function qualityBadge(q){if(!q)return "";return '<span class="qbadge q-'+q.tier+'">'+QUALITY_LABEL[q.tier]+" "+q.score+"/100</span>";}
+function qualityReasonText(q){if(!q)return "";return "📞 Quality "+q.score+"/100 — "+esc(q.reasons.join(" • "));}
+function qualityChipsHtml(counts,active,total){
+  var opts=[["","Sab"],["call-ready","✓ Call-ready"],["mashkook","⚠️ Mashkook"],["adhoora","◐ Adhoora"]];
+  return opts.map(function(o){
+    var n=o[0]===""?total:(counts[o[0]]||0);
+    return '<button type="button" class="subchip'+(active===o[0]?" active":"")+'" data-quality="'+o[0]+'">'+o[1]+" ("+n.toLocaleString("en-US")+")</button>";
+  }).join("");
+}
+var eduQuality="";
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("[data-quality]"):null;if(!b)return;
+  var box=b.parentElement;if(!box)return;
+  if(box.id==="edu-quality"){eduQuality=b.getAttribute("data-quality");eduShown=30;renderEdu();}
+  else if(box.id==="cc-quality"){state.quality=b.getAttribute("data-quality");applyFilters();}
+});
+function renderCCQualityChips(){
+  var counts={"call-ready":0,"mashkook":0,"adhoora":0};
+  ROWS.forEach(function(x){if(x._q)counts[x._q.tier]++;});
+  var el=$("cc-quality");if(el)el.innerHTML=qualityChipsHtml(counts,state.quality,ROWS.length);
+}
+
 function verdict(x){
   if(x.t==="RED" || x.s==="N") return "red";
   if(x.t==="YELLOW") return "yellow";
@@ -660,7 +776,9 @@ function secpLabel(x){
   return "Not checked";
 }
 /* searchable text built once per row */
-function prepareCCRows(){ROWS.forEach(function(x){
+function prepareCCRows(){var _pc={};ROWS.forEach(function(x){var d=qNormPhone(x.p);if(d)_pc[d]=(_pc[d]||0)+1;});
+  ROWS.forEach(function(x){x._q=qualityOf({phone:x.p,address:x.a,website:x.w,evidence:!!(x.src||x.s||x.u||x.d)},_pc[qNormPhone(x.p)]||0);});
+  ROWS.forEach(function(x){
   var v = verdict(x);
   x._v = v;
   x._s = searchHay(x.n,x.a,x.c,"Call Centres","",x.p,x.t+" "+x.g+" "+x.k+" "+(x.district||"")+" "+(x.src||"")+" "+secpLabel(x)+" "+(v==="red"?"red flag":v==="yellow"?"yellow":v==="green"?"registered":"not checked")+" "+(x.s==="N"?"unregistered not registered":""));
@@ -756,6 +874,7 @@ function matchRow(x){
     else if(x.s !== state.secp) return false;
   }
   if(state.newOnly && !x.nw) return false;
+  if(state.quality && (!x._q || x._q.tier !== state.quality)) return false;
   if(state.q){
     var toks = normSearch(state.q).split(/\s+/).filter(Boolean);
     for(var i=0;i<toks.length;i++){
@@ -803,6 +922,7 @@ function cardHtml(x, num){
   var vl = verdictLine(x);
   var det = '<div class="detail">'
     + '<div class="vline '+vl[0]+'">'+vl[1]+'</div>'
+    + '<div class="qline">'+qualityReasonText(x._q)+'</div>'
     + '<div><b>Centre No:</b> '+x.i+' ('+esc(x.c)+')' + (num !== x.i ? ' &nbsp;•&nbsp; <b>Is list mein:</b> '+num : '') + '</div>'
     + (x.g ? '<div><b>Campaign / Grounds:</b><br>'+esc(x.g)+'</div>' : '')
     + (x.k ? '<div style="margin-top:6px"><b>Campaigns (sheet):</b> '+esc(x.k)+'</div>' : '')
@@ -815,7 +935,7 @@ function cardHtml(x, num){
     + (x.m ? '<div style="margin-top:6px"><a href="'+esc(x.m)+'" target="_blank" rel="noopener">📍 Google Maps par dekhein</a></div>' : '')
     + '</div>';
   return '<div class="card '+v+'"><div class="cardhead">'+nameRow
-    + badge + ' ' + secpB + ' ' + tierB + (newB ? ' ' + newB : '')
+    + badge + ' ' + secpB + ' ' + tierB + (newB ? ' ' + newB : '') + ' ' + qualityBadge(x._q)
     + '</div><div class="meta"><div>'+phone+' &nbsp;•&nbsp; '+esc(x.c)+'</div><div class="addr-row"><span class="pin">📍</span><span>'+addr+'</span></div></div>'
     + (x.g ? '<div class="grounds">'+esc(x.g.length>140 ? x.g.slice(0,140)+"…" : x.g)+'</div>' : '')
     + det + '</div>';
@@ -860,7 +980,7 @@ $("tier").addEventListener("change", function(){ state.tier = this.value; applyF
 $("secp").addEventListener("change", function(){ state.secp = this.value; applyFilters(); });
 $("newonly").addEventListener("change", function(){ state.newOnly = this.checked; applyFilters(); });
 $("clear").addEventListener("click", function(){
-  state = {q:"", city:"", area:"", tier:"", secp:"", newOnly:false};
+  state = {q:"", city:"", area:"", tier:"", secp:"", newOnly:false, quality:""}; renderCCQualityChips();
   $("q").value=""; $("city").value=""; $("tier").value=""; $("secp").value=""; $("newonly").checked=false;
   renderAreaSelect(); applyFilters();
 });
@@ -1043,9 +1163,9 @@ function lbBuild(){
   }
   res.textContent = all.length.toLocaleString("en-US") + " centres mile — list mein " + lbRows.length.toLocaleString("en-US") + " hain" + (cnt > 0 && all.length > cnt ? " (pehle " + cnt + ")" : "") + ".";
   var prev = lbRows.slice(0, 10);
-  $("lb-preview").innerHTML = '<table><tr><th>#</th><th>Naam</th><th>Sheher</th><th>SECP</th></tr>' +
+  $("lb-preview").innerHTML = '<table><tr><th>#</th><th>Naam</th><th>Sheher</th><th>SECP</th><th>Quality</th></tr>' +
     prev.map(function(x, k){
-      return '<tr><td>'+(k+1)+'</td><td>'+esc(x.n)+'</td><td>'+esc(x.c)+'</td><td>'+esc(secpLabel(x))+'</td></tr>';
+      return '<tr><td>'+(k+1)+'</td><td>'+esc(x.n)+'</td><td>'+esc(x.c)+'</td><td>'+esc(secpLabel(x))+'</td><td>'+(x._q?QUALITY_LABEL[x._q.tier]+" "+x._q.score+"/100":"")+'</td></tr>';
     }).join("") + '</table>' + (lbRows.length > 10 ? '<div class="lb-more">…aur ' + (lbRows.length - 10) + ' centres Excel file mein hain.</div>' : '');
   $("lb-preview").style.display = "block";
   $("lb-dl").disabled = false;
@@ -1106,7 +1226,7 @@ function colLetter(i){
   return s;
 }
 function buildXlsx(rows){
-  var headers = ["No.", "Name", "Phone", "Address", "City", "SECP Status", "CUIN", "Tier", "Campaigns", "Google Maps URL"];
+  var headers = ["No.", "Name", "Phone", "Address", "City", "SECP Status", "CUIN", "Tier", "Campaigns", "Google Maps URL", "Number Quality", "Quality Score"];
   var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
   function rowXml(r, vals){
     var s = '<row r="' + r + '">';
@@ -1119,7 +1239,8 @@ function buildXlsx(rows){
   rows.forEach(function(x, k){
     sheet += rowXml(k + 2, [
       String(k + 1), x.n || "", x.p || "", x.a || "", x.c || "",
-      secpLabel(x), x.u || "", (x.t === "—" ? "" : (x.t || "")), x.k || "", x.m || ""
+      secpLabel(x), x.u || "", (x.t === "—" ? "" : (x.t || "")), x.k || "", x.m || "",
+      x._q ? QUALITY_LABEL[x._q.tier] : "", x._q ? String(x._q.score) : ""
     ]);
   });
   sheet += '</sheetData></worksheet>';
@@ -1267,10 +1388,14 @@ function renderEdu(){
   var cat = $("edu-cat").value;
   var want={"School":"Schools","College":"Colleges & Institutes","University":"Universities"}[cat]||cat;
   /* sheher filter har category ke apnay shehron se (nationwide categories mein bhi) */
-  var catRows=[], cityCounts={}, subCounts={};
+  var catRows=[], cityCounts={}, subCounts={}, phoneCounts={};
   for(var i0=0;i0<EDU.length;i0++){var x0=EDU[i0]; if((x0.cat8||x0.category)!==want)continue; catRows.push(x0);
     cityCounts[x0.city||"—"]=(cityCounts[x0.city||"—"]||0)+1;
-    var sb=subcatOf(x0); if(sb)subCounts[sb]=(subCounts[sb]||0)+1;}
+    var sb=subcatOf(x0); if(sb)subCounts[sb]=(subCounts[sb]||0)+1;
+    var pd=qNormPhone(x0.phone); if(pd)phoneCounts[pd]=(phoneCounts[pd]||0)+1;}
+  var qCounts={"call-ready":0,"mashkook":0,"adhoora":0};
+  catRows.forEach(function(x){x._q=qualityOf({phone:x.phone,address:x.address,website:x.website,evidence:!!x.source},phoneCounts[qNormPhone(x.phone)]||0);qCounts[x._q.tier]++;});
+  var qEl=$("edu-quality"); if(qEl)qEl.innerHTML=qualityChipsHtml(qCounts,eduQuality,catRows.length);
   if(eduCityCat!==want){eduCityCat=want;eduSub="";
     var cities=Object.keys(cityCounts).sort(function(a,b){return cityCounts[b]-cityCounts[a]||a.localeCompare(b);});
     $("edu-city").innerHTML='<option value="">Sheher: sab ('+cities.length.toLocaleString("en-US")+' sheher)</option>'+cities.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+" ("+cityCounts[c].toLocaleString("en-US")+")</option>";}).join("");
@@ -1285,6 +1410,7 @@ function renderEdu(){
     if(city && x.city !== city) continue;
     if(eduSub && subcatOf(x)!==eduSub) continue;
     if(phoneOnly && !x.phone) continue;
+    if(eduQuality && (!x._q || x._q.tier!==eduQuality)) continue;
     if(addrOnly && !x.address) continue;
     if(toks.length){var hay=x._search||(x._search=searchHay(x.name,x.address,x.city,x.cat8||x.category,subcatOf(x),x.phone,(x.website||"")+" "+(x.district||"")));
       var ok=true; for(var j=0;j<toks.length;j++) if(!tokenMatch(hay,toks[j])){ok=false;break;} if(!ok)continue;}
@@ -1308,11 +1434,12 @@ function renderEdu(){
     var color = EDU_COLORS[x.cat8||x.category] || "#555";
     var sub=subcatOf(x);
     return '<div class="educard" style="--accent:'+color+'">'
-      + '<div class="enm">'+esc(x.name)+' <span class="catbadge" style="--accent:'+color+'">'+esc(x.cat8||x.category)+'</span>'+(sub?' <span class="catbadge" style="--accent:#14532d">'+esc(sub)+'</span>':'')+(x.phone && x.address ? ' <span class="catbadge" style="--accent:#1e8449">✓ Phone+Pata</span>' : '')+'</div>'
+      + '<div class="enm">'+esc(x.name)+' <span class="catbadge" style="--accent:'+color+'">'+esc(x.cat8||x.category)+'</span>'+(sub?' <span class="catbadge" style="--accent:#14532d">'+esc(sub)+'</span>':'')+' '+qualityBadge(x._q)+'</div>'
       + '<div class="emeta">🏙️ '+esc(cityLabel(x.city))+(x.district && x.district!==x.city ? ' • District: '+esc(x.district) : '')+'</div>'
       + '<div class="emeta">'+(x.address ? '📍 '+esc(x.address) : '📍 Address nahi hai')+'</div>'
       + '<div class="emeta">'+(x.phone ? '<a href="tel:'+esc(telDigits(x.phone))+'">📞 '+esc(x.phone)+'</a>'+(EDU_PHONE_COUNT[telDigits(x.phone)]>1 ? ' <span class="lbl">مشترکہ نمبر / Shared number</span>' : '') : '📞 Phone nahi hai')
       + (x.website ? ' • <a class="extlink" href="'+esc(x.website)+'" target="_blank" rel="noopener">🌐 Website</a>' : '')+'</div>'
+      + '<div class="qline">'+qualityReasonText(x._q)+'</div>'
       + '<div>'+routeBtns(x.name,x.address,x.city)+'</div>'
       + '<div class="emeta"><a class="extlink" href="'+esc(x.source)+'" target="_blank" rel="noopener">Source</a> • Data: '+esc(x.fetched)+'</div>'
       + '</div>';
@@ -1399,7 +1526,7 @@ function renderSummaryDashboard(){
   $("bench-college").textContent=summaryCat("Colleges & Institutes").total.toLocaleString("en-US");
   $("bench-uni").textContent=summaryCat("Universities").total.toLocaleString("en-US");
 }
-function initCC(){prepareCCRows();renderStats();renderCityList();renderCitySelect();lbCityOptions();renderAreaSelect();barCityOptions();renderBars();$("newcount").textContent="("+(STATS.newc||0).toLocaleString("en-US")+")";applyFilters();}
+function initCC(){prepareCCRows();renderCCQualityChips();renderStats();renderCityList();renderCitySelect();lbCityOptions();renderAreaSelect();barCityOptions();renderBars();$("newcount").textContent="("+(STATS.newc||0).toLocaleString("en-US")+")";applyFilters();}
 function closeDrawer(){ $("drawer").classList.remove("open"); $("scrim").classList.remove("open"); $("menubtn").setAttribute("aria-expanded","false"); }
 function openDrawer(){ $("drawer").classList.add("open"); $("scrim").classList.add("open"); $("menubtn").setAttribute("aria-expanded","true"); }
 function showPage(name){
@@ -1410,7 +1537,7 @@ function showPage(name){
   $("edu-section").classList.toggle("active",isEdu);
   document.querySelectorAll("#drawer .navitem").forEach(function(b){ b.classList.toggle("active",b.getAttribute("data-page")===name); });
   $("page-title").textContent=PAGE_TITLES[name];
-  if(isEdu){ $("police-note").style.display=((name==="Police Stations"||name==="Police Offices (IG/DIG/DPO)"))?"block":"none"; $("edu-cat").value=name; $("edu-q").value=""; $("edu-city").value=""; $("edu-phoneonly").checked=false; if($("edu-addronly"))$("edu-addronly").checked=false; eduSub=""; eduCityCat=""; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=30; $("edu-countline").textContent="Data load ho raha hai…"; ensureShard(name).then(function(){renderEdu();enhanceContactButtons(document);}).catch(function(){$("edu-countline").textContent="Ye category is offline file mein nahi hai — poori offline file ya internet se kholein.";}); } if(name==="cc"){ensureShard("cc").then(function(){enhanceContactButtons(document);});}
+  if(isEdu){ $("police-note").style.display=((name==="Police Stations"||name==="Police Offices (IG/DIG/DPO)"))?"block":"none"; $("edu-cat").value=name; $("edu-q").value=""; $("edu-city").value=""; $("edu-phoneonly").checked=false; if($("edu-addronly"))$("edu-addronly").checked=false; eduSub=""; eduQuality=""; eduCityCat=""; $("edu-heading").textContent=EDU_HEADINGS[name]; eduShown=30; $("edu-countline").textContent="Data load ho raha hai…"; ensureShard(name).then(function(){renderEdu();enhanceContactButtons(document);}).catch(function(){$("edu-countline").textContent="Ye category is offline file mein nahi hai — poori offline file ya internet se kholein.";}); } if(name==="cc"){ensureShard("cc").then(function(){enhanceContactButtons(document);});}
   closeDrawer();
   try{ history.replaceState(null,"","#"+name); }catch(e){}
   window.scrollTo({top:0});
@@ -1430,7 +1557,7 @@ $("edu-more").addEventListener("click", function(){ eduShown += 30; renderEdu();
 $("edu-prev").addEventListener("click", function(){ eduShown=Math.max(30,eduShown-30); renderEdu(); window.scrollTo({top:$("edu-cards").offsetTop-80}); });
 $("edu-bar-city").addEventListener("change", renderEduBars);
 $("edu-clear").addEventListener("click", function(){
-  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; if($("edu-addronly"))$("edu-addronly").checked=false; eduSub=""; eduShown = 30; renderEdu();
+  $("edu-q").value = ""; $("edu-city").value = ""; $("edu-phoneonly").checked = false; if($("edu-addronly"))$("edu-addronly").checked=false; eduSub=""; eduQuality=""; eduShown = 30; renderEdu();
 });
 
 function openArticle(){ $("article-view").classList.add("open"); $("article-card").style.display = "none"; $("article-view").scrollIntoView(); }
@@ -1478,17 +1605,19 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
        try{await ensureShard(page);}catch(e){continue;}
        if(cat==="Call Centres"){
          for(var a=0;a<ROWS.length;a++){var x=ROWS[a];
-           INDEX.push({n:x.n||"",c:cat,sub:"",city:x.c||"",phone:x.p||"",addr:x.a||"",page:"cc",
+           INDEX.push({n:x.n||"",c:cat,sub:"",city:x.c||"",phone:x.p||"",addr:x.a||"",web:x.w||"",ev:!!(x.src||x.s||x.u||x.d),page:"cc",
              hay:searchHay(x.n,x.a,x.c,cat,"",x.p,SYN[cat]+" "+(x.district||"")),
              nameL:(x.n||"").toLowerCase(),cityL:(x.c||"").toLowerCase(),catL:(cat+" "+SYN[cat]).toLowerCase(),phoneD:digits(x.p)});}
        }else{
          for(var b=0;b<EDU.length;b++){var y=EDU[b]; if((y.cat8||y.category)!==cat)continue;
-           INDEX.push({n:y.name||"",c:cat,sub:subcatOf(y),subSyn:subcatSyn(cat,subcatOf(y)),city:y.city||"",phone:y.phone||"",addr:y.address||"",page:page,
+           INDEX.push({n:y.name||"",c:cat,sub:subcatOf(y),subSyn:subcatSyn(cat,subcatOf(y)),city:y.city||"",phone:y.phone||"",addr:y.address||"",web:y.website||"",ev:!!y.source,page:page,
              hay:searchHay(y.name,y.address,y.city,cat,subcatOf(y),y.phone,(SYN[cat]||"")+" "+(y.district||"")),
              nameL:normSearch(y.name),cityL:normSearch(y.city),catL:normSearch(cat+" "+(SYN[cat]||"")),phoneD:digits(y.phone)});}
        }
        if(i%3===2)await yieldNow();
      }
+     var _pc={};INDEX.forEach(function(x){var d=qNormPhone(x.phone);if(d){var k=x.c+"|"+d;_pc[k]=(_pc[k]||0)+1;}});
+     INDEX.forEach(function(x){x.q=qualityOf({phone:x.phone,address:x.addr,website:x.web,evidence:x.ev},_pc[x.c+"|"+qNormPhone(x.phone)]||0);});
      return INDEX;
    })();
    return indexPromise;
@@ -1512,7 +1641,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
    return score;
  }
  function resultHtml(x,i){
-   return '<div class="uniresult"><button type="button" class="openrec" data-i="'+i+'"><b>'+esc(x.n)+'</b><div class="rmeta">'+esc(x.c)+(x.sub?' • '+esc(x.sub):'')+' • 🏙️ '+esc(x.city)+'</div><div class="rmeta">'+(x.addr?'📍 '+esc(x.addr):'📍 Address nahi hai')+'</div></button>'
+   return '<div class="uniresult"><button type="button" class="openrec" data-i="'+i+'"><b>'+esc(x.n)+'</b> '+qualityBadge(x.q)+'<div class="rmeta">'+esc(x.c)+(x.sub?' • '+esc(x.sub):'')+' • 🏙️ '+esc(x.city)+'</div><div class="rmeta">'+(x.addr?'📍 '+esc(x.addr):'📍 Address nahi hai')+'</div></button>'
      +(x.phone?'<a href="tel:'+esc(telDigits(x.phone))+'">📞 Call: '+esc(x.phone)+'</a>':'<span class="rmeta">📞 Phone nahi hai</span>')+routeBtns(x.n,x.addr,x.city)+'</div>';
  }
  function paintResults(){
@@ -1572,7 +1701,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;scopeLine();},search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();allResults(q);}};
 })();
 
-var APP_VERSION="v20261231-1609"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20261231-1628"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
@@ -1672,6 +1801,110 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
    $("city-list").innerHTML=rows.map(function(x){return '<div class="educard"><div class="enm">'+esc(x.name)+'</div><div class="emeta">'+esc(x.city)+(x.phone?' • '+esc(x.phone):'')+(x.website?' • <a href="'+esc(x.website)+'" target="_blank" rel="noopener">Website</a>':'')+'</div></div>';}).join("");
    enhanceContactButtons($("city-list"));
   });
+ });
+})();
+
+/* Public number quality panel + duplicate-cluster review queue (Chief idea 2) */
+(function(){
+ var out=$("quality-out"),btn=$("quality-run");if(!out||!btn)return;
+ var clusters=[],clusterShown=30,lastSummary=null;
+ function num(n){return n.toLocaleString("en-US");}
+ function qDownload(name,text){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},3000);}
+ function csvCell(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"';}
+ function normName(s){return String(s||"").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g," ").trim();}
+ function renderSummary(sum,note){
+   lastSummary=sum;
+   var t=sum.tiers,total=sum.total;
+   function pc(n){return total?Math.round(n*1000/total)/10:0;}
+   var rows=Object.keys(sum.percat).map(function(c){var v=sum.percat[c];
+     return "<tr><td>"+esc(c)+"</td><td>"+num(v.total)+"</td><td>"+num(v["call-ready"])+" ("+(v.total?Math.round(v["call-ready"]*100/v.total):0)+"%)</td><td>"+num(v["mashkook"])+"</td><td>"+num(v["adhoora"])+"</td></tr>";}).join("");
+   out.innerHTML='<div class="bar-note" style="margin-top:10px">Kul <b>'+num(total)+'</b> record jaanchay gaye — '
+     +'✓ Call-ready <b>'+num(t["call-ready"])+'</b> ('+pc(t["call-ready"])+'%) • ⚠️ Mashkook <b>'+num(t["mashkook"])+'</b> ('+pc(t["mashkook"])+'%) • ◐ Adhoora <b>'+num(t["adhoora"])+'</b> ('+pc(t["adhoora"])+'%). '
+     +'Teenon ka jama kul ka 100% hai.'+(note?" "+esc(note):"")+'</div>'
+     +'<div class="qtablewrap"><table><tr><th>Category</th><th>Kul</th><th>✓ Call-ready</th><th>⚠️ Mashkook</th><th>◐ Adhoora</th></tr>'+rows
+     +'<tr><th>Kul (42 categories)</th><th>'+num(total)+'</th><th>'+num(t["call-ready"])+'</th><th>'+num(t["mashkook"])+'</th><th>'+num(t["adhoora"])+'</th></tr></table></div>'
+     +'<button class="uniload" id="quality-csv" type="button">⬇️ Quality hisaab CSV download karein</button>'
+     +'<div id="cluster-box"></div>';
+   var cb=$("quality-csv");if(cb)cb.addEventListener("click",function(){
+     var lines=[["Category","Kul","Call-ready","Mashkook","Adhoora"].join(",")];
+     Object.keys(sum.percat).forEach(function(c){var v=sum.percat[c];lines.push([c,v.total,v["call-ready"],v["mashkook"],v["adhoora"]].map(csvCell).join(","));});
+     lines.push(["Kul",total,t["call-ready"],t["mashkook"],t["adhoora"]].map(csvCell).join(","));
+     qDownload("business-scraper-quality-summary.csv",lines.join("\n"));
+   });
+ }
+ function renderClusters(){
+   var box=$("cluster-box");if(!box)return;
+   if(!clusters.length){box.innerHTML='<div class="bar-note" style="margin-top:10px">Duplicate-cluster review queue khaali hai.</div>';return;}
+   var recTotal=clusters.reduce(function(a,c){return a+c.records.length;},0);
+   var start=Math.max(0,clusterShown-30),list=clusters.slice(start,clusterShown);
+   box.innerHTML='<h3 style="margin-top:14px">🧩 Duplicate-cluster review queue</h3>'
+     +'<div class="bar-note">Kul <b>'+num(clusters.length)+'</b> cluster, <b>'+num(recTotal)+'</b> record. Ye sirf review ke liye hai — koi record delete ya merge nahi hota. '
+     +'Cluster matlab: ek hi naam+sheher lekin pata/phone alag, ya ek hi phone+sheher lekin naam alag. Record '+(start+1)+'–'+Math.min(clusterShown,clusters.length)+' dikh rahe hain.</div>'
+     +list.map(function(c){
+        return '<div class="cluster"><div class="chead">'+esc(c.type)+" — "+esc(c.title)+" ("+c.records.length+' record)</div>'
+          +c.records.map(function(r){return '<div class="crec"><b>'+esc(r.name)+'</b> • '+esc(r.cat)+' • 🏙️ '+esc(r.city)
+            +'<br>📍 '+(r.addr?esc(r.addr):"Address nahi hai")+'<br>📞 '+(r.phone?esc(r.phone):"Phone nahi hai")+" "+qualityBadge(r.q)+'</div>';}).join("")
+          +'</div>';}).join("")
+     +(clusterShown>30?'<button class="uniload" id="cluster-prev" type="button" style="background:#475569">⬆ Pichla safha</button>':"")
+     +(clusters.length>clusterShown?'<button class="uniload" id="cluster-more" type="button">Agla safha ⬇ ('+num(Math.min(30,clusters.length-clusterShown))+' aur cluster)</button>':"")
+     +'<button class="uniload" id="cluster-csv" type="button">⬇️ Review queue CSV download karein</button>';
+   var more=$("cluster-more");if(more)more.addEventListener("click",function(){clusterShown+=30;renderClusters();});
+   var prev=$("cluster-prev");if(prev)prev.addEventListener("click",function(){clusterShown=Math.max(30,clusterShown-30);renderClusters();});
+   var csv=$("cluster-csv");if(csv)csv.addEventListener("click",function(){
+     var lines=[["Cluster Type","Cluster","Name","Category","City","Address","Phone","Quality","Score"].join(",")];
+     clusters.forEach(function(c){c.records.forEach(function(r){
+       lines.push([c.type,c.title,r.name,r.cat,r.city,r.addr,r.phone,r.q?QUALITY_LABEL[r.q.tier]:"",r.q?r.q.score:""].map(csvCell).join(","));});});
+     qDownload("business-scraper-duplicate-review-queue.csv",lines.join("\n"));
+   });
+ }
+ try{var cached=JSON.parse(localStorage.getItem("bs-quality")||"null");
+   if(cached&&cached.version===APP_VERSION&&cached.summary)renderSummary(cached.summary,"Ye mehfooz hisaab hai — duplicate queue ke liye dobara jaanch karein.");
+ }catch(e){}
+ btn.addEventListener("click",async function(){
+   if(btn.disabled)return;btn.disabled=true;
+   try{
+     var sum=SUMMARY||await fetchJson("data/summary.json");SUMMARY=sum;
+     var cats=Object.keys(sum.categories),percat={},tiers={"call-ready":0,"mashkook":0,"adhoora":0},all=[];
+     for(var i=0;i<cats.length;i++){
+       var cat=cats[i];
+       btn.textContent="⏳ Quality jaanch ho rahi hai — "+cat+" ("+(i+1)+"/"+cats.length+")…";
+       var rows=await fetchJson(sum.categories[cat].file);
+       var recs=rows.map(function(x){
+         return cat==="Call Centres"
+           ? {name:x.n||"",cat:cat,city:x.c||"",addr:x.a||"",phone:x.p||"",web:x.w||"",ev:!!(x.src||x.s||x.u||x.d)}
+           : {name:x.name||"",cat:cat,city:x.city||"",addr:x.address||"",phone:x.phone||"",web:x.website||"",ev:!!x.source};
+       });
+       var pc={};recs.forEach(function(r){var d=qNormPhone(r.phone);if(d)pc[d]=(pc[d]||0)+1;});
+       var ct={"call-ready":0,"mashkook":0,"adhoora":0,total:recs.length};
+       recs.forEach(function(r){r.q=qualityOf({phone:r.phone,address:r.addr,website:r.web,evidence:r.ev},pc[qNormPhone(r.phone)]||0);ct[r.q.tier]++;tiers[r.q.tier]++;all.push(r);});
+       percat[cat]=ct;
+       await new Promise(function(res){setTimeout(res,0);});
+     }
+     var summary={total:all.length,tiers:tiers,percat:percat};
+     renderSummary(summary,"");
+     try{localStorage.setItem("bs-quality",JSON.stringify({version:APP_VERSION,summary:summary}));}catch(e){}
+     var byName={},byPhone={};
+     all.forEach(function(r){
+       var nk=normName(r.name)+"|"+String(r.city||"").toLowerCase();
+       (byName[nk]=byName[nk]||[]).push(r);
+       var d=qNormPhone(r.phone);
+       if(d&&d.length>=9){var pk=d+"|"+String(r.city||"").toLowerCase();(byPhone[pk]=byPhone[pk]||[]).push(r);}
+     });
+     clusters=[];
+     Object.keys(byName).forEach(function(k){var v=byName[k];if(v.length<2)return;
+       var seen={};v.forEach(function(r){seen[String(r.addr||"").toLowerCase().trim()+"|"+qNormPhone(r.phone)]=1;});
+       if(Object.keys(seen).length>1)clusters.push({type:"Ek naam + sheher, pata/phone alag",title:v[0].name+" — "+v[0].city,records:v});});
+     Object.keys(byPhone).forEach(function(k){var v=byPhone[k];if(v.length<2)return;
+       var seen={};v.forEach(function(r){seen[normName(r.name)]=1;});
+       if(Object.keys(seen).length>1)clusters.push({type:"Ek phone + sheher, naam alag",title:v[0].phone+" — "+v[0].city,records:v});});
+     clusters.sort(function(a,b){return b.records.length-a.records.length||a.title.localeCompare(b.title);});
+     clusterShown=30;renderClusters();
+     btn.textContent="✓ Quality jaanch mukammal — dobara jaanch ke liye dabayen";
+   }catch(err){
+     out.innerHTML='<div class="bar-note" style="margin-top:10px">⚠️ Quality jaanch nahi ho saki — internet check karke dobara dabayen. (Offline file mein tamam data andar hota hai, wahan jaanch chalegi.)</div>';
+     btn.textContent="🔍 Tamam 42 categories ki quality jaanch karein";
+   }
+   btn.disabled=false;
  });
 })();
 </script>
