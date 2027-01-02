@@ -54,6 +54,7 @@ CATS = ["Call Centres","Schools","Colleges & Institutes","Universities",
  "Customs Clearing Agents",
  "Rice Mills & Exporters",
  "Freight Forwarders",
+ "Surgical Instruments Manufacturers",
  GENERAL]
 FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
  "Colleges & Institutes":"data/colleges.json","Universities":"data/universities.json",
@@ -104,6 +105,7 @@ FILES = {"Call Centres":"data/call-centres.json","Schools":"data/schools.json",
  "Customs Clearing Agents":"data/customs-clearing-agents.json",
  "Rice Mills & Exporters":"data/rice-mills.json",
  "Freight Forwarders":"data/freight-forwarders.json",
+ "Surgical Instruments Manufacturers":"data/surgical-instruments.json",
  GENERAL:"data/general-businesses.json"}
 
 EDU = re.compile(r'college|institute|academy|\bschool|universit|polytechnic|tevta|navttc|training|seminary|madrasa|education|lyceum|learning|studies|montessori|grammar|convent|technical|vocational|skill|coaching|faculty|jamia|darul|hifz|quran|chartered account|\bacca\b|ielts|language cent|computer cent|it training|\bpreps\b|\bkips\b|school of|college of')
