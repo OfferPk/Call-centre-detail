@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1454",
+ "version": "v20270102-1501",
  "lastUpdated": "2027-01-02",
- "total": 260120,
+ "total": 265389,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -40,14 +40,14 @@
    "file": "data/colleges.json"
   },
   "Universities": {
-   "total": 3651,
-   "phone": 720,
-   "address": 3344,
+   "total": 3691,
+   "phone": 758,
+   "address": 3384,
    "website": 2924,
    "cityCount": 268,
    "cities": {
-    "Islamabad": 236,
-    "Rawalpindi": 63
+    "Islamabad": 244,
+    "Rawalpindi": 65
    },
    "file": "data/universities.json"
   },
@@ -76,14 +76,14 @@
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 25328,
+   "total": 30328,
    "phone": 1030,
-   "address": 25327,
+   "address": 30327,
    "website": 486,
    "cityCount": 304,
    "cities": {
     "Islamabad": 71,
-    "Rawalpindi": 1547
+    "Rawalpindi": 1883
    },
    "file": "data/pharmacies.json"
   },
@@ -112,9 +112,9 @@
    "file": "data/finance.json"
   },
   "Insurance": {
-   "total": 1734,
-   "phone": 900,
-   "address": 1715,
+   "total": 1735,
+   "phone": 901,
+   "address": 1716,
    "website": 1329,
    "cityCount": 199,
    "cities": {
@@ -208,14 +208,14 @@
    "file": "data/food.json"
   },
   "Retail & Shops": {
-   "total": 9171,
-   "phone": 3700,
-   "address": 9171,
+   "total": 9372,
+   "phone": 3889,
+   "address": 9372,
    "website": 5155,
-   "cityCount": 310,
+   "cityCount": 311,
    "cities": {
-    "Islamabad": 695,
-    "Rawalpindi": 425
+    "Islamabad": 707,
+    "Rawalpindi": 432
    },
    "file": "data/retail.json"
   },
@@ -328,9 +328,9 @@
    "file": "data/grocery.json"
   },
   "Bakeries & Sweets": {
-   "total": 3241,
-   "phone": 665,
-   "address": 2161,
+   "total": 3260,
+   "phone": 684,
+   "address": 2180,
    "website": 979,
    "cityCount": 131,
    "cities": {
@@ -508,14 +508,14 @@
    "file": "data/agriculture-livestock.json"
   },
   "Automobile Showrooms": {
-   "total": 538,
-   "phone": 35,
-   "address": 538,
+   "total": 546,
+   "phone": 43,
+   "address": 546,
    "website": 22,
-   "cityCount": 51,
+   "cityCount": 52,
    "cities": {
     "Islamabad": 1,
-    "Rawalpindi": 1
+    "Rawalpindi": 2
    },
    "file": "data/automobile-showrooms.json"
   },
