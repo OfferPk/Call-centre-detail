@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1944",
+ "version": "v20270102-1952",
  "lastUpdated": "2027-01-02",
- "total": 369505,
+ "total": 374504,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -40,11 +40,11 @@
    "file": "data/colleges.json"
   },
   "Universities": {
-   "total": 3739,
-   "phone": 762,
-   "address": 3432,
+   "total": 3743,
+   "phone": 766,
+   "address": 3436,
    "website": 2932,
-   "cityCount": 269,
+   "cityCount": 271,
    "cities": {
     "Islamabad": 262,
     "Rawalpindi": 69
@@ -76,14 +76,14 @@
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 61626,
-   "phone": 1236,
-   "address": 61625,
-   "website": 487,
-   "cityCount": 323,
+   "total": 61730,
+   "phone": 1336,
+   "address": 61729,
+   "website": 591,
+   "cityCount": 324,
    "cities": {
-    "Islamabad": 172,
-    "Rawalpindi": 3472
+    "Islamabad": 187,
+    "Rawalpindi": 3475
    },
    "file": "data/pharmacies.json",
    "files": [
@@ -116,10 +116,10 @@
    "file": "data/finance.json"
   },
   "Insurance": {
-   "total": 2009,
-   "phone": 934,
-   "address": 1990,
-   "website": 1363,
+   "total": 2030,
+   "phone": 935,
+   "address": 2011,
+   "website": 1364,
    "cityCount": 200,
    "cities": {
     "Islamabad": 99,
@@ -128,13 +128,13 @@
    "file": "data/insurance.json"
   },
   "Govt Offices": {
-   "total": 10945,
-   "phone": 5305,
-   "address": 8520,
+   "total": 10965,
+   "phone": 5308,
+   "address": 8540,
    "website": 5705,
    "cityCount": 1019,
    "cities": {
-    "Islamabad": 883,
+    "Islamabad": 887,
     "Rawalpindi": 665
    },
    "file": "data/govt.json"
@@ -200,38 +200,38 @@
    "file": "data/hotels.json"
   },
   "Food & Restaurants": {
-   "total": 14380,
+   "total": 14417,
    "phone": 2594,
-   "address": 14369,
-   "website": 2240,
+   "address": 14406,
+   "website": 2277,
    "cityCount": 461,
    "cities": {
-    "Islamabad": 1109,
-    "Rawalpindi": 373
+    "Islamabad": 1111,
+    "Rawalpindi": 374
    },
    "file": "data/food.json"
   },
   "Retail & Shops": {
-   "total": 15246,
-   "phone": 4868,
-   "address": 15246,
-   "website": 5168,
-   "cityCount": 397,
+   "total": 15667,
+   "phone": 5136,
+   "address": 15667,
+   "website": 5531,
+   "cityCount": 413,
    "cities": {
-    "Islamabad": 979,
-    "Rawalpindi": 529
+    "Islamabad": 1017,
+    "Rawalpindi": 554
    },
    "file": "data/retail.json"
   },
   "Fuel & Auto": {
-   "total": 19750,
+   "total": 19861,
    "phone": 563,
-   "address": 19748,
+   "address": 19859,
    "website": 7041,
    "cityCount": 3289,
    "cities": {
-    "Islamabad": 433,
-    "Rawalpindi": 565
+    "Islamabad": 434,
+    "Rawalpindi": 569
    },
    "file": "data/fuel-auto.json"
   },
@@ -308,9 +308,9 @@
    "file": "data/marriage-halls.json"
   },
   "Mobile & Electronics Shops": {
-   "total": 6195,
-   "phone": 1490,
-   "address": 6195,
+   "total": 6202,
+   "phone": 1496,
+   "address": 6202,
    "website": 2535,
    "cityCount": 466,
    "cities": {
@@ -320,9 +320,9 @@
    "file": "data/mobile-electronics.json"
   },
   "Grocery & Supermarkets": {
-   "total": 7055,
+   "total": 7120,
    "phone": 684,
-   "address": 6951,
+   "address": 7016,
    "website": 858,
    "cityCount": 685,
    "cities": {
@@ -344,9 +344,9 @@
    "file": "data/bakeries.json"
   },
   "Furniture Shops": {
-   "total": 2602,
+   "total": 2640,
    "phone": 560,
-   "address": 2384,
+   "address": 2422,
    "website": 923,
    "cityCount": 216,
    "cities": {
@@ -356,9 +356,9 @@
    "file": "data/furniture.json"
   },
   "Hardware & Building Material": {
-   "total": 6997,
-   "phone": 1517,
-   "address": 6997,
+   "total": 7000,
+   "phone": 1518,
+   "address": 7000,
    "website": 4597,
    "cityCount": 454,
    "cities": {
@@ -380,9 +380,9 @@
    "file": "data/tyre-battery.json"
   },
   "Salons & Beauty Parlours": {
-   "total": 2615,
+   "total": 2618,
    "phone": 618,
-   "address": 2613,
+   "address": 2616,
    "website": 508,
    "cityCount": 116,
    "cities": {
@@ -392,10 +392,10 @@
    "file": "data/salons.json"
   },
   "Printing & Photocopy Shops": {
-   "total": 2861,
-   "phone": 985,
-   "address": 1831,
-   "website": 396,
+   "total": 2875,
+   "phone": 998,
+   "address": 1845,
+   "website": 409,
    "cityCount": 85,
    "cities": {
     "Islamabad": 85,
@@ -404,13 +404,13 @@
    "file": "data/printing.json"
   },
   "Courier & Cargo Offices": {
-   "total": 6577,
-   "phone": 1988,
-   "address": 6571,
-   "website": 4212,
-   "cityCount": 2196,
+   "total": 6657,
+   "phone": 2061,
+   "address": 6651,
+   "website": 4273,
+   "cityCount": 2198,
    "cities": {
-    "Islamabad": 203,
+    "Islamabad": 206,
     "Rawalpindi": 135
    },
    "file": "data/courier.json"
@@ -428,14 +428,14 @@
    "file": "data/driving-schools.json"
   },
   "Telecom & Internet": {
-   "total": 2431,
-   "phone": 453,
-   "address": 2215,
-   "website": 1866,
-   "cityCount": 413,
+   "total": 2483,
+   "phone": 505,
+   "address": 2267,
+   "website": 1918,
+   "cityCount": 433,
    "cities": {
-    "Islamabad": 153,
-    "Rawalpindi": 102
+    "Islamabad": 154,
+    "Rawalpindi": 107
    },
    "file": "data/telecom.json"
   },
@@ -512,14 +512,14 @@
    "file": "data/agriculture-livestock.json"
   },
   "Automobile Showrooms": {
-   "total": 891,
-   "phone": 63,
-   "address": 891,
-   "website": 30,
-   "cityCount": 178,
+   "total": 1464,
+   "phone": 82,
+   "address": 1464,
+   "website": 31,
+   "cityCount": 267,
    "cities": {
-    "Islamabad": 14,
-    "Rawalpindi": 10
+    "Islamabad": 22,
+    "Rawalpindi": 30
    },
    "file": "data/automobile-showrooms.json"
   },
@@ -560,26 +560,26 @@
    "file": "data/dry-cleaners.json"
   },
   "Electrical & Solar": {
-   "total": 318,
-   "phone": 109,
-   "address": 318,
+   "total": 438,
+   "phone": 120,
+   "address": 438,
    "website": 6,
-   "cityCount": 37,
+   "cityCount": 43,
    "cities": {
-    "Islamabad": 23,
-    "Rawalpindi": 6
+    "Islamabad": 36,
+    "Rawalpindi": 21
    },
    "file": "data/electrical-solar.json"
   },
   "Factories & Manufacturing": {
-   "total": 4444,
-   "phone": 1481,
-   "address": 4444,
-   "website": 96,
-   "cityCount": 101,
+   "total": 5111,
+   "phone": 1937,
+   "address": 5111,
+   "website": 763,
+   "cityCount": 108,
    "cities": {
-    "Islamabad": 272,
-    "Rawalpindi": 26
+    "Islamabad": 273,
+    "Rawalpindi": 28
    },
    "file": "data/factories-manufacturing.json"
   },
@@ -632,14 +632,14 @@
    "file": "data/oil-change-car-wash.json"
   },
   "Paint": {
-   "total": 106,
-   "phone": 7,
-   "address": 106,
-   "website": 1,
-   "cityCount": 9,
+   "total": 562,
+   "phone": 21,
+   "address": 562,
+   "website": 127,
+   "cityCount": 173,
    "cities": {
-    "Islamabad": 0,
-    "Rawalpindi": 0
+    "Islamabad": 25,
+    "Rawalpindi": 17
    },
    "file": "data/paint.json"
   },
@@ -776,14 +776,14 @@
    "file": "data/warehouses-logistics.json"
   },
   "Wholesale & Distribution": {
-   "total": 1138,
+   "total": 1725,
    "phone": 254,
-   "address": 1138,
+   "address": 1725,
    "website": 74,
-   "cityCount": 26,
+   "cityCount": 54,
    "cities": {
-    "Islamabad": 4,
-    "Rawalpindi": 2
+    "Islamabad": 15,
+    "Rawalpindi": 8
    },
    "file": "data/wholesale-distribution.json"
   },
@@ -800,11 +800,11 @@
    "file": "data/post-offices.json"
   },
   "Flour Mills": {
-   "total": 974,
+   "total": 980,
    "phone": 46,
-   "address": 974,
+   "address": 980,
    "website": 0,
-   "cityCount": 108,
+   "cityCount": 109,
    "cities": {
     "Islamabad": 63,
     "Rawalpindi": 27
@@ -824,13 +824,13 @@
    "file": "data/cotton-ginning.json"
   },
   "Customs Clearing Agents": {
-   "total": 951,
-   "phone": 857,
-   "address": 951,
+   "total": 1947,
+   "phone": 1785,
+   "address": 1947,
    "website": 0,
-   "cityCount": 5,
+   "cityCount": 7,
    "cities": {
-    "Islamabad": 0,
+    "Islamabad": 1,
     "Rawalpindi": 0
    },
    "file": "data/customs-clearing-agents.json"
@@ -848,9 +848,9 @@
    "file": "data/rice-mills.json"
   },
   "Freight Forwarders": {
-   "total": 263,
-   "phone": 229,
-   "address": 263,
+   "total": 330,
+   "phone": 248,
+   "address": 330,
    "website": 170,
    "cityCount": 8,
    "cities": {
@@ -860,9 +860,9 @@
    "file": "data/freight-forwarders.json"
   },
   "Surgical Instruments Manufacturers": {
-   "total": 44,
-   "phone": 43,
-   "address": 44,
+   "total": 591,
+   "phone": 497,
+   "address": 591,
    "website": 0,
    "cityCount": 1,
    "cities": {
