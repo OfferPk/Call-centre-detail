@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1552",
+ "version": "v20270102-1559",
  "lastUpdated": "2027-01-02",
- "total": 300665,
+ "total": 306002,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -76,14 +76,14 @@
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 45541,
+   "total": 47761,
    "phone": 1030,
-   "address": 45540,
+   "address": 47760,
    "website": 486,
    "cityCount": 319,
    "cities": {
     "Islamabad": 72,
-    "Rawalpindi": 2754
+    "Rawalpindi": 2896
    },
    "file": "data/pharmacies.json"
   },
@@ -148,14 +148,14 @@
    "file": "data/courts.json"
   },
   "Utilities": {
-   "total": 7792,
+   "total": 10572,
    "phone": 2038,
-   "address": 6865,
+   "address": 9645,
    "website": 3906,
-   "cityCount": 1532,
+   "cityCount": 2133,
    "cities": {
-    "Islamabad": 319,
-    "Rawalpindi": 262
+    "Islamabad": 398,
+    "Rawalpindi": 375
    },
    "file": "data/utilities.json"
   },
@@ -208,14 +208,14 @@
    "file": "data/food.json"
   },
   "Retail & Shops": {
-   "total": 12809,
-   "phone": 4078,
-   "address": 12809,
+   "total": 13146,
+   "phone": 4340,
+   "address": 13146,
    "website": 5156,
-   "cityCount": 387,
+   "cityCount": 389,
    "cities": {
-    "Islamabad": 726,
-    "Rawalpindi": 445
+    "Islamabad": 742,
+    "Rawalpindi": 458
    },
    "file": "data/retail.json"
   },
