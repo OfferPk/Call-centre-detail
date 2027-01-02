@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1709",
+ "version": "v20270102-1727",
  "lastUpdated": "2027-01-02",
- "total": 334508,
+ "total": 339508,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -92,14 +92,14 @@
    ]
   },
   "Banks": {
-   "total": 18862,
+   "total": 19261,
    "phone": 14113,
-   "address": 18039,
-   "website": 15294,
-   "cityCount": 1756,
+   "address": 18438,
+   "website": 15693,
+   "cityCount": 1773,
    "cities": {
-    "Islamabad": 858,
-    "Rawalpindi": 753
+    "Islamabad": 884,
+    "Rawalpindi": 784
    },
    "file": "data/banks.json"
   },
@@ -320,14 +320,14 @@
    "file": "data/mobile-electronics.json"
   },
   "Grocery & Supermarkets": {
-   "total": 6578,
+   "total": 6857,
    "phone": 676,
-   "address": 6474,
+   "address": 6753,
    "website": 853,
    "cityCount": 682,
    "cities": {
-    "Islamabad": 160,
-    "Rawalpindi": 200
+    "Islamabad": 174,
+    "Rawalpindi": 247
    },
    "file": "data/grocery.json"
   },
@@ -452,9 +452,9 @@
    "file": "data/it-software.json"
   },
   "NGOs & Welfare": {
-   "total": 7877,
+   "total": 9120,
    "phone": 948,
-   "address": 5725,
+   "address": 6968,
    "website": 1539,
    "cityCount": 325,
    "cities": {
@@ -560,26 +560,26 @@
    "file": "data/dry-cleaners.json"
   },
   "Electrical & Solar": {
-   "total": 84,
-   "phone": 1,
-   "address": 84,
+   "total": 247,
+   "phone": 88,
+   "address": 247,
    "website": 6,
-   "cityCount": 11,
+   "cityCount": 36,
    "cities": {
-    "Islamabad": 1,
-    "Rawalpindi": 0
+    "Islamabad": 21,
+    "Rawalpindi": 6
    },
    "file": "data/electrical-solar.json"
   },
   "Factories & Manufacturing": {
-   "total": 1719,
+   "total": 2140,
    "phone": 810,
-   "address": 1719,
+   "address": 2140,
    "website": 94,
-   "cityCount": 56,
+   "cityCount": 88,
    "cities": {
-    "Islamabad": 1,
-    "Rawalpindi": 1
+    "Islamabad": 22,
+    "Rawalpindi": 23
    },
    "file": "data/factories-manufacturing.json"
   },
@@ -788,14 +788,14 @@
    "file": "data/wholesale-distribution.json"
   },
   "Post Offices": {
-   "total": 1308,
+   "total": 3096,
    "phone": 0,
-   "address": 1308,
-   "website": 1308,
-   "cityCount": 1300,
+   "address": 3096,
+   "website": 3096,
+   "cityCount": 2267,
    "cities": {
-    "Islamabad": 2,
-    "Rawalpindi": 2
+    "Islamabad": 38,
+    "Rawalpindi": 37
    },
    "file": "data/post-offices.json"
   },
@@ -834,6 +834,18 @@
     "Rawalpindi": 0
    },
    "file": "data/customs-clearing-agents.json"
+  },
+  "Rice Mills & Exporters": {
+   "total": 707,
+   "phone": 532,
+   "address": 707,
+   "website": 67,
+   "cityCount": 75,
+   "cities": {
+    "Islamabad": 9,
+    "Rawalpindi": 5
+   },
+   "file": "data/rice-mills.json"
   },
   "General Businesses & Services": {
    "total": 17593,
