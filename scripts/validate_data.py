@@ -25,7 +25,9 @@ total+=len(cc)
 cckeys={(x.get('n','').lower().strip(),x.get('c','').lower(),x.get('a','').lower().strip()) for x in cc}
 ccphones={(re.sub(r'\D','',x.get('p','')),x.get('c','').lower()) for x in cc if x.get('p')}
 for cat,path in shards.items():
-    rows=load(path) or [];total+=len(rows);allrows+=rows
+    rows=[]
+    for _f in summary['categories'][cat].get('files',[path]): rows+=load(_f) or []
+    total+=len(rows);allrows+=rows
     exp=summary['categories'][cat]
     if len(rows)!=exp['total']:errors.append(f"{cat} count {len(rows)} != summary {exp['total']}")
     if sum(bool(x.get('phone')) for x in rows)!=exp['phone']:errors.append(f"{cat} phone count mismatch")

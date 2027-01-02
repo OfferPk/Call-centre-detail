@@ -392,7 +392,7 @@ html[data-theme="dark"] .xp-prev th,html[data-theme="dark"] .xp-prev td{border-c
   <header>
     <h1>🔎 Business Scraper</h1>
     <p>Offline app — Call Centres, Schools, Colleges aur Universities: naam, phone, address aur status. Internet ki zaroorat nahi.</p>
-    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20270102-1559</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
+    <span class="offbadge">● OFFLINE</span><span class="datebadge" id="datadate"></span><span class="datebadge">v20270102-1606</span><span class="datebadge" id="netbadge"></span><br><div id="newdata" style="display:none;margin-top:8px;font-size:13px;font-weight:700">نیا ڈیٹا آ گیا ہے — Naya data aa gaya hai <button id="update-now" type="button" style="min-height:44px;padding:8px 14px;border:none;border-radius:10px;background:#2ecc71;color:#062b16;font-weight:800;cursor:pointer">Update Now / Refresh karein</button></div>
     <button class="dlbtn" id="dlbtn">⬇️ App Download karein — Offline use ke liye</button>
   </header>
 
@@ -1090,7 +1090,7 @@ $("dlbtn").addEventListener("click", function(){
   }
   var files = ["data/summary.json","data/cc-stats.json","data/articles.json","data/cities/lahore-universities.json","data/cities/karachi-universities.json"];
   function collect(sum){
-    Object.keys(sum.categories).forEach(function(c){ var f=sum.categories[c].file; if(files.indexOf(f)===-1) files.push(f); });
+    Object.keys(sum.categories).forEach(function(c){ (sum.categories[c].files||[sum.categories[c].file]).forEach(function(f){ if(files.indexOf(f)===-1) files.push(f); }); });
     var emb = {};
     return Promise.all(files.map(function(f){
       return fetch(f).then(function(r){ if(!r.ok) throw new Error(f); return r.json(); }).then(function(j){ emb[f]=j; });
@@ -1128,9 +1128,9 @@ document.addEventListener("click",function(e){
   }
   if(window.__BS_EMBEDDED__){save("<!DOCTYPE html>\n"+document.documentElement.outerHTML);return;}
   (SUMMARY?Promise.resolve(SUMMARY):fetchJson("data/summary.json")).then(function(sum){
-    var file=sum.categories[cat]&&sum.categories[cat].file;
-    if(!file)throw new Error("category file nahi mili");
-    var files=["data/summary.json","data/cc-stats.json","data/articles.json",file],emb={};
+    var cfiles=(sum.categories[cat]&&(sum.categories[cat].files||[sum.categories[cat].file]))||[];
+    if(!cfiles.length)throw new Error("category file nahi mili");
+    var files=["data/summary.json","data/cc-stats.json","data/articles.json"].concat(cfiles),emb={};
     return Promise.all(files.map(function(f){return fetch(f).then(function(r){if(!r.ok)throw new Error(f);return r.json();}).then(function(j){emb[f]=j;});})).then(function(){return emb;});
   }).then(function(emb){
     var json=JSON.stringify(emb).replace(/<\/script/gi,"<\\/script");
@@ -1548,12 +1548,14 @@ var PAGE_TITLES={"home":"🏠 Home — Dashboard"};
 /* Gemini Phase 4 lazy shards */
 var SHARD_FILES={"cc": "data/call-centres.json", "School": "data/schools.json", "College": "data/colleges.json", "University": "data/universities.json", "Hospitals & Clinics": "data/hospitals.json", "Labs & Diagnostics": "data/labs.json", "Pharmacies & Chemists": "data/pharmacies.json", "Banks": "data/banks.json", "Finance & Exchange": "data/finance.json", "Insurance": "data/insurance.json", "Govt Offices": "data/govt.json", "Courts": "data/courts.json", "Utilities": "data/utilities.json", "Hotels": "data/hotels.json", "Food & Restaurants": "data/food.json", "Retail & Shops": "data/retail.json", "Fuel & Auto": "data/fuel-auto.json", "Travel & Transport": "data/travel.json", "Telecom & Internet": "data/telecom.json", "IT & Software": "data/it-software.json", "NGOs & Welfare": "data/ngo-welfare.json", "Real Estate & Construction": "data/real-estate.json", "Media & Entertainment": "data/media.json", "Sports & Fitness": "data/sports.json", "General Businesses & Services": "data/general-businesses.json"};
 function fetchJson(u){var emb=window.__BS_EMBEDDED__;if(emb&&Object.prototype.hasOwnProperty.call(emb,u))return Promise.resolve(emb[u]);return fetch(u).then(function(r){if(!r.ok)throw new Error(u);return r.json();});}
+function catFiles(sum,cat){var m=sum&&sum.categories&&sum.categories[cat];if(!m)return[];return m.files&&m.files.length?m.files:[m.file];}
+function fetchCat(sum,cat){return Promise.all(catFiles(sum,cat).map(fetchJson)).then(function(parts){return parts.reduce(function(a,b){return a.concat(b);},[]);});}
 window.__BS_OFFLINE_FILE__=!!window.__BS_EMBEDDED__;
 function ensureShard(page){
   if(LOADED[page])return Promise.resolve();
   if(page==="home")return Promise.resolve();
   var file=SHARD_FILES[page]; if(!file)return Promise.resolve();
-  LOADED[page]=fetchJson(file).then(function(rows){
+  LOADED[page]=(Array.isArray(file)?Promise.all(file.map(fetchJson)).then(function(parts){return parts.reduce(function(a,b){return a.concat(b);},[]);}):fetchJson(file)).then(function(rows){
     if(page==="cc"){ROWS=rows;DATA.rows=rows;return fetchJson("data/cc-stats.json").then(function(st){STATS=st;DATA.stats=st;initCC();});}
     var seen={};EDU.forEach(function(x){seen[x.name+"|"+x.city+"|"+x.cat8]=1;});
     rows.forEach(function(x){var k=x.name+"|"+x.city+"|"+x.cat8;if(!seen[k]){x._search=searchHay(x.name,x.address,x.city,x.cat8||x.category,subcatOf(x),x.phone,(x.website||"")+" "+(x.district||""));EDU.push(x);seen[k]=1;if(x.phone){var d=telDigits(x.phone);EDU_PHONE_COUNT[d]=(EDU_PHONE_COUNT[d]||0)+1;}}});
@@ -1566,7 +1568,7 @@ function summaryCat(name){return SUMMARY&&SUMMARY.categories[name];}
 function renderSummaryDashboard(){
   if(!SUMMARY)return;
   var cats=Object.keys(SUMMARY.categories);
-  cats.forEach(function(c){var m=catMeta(c);SHARD_FILES[pageKey(c)]=SUMMARY.categories[c].file;
+  cats.forEach(function(c){var m=catMeta(c);SHARD_FILES[pageKey(c)]=SUMMARY.categories[c].files||SUMMARY.categories[c].file;
     PAGE_TITLES[pageKey(c)]=m[0]+" "+c;EDU_HEADINGS[pageKey(c)]=m[0]+" "+c;});
   $("navcats").innerHTML=cats.map(function(c){var m=catMeta(c);
     return '<button type="button" class="navitem" data-page="'+esc(pageKey(c))+'">'+m[0]+" "+esc(c)+' <span class="navcount">'+SUMMARY.categories[c].total.toLocaleString("en-US")+"</span></button>";}).join("");
@@ -1758,7 +1760,7 @@ fetchJson("data/summary.json").then(function(sum){SUMMARY=sum;renderSummaryDashb
  window.__bsPhase1={setPage:function(n){current=n;scopeLine();},search:function(q){$("uni-q").value=q;$("uni-scope").value="all";scopeLine();allResults(q);}};
 })();
 
-var APP_VERSION="v20270102-1559"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
+var APP_VERSION="v20270102-1606"; window.APP_VERSION=APP_VERSION; function netState(){ var on=navigator.onLine; document.body.classList.toggle("offline",!on||!!window.__BS_EMBEDDED__); $("netbadge").textContent = window.__BS_EMBEDDED__ ? ("Offline File · Data andar hai ("+APP_VERSION+")") : (on ? ("Online · Live Data ("+APP_VERSION+")") : "Offline · Saved Cache"); }
 window.addEventListener("online",netState); window.addEventListener("offline",netState); netState();
 if(window.__BS_EMBEDDED__){ $("dlbtn").textContent="⬇️ Offline file dobara save karein"; }
 try{ if(!window.__BS_EMBEDDED__ && localStorage.getItem("bs-ver") && localStorage.getItem("bs-ver")!==APP_VERSION){ $("newdata").style.display="block"; } localStorage.setItem("bs-ver",APP_VERSION); }catch(e){}
@@ -1925,7 +1927,7 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
      for(var i=0;i<cats.length;i++){
        var cat=cats[i];
        btn.textContent="⏳ Quality jaanch ho rahi hai — "+cat+" ("+(i+1)+"/"+cats.length+")…";
-       var rows=await fetchJson(sum.categories[cat].file);
+       var rows=await fetchCat(sum,cat);
        var recs=rows.map(function(x){
          return cat==="Call Centres"
            ? {name:x.n||"",cat:cat,city:x.c||"",addr:x.a||"",phone:x.p||"",web:x.w||"",ev:!!(x.src||x.s||x.u||x.d)}
@@ -1996,7 +1998,7 @@ if(!window.__BS_EMBEDDED__ && "serviceWorker" in navigator){ var bsReg=null,bsRe
  }
  function loadCat(cat){
    if(cache[cat])return Promise.resolve(cache[cat]);
-   return fetchJson(summary.categories[cat].file).then(function(raw){
+   return fetchCat(summary,cat).then(function(raw){
      var recs=raw.map(function(x){return normRec(cat,x);});
      var pc={};recs.forEach(function(r){var d=qNormPhone(r.phone);if(d)pc[d]=(pc[d]||0)+1;});
      recs.forEach(function(r){r.q=qualityOf({phone:r.phone,address:r.addr,website:r.web,evidence:r.ev},pc[qNormPhone(r.phone)]||0);});
