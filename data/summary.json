@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1545",
+ "version": "v20270102-1552",
  "lastUpdated": "2027-01-02",
- "total": 295665,
+ "total": 300665,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -148,14 +148,14 @@
    "file": "data/courts.json"
   },
   "Utilities": {
-   "total": 5720,
+   "total": 7792,
    "phone": 2038,
-   "address": 4793,
+   "address": 6865,
    "website": 3906,
-   "cityCount": 855,
+   "cityCount": 1532,
    "cities": {
-    "Islamabad": 297,
-    "Rawalpindi": 230
+    "Islamabad": 319,
+    "Rawalpindi": 262
    },
    "file": "data/utilities.json"
   },
@@ -220,14 +220,14 @@
    "file": "data/retail.json"
   },
   "Fuel & Auto": {
-   "total": 12536,
+   "total": 15464,
    "phone": 417,
-   "address": 12534,
+   "address": 15462,
    "website": 7041,
-   "cityCount": 2283,
+   "cityCount": 2488,
    "cities": {
-    "Islamabad": 277,
-    "Rawalpindi": 381
+    "Islamabad": 288,
+    "Rawalpindi": 457
    },
    "file": "data/fuel-auto.json"
   },
