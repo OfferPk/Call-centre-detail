@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1625",
+ "version": "v20270102-1635",
  "lastUpdated": "2027-01-02",
- "total": 319508,
+ "total": 324508,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -76,9 +76,9 @@
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 61267,
-   "phone": 1030,
-   "address": 61266,
+   "total": 61310,
+   "phone": 1073,
+   "address": 61309,
    "website": 486,
    "cityCount": 319,
    "cities": {
@@ -212,26 +212,26 @@
    "file": "data/food.json"
   },
   "Retail & Shops": {
-   "total": 13146,
-   "phone": 4340,
-   "address": 13146,
+   "total": 13297,
+   "phone": 4487,
+   "address": 13297,
    "website": 5156,
    "cityCount": 389,
    "cities": {
-    "Islamabad": 742,
-    "Rawalpindi": 458
+    "Islamabad": 763,
+    "Rawalpindi": 464
    },
    "file": "data/retail.json"
   },
   "Fuel & Auto": {
-   "total": 15464,
+   "total": 18954,
    "phone": 417,
-   "address": 15462,
+   "address": 18952,
    "website": 7041,
-   "cityCount": 2488,
+   "cityCount": 3286,
    "cities": {
-    "Islamabad": 288,
-    "Rawalpindi": 457
+    "Islamabad": 304,
+    "Rawalpindi": 552
    },
    "file": "data/fuel-auto.json"
   },
@@ -308,13 +308,13 @@
    "file": "data/marriage-halls.json"
   },
   "Mobile & Electronics Shops": {
-   "total": 5622,
-   "phone": 1391,
-   "address": 5622,
+   "total": 5647,
+   "phone": 1416,
+   "address": 5647,
    "website": 2533,
    "cityCount": 463,
    "cities": {
-    "Islamabad": 223,
+    "Islamabad": 224,
     "Rawalpindi": 218
    },
    "file": "data/mobile-electronics.json"
@@ -392,9 +392,9 @@
    "file": "data/salons.json"
   },
   "Printing & Photocopy Shops": {
-   "total": 2758,
-   "phone": 949,
-   "address": 1728,
+   "total": 2765,
+   "phone": 956,
+   "address": 1735,
    "website": 396,
    "cityCount": 85,
    "cities": {
@@ -404,9 +404,9 @@
    "file": "data/printing.json"
   },
   "Courier & Cargo Offices": {
-   "total": 6340,
-   "phone": 1906,
-   "address": 6334,
+   "total": 6342,
+   "phone": 1907,
+   "address": 6336,
    "website": 4205,
    "cityCount": 2194,
    "cities": {
@@ -572,11 +572,11 @@
    "file": "data/electrical-solar.json"
   },
   "Factories & Manufacturing": {
-   "total": 492,
-   "phone": 55,
-   "address": 492,
+   "total": 1098,
+   "phone": 479,
+   "address": 1098,
    "website": 94,
-   "cityCount": 53,
+   "cityCount": 54,
    "cities": {
     "Islamabad": 0,
     "Rawalpindi": 1
@@ -788,9 +788,9 @@
    "file": "data/wholesale-distribution.json"
   },
   "General Businesses & Services": {
-   "total": 11641,
-   "phone": 5871,
-   "address": 11625,
+   "total": 12317,
+   "phone": 6315,
+   "address": 12301,
    "website": 1425,
    "cityCount": 427,
    "cities": {
