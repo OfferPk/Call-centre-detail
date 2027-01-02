@@ -1,7 +1,7 @@
 {
- "version": "v20270102-1606",
+ "version": "v20270102-1616",
  "lastUpdated": "2027-01-02",
- "total": 311002,
+ "total": 315997,
  "categories": {
   "Call Centres": {
    "total": 4446,
@@ -76,14 +76,14 @@
    "file": "data/labs.json"
   },
   "Pharmacies & Chemists": {
-   "total": 52761,
+   "total": 57756,
    "phone": 1030,
-   "address": 52760,
+   "address": 57755,
    "website": 486,
    "cityCount": 319,
    "cities": {
     "Islamabad": 72,
-    "Rawalpindi": 3104
+    "Rawalpindi": 3327
    },
    "file": "data/pharmacies.json",
    "files": [
